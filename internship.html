@@ -1627,9 +1627,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <form id="course-form" class="c-form" novalidate>
       <div class="c-row">
         <div class="c-field"><label for="cf-name">Your Name <i>*</i></label><input type="text" id="cf-name" placeholder="e.g., Raja Kumar" autocomplete="name" required></div>
-        <div class="c-field"><label for="cf-contact">Phone / WhatsApp <i>*</i></label><input type="tel" id="cf-contact" placeholder="e.g., 98765 43210" autocomplete="tel" required></div>
+        <div class="c-field"><label for="cf-contact">Phone / WhatsApp (with country code) <i>*</i></label><input type="tel" id="cf-contact" placeholder="e.g., +60 123456789" autocomplete="tel" required></div>
       </div>
-      <div class="c-field"><label for="cf-email">Email</label><input type="email" id="cf-email" placeholder="you@email.com" autocomplete="email"></div>
+      <div class="c-field"><label for="cf-email">Email Address <i>*</i></label><input type="email" id="cf-email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="c-field">
+        <label for="cf-country">
+            Country <i>*</i>
+        </label>
+
+        <input
+            type="text"
+            id="cf-country"
+            name="country"
+            placeholder="e.g., Malaysia"
+            autocomplete="country-name"
+            maxlength="100"
+            required
+        >
+    </div>
+    
       <div class="c-row">
         <div class="c-field">
           <label for="cf-intern">Internship Duration <i>*</i></label>
@@ -1886,8 +1902,21 @@ if(toggleBtn && navLinks){
   import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
-  // Builds a valid WhatsApp number/link (digits only, India code added) for the alert email's "Open WhatsApp chat" button
-  const waFields = (c) => { let d = String(c || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; const ok = d.length >= 11 && !/@/.test(String(c)); return { whatsapp: ok ? d : '', whatsapp_link: ok ? 'https://wa.me/' + d : '' }; };
+  // Builds a valid WhatsApp number/link (digits only, International country code) for the alert email's "Open WhatsApp chat" button
+  const waFields = (contact) => {
+    const phone = String(contact || '')
+        .replace(/[\s()-]/g, '');
+
+    const valid = /^\+[1-9]\d{6,14}$/.test(phone);
+    const digits = valid ? phone.slice(1) : '';
+
+    return {
+        whatsapp: digits,
+        whatsapp_link: valid
+            ? 'https://wa.me/' + digits
+            : ''
+    };
+};
 
   const form = document.getElementById('course-form');
   const btn = document.getElementById('cf-submit');
@@ -1899,21 +1928,22 @@ if(toggleBtn && navLinks){
     if (document.getElementById('cf-website').value) return;
 
     const name = document.getElementById('cf-name').value.trim();
-    const contact = document.getElementById('cf-contact').value.trim();
+    const contact = document.getElementById('cf-contact').value.trim().replace(/[\s()-]/g, '');
+const country = document.getElementById('cf-country').value.trim();
     const email = document.getElementById('cf-email').value.trim();
     const mode = document.getElementById('cf-mode').value; // course status
     const internship = document.getElementById('cf-intern').value;
     const message = document.getElementById('cf-message').value.trim();
 
-    if (!name || !contact || !mode || !internship) { show("Please fill in your name, phone/WhatsApp, duration and course status.", "#ff0080"); return; }
-    if (contact.replace(/\D/g, '').length < 10) { show("Please enter a valid phone number (at least 10 digits).", "#ff0080"); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("Please enter a valid email address.", "#ff0080"); return; }
+    if (!name || !contact || !country || !mode || !internship) { show("Please fill in your country, name, phone/WhatsApp, duration and course status.", "#ff0080"); return; }
+    if (!/^\+[1-9]\d{6,14}$/.test(contact)) { show("Enter a valid phone number beginning with + and your country code.", "#ff0080"); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("Please enter a valid email address.", "#ff0080"); return; }
 
     btn.disabled = true; btn.textContent = "SENDING..."; status.style.display = 'none';
 
     // keys match what the admin panel already reads (name, contact, service, budget)
     const data = {
-      name, contact, email, message,
+      name, contact, email, country, message,
       service: "Internship (" + internship + ")",
       budget: "Internship",
       internship, courseStatus: mode, mode

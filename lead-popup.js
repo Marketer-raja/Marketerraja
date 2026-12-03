@@ -14,7 +14,20 @@ const REPEAT_DELAY_MS = 5 * 60 * 1000;   // reappear every: 5 minutes
 const NEW_VISIT_GAP   = 30 * 60 * 1000;  // away >30 min = treated as a new visit
 const STORAGE_KEY     = 'mr_lead_popup_v1';
 const WEBHOOK_URL     = 'https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx';
-const waFields = (c) => { let d = String(c || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; const ok = d.length >= 11 && !/@/.test(String(c)); return { whatsapp: ok ? d : '', whatsapp_link: ok ? 'https://wa.me/' + d : '' }; };
+const waFields = (contact) => {
+    const phone = String(contact || '')
+        .replace(/[\s()-]/g, '');
+
+    const valid = /^\+[1-9]\d{6,14}$/.test(phone);
+    const digits = valid ? phone.slice(1) : '';
+
+    return {
+        whatsapp: digits,
+        whatsapp_link: valid
+            ? 'https://wa.me/' + digits
+            : ''
+    };
+};
 const FIRESTORE_SDK   = 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
 
 /* ── safe storage ── */
@@ -147,10 +160,26 @@ function showPopup(onDismiss, onSuccess) {
         <form class="mr-lp-form" novalidate>
           <div class="mr-lp-field"><label for="mr-lp-name">Your Name <i>*</i></label>
             <input id="mr-lp-name" type="text" placeholder="e.g., Raja Kumar" autocomplete="name"></div>
-          <div class="mr-lp-field"><label for="mr-lp-contact">WhatsApp Number <i>*</i></label>
-            <input id="mr-lp-contact" type="tel" placeholder="e.g., 98765 43210" autocomplete="tel"></div>
-          <div class="mr-lp-field"><label for="mr-lp-email">Email (optional)</label>
-            <input id="mr-lp-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="mr-lp-field"><label for="mr-lp-contact">Phone / WhatsApp (with country code) <i>*</i></label>
+            <input id="mr-lp-contact" type="tel" placeholder="e.g., +60 123456789" autocomplete="tel" required></div>
+          <div class="mr-lp-field"><label for="mr-lp-email">Email Address <i>*</i></label>
+            <input id="mr-lp-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+    <div class="mr-lp-field">
+        <label for="mr-lp-country">
+            Country <i>*</i>
+        </label>
+
+        <input
+            type="text"
+            id="mr-lp-country"
+            name="country"
+            placeholder="e.g., Malaysia"
+            autocomplete="country-name"
+            maxlength="100"
+            required
+        >
+    </div>
+    
           <div class="mr-lp-field"><label for="mr-lp-heard">How did you find our website? <i>*</i></label>
             <select id="mr-lp-heard">${opts(HEARD_FROM, 'Select an option')}</select></div>
           <div class="mr-lp-field"><label for="mr-lp-purpose">Purpose of your visit <i>*</i></label>
@@ -200,21 +229,27 @@ function showPopup(onDismiss, onSuccess) {
     if ($('mr-lp-website').value) return; // bot trap
 
     const name = $('mr-lp-name').value.trim();
-    const contact = $('mr-lp-contact').value.trim();
+    
+        const contact = $('mr-lp-contact')
+            .value.trim()
+            .replace(/[\s()-]/g, '');
+
+        const country = $('mr-lp-country').value.trim();
+        
     const heardFrom = $('mr-lp-heard').value;
     const purpose = $('mr-lp-purpose').value;
     const service = $('mr-lp-service').value;
 
-    if (!name || !contact || !heardFrom || !purpose || !service) {
+    if (!name || !contact || !country || !heardFrom || !purpose || !service) {
       return say('Please fill in all the fields.', '#ff0080');
     }
     const email = $('mr-lp-email').value.trim();
-    const isPhone = contact.replace(/\D/g, '').length >= 10 && /^[+\d\s()-]+$/.test(contact);
+    const isPhone = /^\+[1-9]\d{6,14}$/.test(contact);
     if (!isPhone) {
-      return say('Enter a valid WhatsApp number (10+ digits).', '#ff0080');
+      return say('Enter a phone number beginning with + and country code.', '#ff0080');
     }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return say('Enter a valid email address or leave it empty.', '#ff0080');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return say('Enter a valid email address.', '#ff0080');
     }
 
     submitBtn.disabled = true;
@@ -222,7 +257,7 @@ function showPopup(onDismiss, onSuccess) {
     status.style.display = 'none';
 
     // keys name / contact / service / budget are what the admin panel already reads
-    const data = { name, contact, email, service, budget: '-', heardFrom, purpose };
+    const data = { name, contact, email, country, service, budget: '-', heardFrom, purpose };
 
     try {
       const { db } = await import('./firebase-config.js');
@@ -234,8 +269,6 @@ function showPopup(onDismiss, onSuccess) {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, ...waFields(data.contact), source: 'Popup', page: location.pathname })
       }).catch(err => console.error('Notification routing dropped:', err));
-
-      if (typeof fbq === 'function') fbq('track', 'Lead');
 
       if (typeof fbq === 'function') fbq('track', 'Lead');
       window.dataLayer = window.dataLayer || [];

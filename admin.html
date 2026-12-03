@@ -70,8 +70,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3 style="color: #ffd700;">Recent Client Enquiries</h3>
     <div style="overflow-x: auto; margin-bottom: 40px;">
       <table>
-        <thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Service</th><th>Budget</th><th>Source</th><th>How Found Us</th><th>Purpose</th><th>Action</th></tr></thead>
-        <tbody id="enquiry-list"><tr><td colspan="9" style="text-align: center;">Loading data...</td></tr></tbody>
+        <thead><tr><th>Date</th><th>Name</th>
+        <th>Phone Number</th>
+        <th>Email Address</th>
+        <th>Country</th>
+        <th>Contact Options</th>
+        <th>Service</th><th>Budget</th><th>Source</th><th>How Found Us</th><th>Purpose</th><th>Action</th></tr></thead>
+        <tbody id="enquiry-list"><tr><td colspan="12" style="text-align: center;">Loading data...</td></tr></tbody>
       </table>
     </div>
 
@@ -508,6 +513,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const esc = (v) => String(v ?? '-').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     // Data Fetching Function
+
+    function contactActions(data) {
+
+        const phone = String(data.contact || '')
+            .trim()
+            .replace(/[\s()-]/g, '');
+
+        const email = String(data.email || '').trim();
+
+        const validPhone = /^\+[1-9]\d{6,14}$/.test(phone);
+
+        const validEmail =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        const buttonStyle =
+            'display:inline-block;' +
+            'padding:7px 10px;' +
+            'margin:3px;' +
+            'border-radius:5px;' +
+            'color:#fff;' +
+            'text-decoration:none;' +
+            'font-size:12px;';
+
+        let buttons = '';
+
+        if (validPhone) {
+
+            buttons += `
+                <a href="tel:${phone}"
+                   style="${buttonStyle}background:#2563eb;">
+                    Call
+                </a>
+
+                <a href="https://wa.me/${phone.slice(1)}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="${buttonStyle}background:#15803d;">
+                    WhatsApp
+                </a>
+            `;
+        }
+
+        if (validEmail) {
+
+            buttons += `
+                <a href="mailto:${esc(encodeURIComponent(email))}"
+                   style="${buttonStyle}background:#9333ea;">
+                    Email
+                </a>
+            `;
+        }
+
+        return buttons || 'Contact unavailable';
+    }
+    
     function fetchData() {
       // 1. Fetch Enquiries with Dynamic Eviction Controls
       const qE = query(collection(db, "enquiries"), orderBy("timestamp", "desc"));
@@ -515,14 +575,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const listE = document.getElementById('enquiry-list');
         if(listE) {
           listE.innerHTML = '';
-          if (snapE.empty) listE.innerHTML = `<tr><td colspan="9" style="text-align: center;">No enquiries yet.</td></tr>`;
+          if (snapE.empty) listE.innerHTML = `<tr><td colspan="12" style="text-align: center;">No enquiries yet.</td></tr>`;
           snapE.forEach(d => {
             const data = d.data();
             const tr = document.createElement('tr');
             tr.innerHTML = `
               <td>${data.timestamp ? new Date(data.timestamp.toDate()).toLocaleDateString() : 'New'}</td>
               <td>${esc(data.name)}</td>
-              <td>${esc(data.contact)}</td>
+              
+        <td>${esc(data.contact || 'Not provided')}</td>
+        <td>${esc(data.email || 'Not provided')}</td>
+        <td>${esc(data.country || 'Not provided')}</td>
+        <td>${contactActions(data)}</td>
+        
               <td>${esc(data.service)}</td>
               <td>${esc(data.budget)}</td>
               <td>${esc(data.source || 'Homepage Form')}</td>

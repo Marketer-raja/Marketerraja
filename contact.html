@@ -1554,15 +1554,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="text" id="ct-name" name="name" placeholder="e.g., Raja Kumar" autocomplete="name" required>
           </div>
           <div class="c-field">
-            <label for="ct-contact">Phone / WhatsApp <i>*</i></label>
-            <input type="tel" id="ct-contact" name="contact" placeholder="e.g., 98765 43210" autocomplete="tel" required>
+            <label for="ct-contact">Phone / WhatsApp (with country code) <i>*</i></label>
+            <input type="tel" id="ct-contact" name="contact" placeholder="e.g., +60 123456789" autocomplete="tel" required>
           </div>
         </div>
 
         <div class="c-field">
-          <label for="ct-email">Email</label>
-          <input type="email" id="ct-email" name="email" placeholder="you@company.com" autocomplete="email">
+          <label for="ct-email">Email Address <i>*</i></label>
+          <input type="email" id="ct-email" name="email" placeholder="you@company.com" autocomplete="email" required>
         </div>
+    <div class="c-field">
+        <label for="ct-country">
+            Country <i>*</i>
+        </label>
+
+        <input
+            type="text"
+            id="ct-country"
+            name="country"
+            placeholder="e.g., Malaysia"
+            autocomplete="country-name"
+            maxlength="100"
+            required
+        >
+    </div>
+    
 
         <div class="c-row">
           <div class="c-field">
@@ -1872,8 +1888,21 @@ if(toggleBtn && navLinks){
   import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
-  // Builds a valid WhatsApp number/link (digits only, India code added) for the alert email's "Open WhatsApp chat" button
-  const waFields = (c) => { let d = String(c || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; const ok = d.length >= 11 && !/@/.test(String(c)); return { whatsapp: ok ? d : '', whatsapp_link: ok ? 'https://wa.me/' + d : '' }; };
+  // Builds a valid WhatsApp number/link (digits only, International country code) for the alert email's "Open WhatsApp chat" button
+  const waFields = (contact) => {
+    const phone = String(contact || '')
+        .replace(/[\s()-]/g, '');
+
+    const valid = /^\+[1-9]\d{6,14}$/.test(phone);
+    const digits = valid ? phone.slice(1) : '';
+
+    return {
+        whatsapp: digits,
+        whatsapp_link: valid
+            ? 'https://wa.me/' + digits
+            : ''
+    };
+};
 
 
   async function pushWhatsAppNotification(payload) {
@@ -1906,23 +1935,24 @@ if(toggleBtn && navLinks){
       if (document.getElementById('ct-website').value) return;
 
       const name    = document.getElementById('ct-name').value.trim();
-      const contact = document.getElementById('ct-contact').value.trim();
+      const contact = document.getElementById('ct-contact').value.trim().replace(/[\s()-]/g, '');
+const country = document.getElementById('ct-country').value.trim();
       const email   = document.getElementById('ct-email').value.trim();
       const service = document.getElementById('ct-service').value;
       const budget  = document.getElementById('ct-budget').value.trim();
       const message = document.getElementById('ct-message').value.trim();
 
       // validation
-      if (!name || !contact || !service) {
-        showStatus("Please fill in your name, phone/WhatsApp and the service you need.", "#ff0080");
+      if (!name || !contact || !country || !service) {
+        showStatus("Please fill in your country, name, phone/WhatsApp and the service you need.", "#ff0080");
         return;
       }
       const digits = contact.replace(/\D/g, '');
-      if (digits.length < 10) {
-        showStatus("Please enter a valid phone number (at least 10 digits).", "#ff0080");
+      if (!/^\+[1-9]\d{6,14}$/.test(contact)) {
+        showStatus("Enter a valid phone number beginning with + and your country code.", "#ff0080");
         return;
       }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showStatus("Please enter a valid email address.", "#ff0080");
         return;
       }
@@ -1932,7 +1962,7 @@ if(toggleBtn && navLinks){
       status.style.display = 'none';
 
       // Same keys the admin panel already reads (name, contact, service, budget)
-      const data = { name, contact, service, budget, email, message };
+      const data = { name, contact, service, budget, email, country, message };
 
       try {
         await addDoc(collection(db, "enquiries"), { ...data, source: "Contact Page", timestamp: serverTimestamp() });

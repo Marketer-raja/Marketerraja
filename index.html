@@ -1686,7 +1686,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <input type="text" id="eq-name" aria-label="Your name" placeholder="Your Name" required style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none;">
     
-    <input type="tel" id="eq-contact" aria-label="WhatsApp or phone number" placeholder="WhatsApp / Phone Number (e.g., 98765 43210)" autocomplete="tel" required style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none;">
+    <input type="tel" id="eq-contact" aria-label="WhatsApp or phone number" placeholder="Phone Number with Country Code (e.g., +60 123456789)" autocomplete="tel" required style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none;">
+    <input
+        type="email"
+        id="eq-email"
+        placeholder="Email Address (Required)"
+        aria-label="Email address"
+        autocomplete="email"
+        required
+        style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none;"
+    >
+
+    <input
+        type="text"
+        id="eq-country"
+        placeholder="Country (Required)"
+        aria-label="Country"
+        autocomplete="country-name"
+        maxlength="100"
+        required
+        style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none;"
+    >
+    
     
     <select id="eq-service" aria-label="Service required" required style="padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none; appearance: auto;">
       <option value="" disabled selected>Select a Service</option>
@@ -2131,15 +2152,36 @@ if(toggleBtn && navLinks){
   import { collection, addDoc, serverTimestamp, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   // Automated Webhook Push Protocol
-  // Builds a valid WhatsApp number/link (digits only, India code added) for the alert email's "Open WhatsApp chat" button
-  const waFields = (c) => { let d = String(c || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; const ok = d.length >= 11 && !/@/.test(String(c)); return { whatsapp: ok ? d : '', whatsapp_link: ok ? 'https://wa.me/' + d : '' }; };
+  // Builds a valid WhatsApp number/link (digits only, International country code) for the alert email's "Open WhatsApp chat" button
+  const waFields = (contact) => {
+    const phone = String(contact || '')
+        .replace(/[\s()-]/g, '');
 
-  async function pushWhatsAppNotification(name, contact, service, budget) {
+    const valid = /^\+[1-9]\d{6,14}$/.test(phone);
+    const digits = valid ? phone.slice(1) : '';
+
+    return {
+        whatsapp: digits,
+        whatsapp_link: valid
+            ? 'https://wa.me/' + digits
+            : ''
+    };
+};
+
+  
+        async function pushWhatsAppNotification(
+            name, contact, service, budget, email, country
+        )
+         {
     const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
 
     const payload = {
       name: name,
-      contact: contact,
+      
+        contact: contact,
+        email: email,
+        country: country,
+        
       service: service,
       budget: budget,
       source: "Homepage",
@@ -2167,33 +2209,65 @@ if(toggleBtn && navLinks){
       const statusMsg = document.getElementById('eq-status');
       
       const leadName = document.getElementById('eq-name').value;
-      const leadContact = document.getElementById('eq-contact').value;
+      
+        const leadContact = document
+            .getElementById('eq-contact')
+            .value.trim()
+            .replace(/[\s()-]/g, '');
+
+        const leadEmail = document
+            .getElementById('eq-email')
+            .value.trim();
+
+        const leadCountry = document
+            .getElementById('eq-country')
+            .value.trim();
+        
       const leadService = document.getElementById('eq-service').value;
       const leadBudget = document.getElementById('eq-budget').value;
 
       // WhatsApp follow-up needs a real phone number
-      if (leadContact.replace(/\D/g, '').length < 10) {
+      if (
+            !/^\+[1-9]\d{6,14}$/.test(leadContact) ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(leadEmail) ||
+            !leadCountry
+        ) {
         statusMsg.style.color = "#ff0080";
-        statusMsg.textContent = "Please enter a valid WhatsApp / phone number (at least 10 digits).";
+        statusMsg.textContent = "Enter a valid email, country and phone number with international country code.";
         statusMsg.style.display = "block";
         return;
       }
       
-      btn.textContent = "SENDING...";
+      btn.disabled = true;
+btn.textContent = "SENDING...";
       statusMsg.style.display = "none";
 
       try {
         // Write cleanly to Firestore with matching keys
         await addDoc(collection(db, "enquiries"), {
           name: leadName,
-          contact: leadContact,
+          
+        contact: leadContact,
+        email: leadEmail,
+        country: leadCountry,
+        source: "Homepage",
+        
           service: leadService,
           budget: leadBudget,
           timestamp: serverTimestamp() // <-- This will now run perfectly without crashing
         });
 
         // Fire instant Make automation webhook
-        await pushWhatsAppNotification(leadName, leadContact, leadService, leadBudget);
+        
+        await pushWhatsAppNotification(
+            leadName,
+            leadContact,
+            leadService,
+            leadBudget,
+            leadEmail,
+            leadCountry
+        );
+        
 
         // UI View State Modifications
         statusMsg.style.color = "#00ff88";
@@ -2207,7 +2281,8 @@ if(toggleBtn && navLinks){
         statusMsg.textContent = "Error sending enquiry. Please try again.";
         statusMsg.style.display = "block";
       } finally {
-        btn.textContent = "SUBMIT ENQUIRY";
+        btn.disabled = false;
+btn.textContent = "SUBMIT ENQUIRY";
       }
     });
   }
