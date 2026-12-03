@@ -1,0 +1,64 @@
+
+@import url("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css");
+
+.iti {
+    width: 100%;
+    display: block;
+}
+
+.iti input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.iti__selected-dial-code {
+    color: #ffffff;
+}
+
+.iti__selected-country {
+    background: transparent;
+    color: #ffffff;
+}
+
+.iti__dropdown-content {
+    background: #07132e;
+    color: #ffffff;
+    border: 1px solid #00f5ff;
+    border-radius: 6px;
+    z-index: 999999;
+}
+
+.iti__country-list {
+    background: #07132e;
+    color: #ffffff;
+    max-height: 250px;
+}
+
+.iti__search-input {
+    background: #030b19;
+    color: #ffffff;
+    padding: 10px;
+}
+
+.iti__dial-code {
+    color: #00f5ff;
+}
+
+.iti__country:hover,
+.iti__highlight {
+    background: rgba(0, 245, 255, 0.15);
+}
+
+input[autocomplete="country-name"][readonly] {
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .iti {
+        max-width: 100%;
+    }
+
+    .iti__dropdown-content {
+        max-width: 90vw;
+    }
+}
