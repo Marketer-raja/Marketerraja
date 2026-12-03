@@ -1,9 +1,12 @@
 
 @import url("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css");
 
+/* International phone number field */
+
 .iti {
     width: 100%;
     display: block;
+    color-scheme: dark;
 }
 
 .iti input {
@@ -12,53 +15,126 @@
 }
 
 .iti__selected-dial-code {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .iti__selected-country {
     background: transparent;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .iti__dropdown-content {
-    background: #07132e;
-    color: #ffffff;
+    background: #07132e !important;
+    color: #ffffff !important;
     border: 1px solid #00f5ff;
     border-radius: 6px;
     z-index: 999999;
 }
 
 .iti__country-list {
-    background: #07132e;
-    color: #ffffff;
+    background: #07132e !important;
+    color: #ffffff !important;
     max-height: 250px;
 }
 
-.iti__search-input {
-    background: #030b19;
-    color: #ffffff;
-    padding: 10px;
+.iti__country-name {
+    color: #ffffff !important;
 }
 
 .iti__dial-code {
-    color: #00f5ff;
+    color: #00f5ff !important;
+}
+
+.iti__search-input {
+    background: #030b19 !important;
+    color: #ffffff !important;
+    padding: 10px;
 }
 
 .iti__country:hover,
 .iti__highlight {
-    background: rgba(0, 245, 255, 0.15);
+    background: #143052 !important;
+    color: #ffffff !important;
 }
 
-input[autocomplete="country-name"][readonly] {
-    cursor: default;
+
+/* Preferred contact method */
+
+.enquiry-preferred-contact {
+    width: 100%;
+    box-sizing: border-box;
 }
+
+.enquiry-preferred-contact label {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.enquiry-contact-select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #030b19 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 4px;
+    font-family: inherit;
+    outline: none;
+    color-scheme: dark;
+}
+
+.enquiry-contact-select:focus {
+    border-color: #00f5ff;
+    box-shadow: 0 0 10px rgba(0,245,255,.15);
+}
+
+
+/* Fix invisible dropdown options in ALL enquiry forms */
+
+#enquiry-form select,
+#contact-form select,
+#course-form select,
+.mr-lp-form select {
+    background-color: #030b19 !important;
+    color: #ffffff !important;
+    color-scheme: dark !important;
+}
+
+#enquiry-form select option,
+#contact-form select option,
+#course-form select option,
+.mr-lp-form select option {
+    background-color: #07132e !important;
+    color: #ffffff !important;
+}
+
+#enquiry-form select option:checked,
+#contact-form select option:checked,
+#course-form select option:checked,
+.mr-lp-form select option:checked {
+    background-color: #143052 !important;
+    color: #ffffff !important;
+}
+
+
+/* Mobile responsiveness */
 
 @media (max-width: 600px) {
+
     .iti {
         max-width: 100%;
     }
 
     .iti__dropdown-content {
         max-width: 90vw;
+    }
+
+    .enquiry-contact-select {
+        font-size: 16px;
     }
 }
