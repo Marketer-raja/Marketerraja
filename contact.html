@@ -1431,6 +1431,7 @@ body{
   .c-faq summary{font-size:12px;padding:16px;}
 }
 </style>
+<link rel="stylesheet" href="./enquiry-contact.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1884,7 +1885,8 @@ if(toggleBtn && navLinks){
 
 <!-- ══════════ FORM SUBMISSION (same Firestore + Make webhook as homepage) ══════════ -->
 <script type="module">
-  import { db } from "./firebase-config.js";
+  import { setupEnquiryContact } from "./enquiry-contact.js";
+import { db } from "./firebase-config.js";
   import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
@@ -1918,6 +1920,7 @@ if(toggleBtn && navLinks){
   }
 
   const form   = document.getElementById('contact-form');
+const contactFields = setupEnquiryContact(form, "ct");
   const btn    = document.getElementById('ct-submit');
   const status = document.getElementById('ct-status');
 
@@ -1935,8 +1938,14 @@ if(toggleBtn && navLinks){
       if (document.getElementById('ct-website').value) return;
 
       const name    = document.getElementById('ct-name').value.trim();
-      const contact = document.getElementById('ct-contact').value.trim().replace(/[\s()-]/g, '');
-const country = document.getElementById('ct-country').value.trim();
+      
+        const contactDetails = await contactFields.read();
+
+        if (!contactDetails) return;
+
+        const contact = contactDetails.contact;
+        
+const country = contactDetails.country;
       const email   = document.getElementById('ct-email').value.trim();
       const service = document.getElementById('ct-service').value;
       const budget  = document.getElementById('ct-budget').value.trim();
@@ -1962,7 +1971,10 @@ const country = document.getElementById('ct-country').value.trim();
       status.style.display = 'none';
 
       // Same keys the admin panel already reads (name, contact, service, budget)
-      const data = { name, contact, service, budget, email, country, message };
+      
+        const data = {
+            ...contactDetails,
+         name, contact, service, budget, email, country, message };
 
       try {
         await addDoc(collection(db, "enquiries"), { ...data, source: "Contact Page", timestamp: serverTimestamp() });

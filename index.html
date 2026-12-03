@@ -1369,6 +1369,7 @@ body{
 
 
 </style>
+<link rel="stylesheet" href="./enquiry-contact.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2093,7 +2094,8 @@ if(toggleBtn && navLinks){
 
  <script type="module">
   // 1. Import your config and Firestore functions
-  //import { db } from "./firebase-config.js";
+  //import { setupEnquiryContact } from "./enquiry-contact.js";
+import { db } from "./firebase-config.js";
   //import { collection, getDocs, orderBy, query, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";//
 
      // Add serverTimestamp to the list of elements inside the brackets
@@ -2170,7 +2172,7 @@ if(toggleBtn && navLinks){
 
   
         async function pushWhatsAppNotification(
-            name, contact, service, budget, email, country
+            name, contact, service, budget, email, country, countryCode, countryISO, preferredContact
         )
          {
     const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
@@ -2180,7 +2182,12 @@ if(toggleBtn && navLinks){
       
         contact: contact,
         email: email,
+        
         country: country,
+        countryCode,
+        countryISO,
+        preferredContact,
+        
         
       service: service,
       budget: budget,
@@ -2201,7 +2208,13 @@ if(toggleBtn && navLinks){
 
   // Active form listener setup
   const enquiryForm = document.getElementById('enquiry-form');
-  if (enquiryForm) {
+  
+        if (enquiryForm) {
+
+            const contactFields = setupEnquiryContact(
+                enquiryForm, "eq"
+            );
+        
     enquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault(); 
       
@@ -2210,18 +2223,19 @@ if(toggleBtn && navLinks){
       
       const leadName = document.getElementById('eq-name').value;
       
-        const leadContact = document
-            .getElementById('eq-contact')
-            .value.trim()
-            .replace(/[\s()-]/g, '');
+        
+        const contactDetails = await contactFields.read();
+
+        if (!contactDetails) return;
+
+        const leadContact = contactDetails.contact;
+        
 
         const leadEmail = document
             .getElementById('eq-email')
             .value.trim();
 
-        const leadCountry = document
-            .getElementById('eq-country')
-            .value.trim();
+        const leadCountry = contactDetails.country;
         
       const leadService = document.getElementById('eq-service').value;
       const leadBudget = document.getElementById('eq-budget').value;
@@ -2249,7 +2263,12 @@ btn.textContent = "SENDING...";
           
         contact: leadContact,
         email: leadEmail,
+        
         country: leadCountry,
+        countryCode: contactDetails.countryCode,
+        countryISO: contactDetails.countryISO,
+        preferredContact: contactDetails.preferredContact,
+        
         source: "Homepage",
         
           service: leadService,
@@ -2264,9 +2283,14 @@ btn.textContent = "SENDING...";
             leadContact,
             leadService,
             leadBudget,
-            leadEmail,
-            leadCountry
+            
+        leadEmail,
+        leadCountry,
+        contactDetails.countryCode,
+        contactDetails.countryISO,
+        contactDetails.preferredContact
         );
+        
         
 
         // UI View State Modifications

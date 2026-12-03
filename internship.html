@@ -1489,6 +1489,7 @@ body{
 @media(max-width:900px){.k-intern{grid-template-columns:repeat(2,1fr);} .k-stats{grid-template-columns:repeat(2,1fr);} .k-stats .hstat:nth-child(2){border-right:none;} .k-stats .hstat:nth-child(-n+2){border-bottom:1px solid var(--border);}}
 @media(max-width:600px){#k-hero{padding:120px 5vw 50px;} .k-intern{gap:14px;} .k-month{padding:24px 12px;} .k-month-n{font-size:44px;} .k-price{padding:34px 20px;}}
 </style>
+<link rel="stylesheet" href="./enquiry-contact.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1898,7 +1899,8 @@ if(toggleBtn && navLinks){
 
 
 <script type="module">
-  import { db } from "./firebase-config.js";
+  import { setupEnquiryContact } from "./enquiry-contact.js";
+import { db } from "./firebase-config.js";
   import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx";
@@ -1919,6 +1921,7 @@ if(toggleBtn && navLinks){
 };
 
   const form = document.getElementById('course-form');
+const contactFields = setupEnquiryContact(form, "cf");
   const btn = document.getElementById('cf-submit');
   const status = document.getElementById('cf-status');
   const show = (m, col) => { status.style.color = col; status.textContent = m; status.style.display = 'block'; };
@@ -1928,8 +1931,14 @@ if(toggleBtn && navLinks){
     if (document.getElementById('cf-website').value) return;
 
     const name = document.getElementById('cf-name').value.trim();
-    const contact = document.getElementById('cf-contact').value.trim().replace(/[\s()-]/g, '');
-const country = document.getElementById('cf-country').value.trim();
+    
+        const contactDetails = await contactFields.read();
+
+        if (!contactDetails) return;
+
+        const contact = contactDetails.contact;
+        
+const country = contactDetails.country;
     const email = document.getElementById('cf-email').value.trim();
     const mode = document.getElementById('cf-mode').value; // course status
     const internship = document.getElementById('cf-intern').value;
@@ -1942,7 +1951,10 @@ const country = document.getElementById('cf-country').value.trim();
     btn.disabled = true; btn.textContent = "SENDING..."; status.style.display = 'none';
 
     // keys match what the admin panel already reads (name, contact, service, budget)
-    const data = {
+    
+        const data = {
+            ...contactDetails,
+        
       name, contact, email, country, message,
       service: "Internship (" + internship + ")",
       budget: "Internship",

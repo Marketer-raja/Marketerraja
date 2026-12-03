@@ -74,9 +74,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <th>Phone Number</th>
         <th>Email Address</th>
         <th>Country</th>
+        
+        <th>Preferred Contact Method</th>
         <th>Contact Options</th>
+        
         <th>Service</th><th>Budget</th><th>Source</th><th>How Found Us</th><th>Purpose</th><th>Action</th></tr></thead>
-        <tbody id="enquiry-list"><tr><td colspan="12" style="text-align: center;">Loading data...</td></tr></tbody>
+        <tbody id="enquiry-list"><tr><td colspan="13" style="text-align: center;">Loading data...</td></tr></tbody>
       </table>
     </div>
 
@@ -575,7 +578,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const listE = document.getElementById('enquiry-list');
         if(listE) {
           listE.innerHTML = '';
-          if (snapE.empty) listE.innerHTML = `<tr><td colspan="12" style="text-align: center;">No enquiries yet.</td></tr>`;
+          if (snapE.empty) listE.innerHTML = `<tr><td colspan="13" style="text-align: center;">No enquiries yet.</td></tr>`;
           snapE.forEach(d => {
             const data = d.data();
             const tr = document.createElement('tr');
@@ -586,7 +589,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <td>${esc(data.contact || 'Not provided')}</td>
         <td>${esc(data.email || 'Not provided')}</td>
         <td>${esc(data.country || 'Not provided')}</td>
+        
+        <td>
+            ${esc(data.preferredContact || 'Not provided')}
+        </td>
+
         <td>${contactActions(data)}</td>
+        
         
               <td>${esc(data.service)}</td>
               <td>${esc(data.budget)}</td>

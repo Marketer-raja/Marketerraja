@@ -1,3 +1,4 @@
+import { setupEnquiryContact } from "./enquiry-contact.js";
 /* ═══════════════════════════════════════════════════════════
    Marketer Raja — Lead Capture Popup
    • First popup appears 3 seconds after the visitor enters the site
@@ -199,7 +200,24 @@ function showPopup(onDismiss, onSuccess) {
   requestAnimationFrame(() => overlay.classList.add('mr-show'));
 
   const $ = (id) => overlay.querySelector('#' + id);
-  const form = overlay.querySelector('form');
+  
+        const form = overlay.querySelector('form');
+
+        if (!document.querySelector(
+            'link[href="./enquiry-contact.css"]'
+        )) {
+            const css = document.createElement("link");
+
+            css.rel = "stylesheet";
+            css.href = "./enquiry-contact.css";
+
+            document.head.appendChild(css);
+        }
+
+        const contactFields = setupEnquiryContact(
+            form, "mr-lp"
+        );
+        
   const submitBtn = overlay.querySelector('.mr-lp-submit');
   const status = overlay.querySelector('.mr-lp-status');
   setTimeout(() => $('mr-lp-name').focus({ preventScroll: true }), 350);
@@ -230,11 +248,15 @@ function showPopup(onDismiss, onSuccess) {
 
     const name = $('mr-lp-name').value.trim();
     
-        const contact = $('mr-lp-contact')
-            .value.trim()
-            .replace(/[\s()-]/g, '');
+        
+        const contactDetails = await contactFields.read();
 
-        const country = $('mr-lp-country').value.trim();
+        if (!contactDetails) return;
+
+        const contact = contactDetails.contact;
+        
+
+        const country = contactDetails.country;
         
     const heardFrom = $('mr-lp-heard').value;
     const purpose = $('mr-lp-purpose').value;
@@ -257,7 +279,10 @@ function showPopup(onDismiss, onSuccess) {
     status.style.display = 'none';
 
     // keys name / contact / service / budget are what the admin panel already reads
-    const data = { name, contact, email, country, service, budget: '-', heardFrom, purpose };
+    
+        const data = {
+            ...contactDetails,
+         name, contact, email, country, service, budget: '-', heardFrom, purpose };
 
     try {
       const { db } = await import('./firebase-config.js');
