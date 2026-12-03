@@ -1,7 +1,4 @@
 
-// Shared international contact fields
-// Marketer Raja
-
 import intlTelInput from
     "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/+esm";
 
@@ -15,51 +12,44 @@ export function setupEnquiryContact(form, prefix) {
         "#" + prefix + "-country"
     );
 
-    if (!phoneInput || !countryInput) {
-        throw new Error("Contact fields not found");
+    if (!phoneInput) {
+        throw new Error("Phone input not found");
     }
 
     phoneInput.placeholder = "Enter phone number";
+    phoneInput.required = true;
 
     const iti = intlTelInput(phoneInput, {
         initialCountry: "in",
         separateDialCode: true,
         nationalMode: true,
         countrySearch: true,
+
         loadUtils: () => import(
             "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
         )
     });
 
-    function syncCountry() {
-
-        const selected = iti.getSelectedCountryData();
-
-        countryInput.value = selected.name || "";
-
+    phoneInput.addEventListener("countrychange", () => {
         phoneInput.setCustomValidity("");
-    }
-
-    countryInput.readOnly = true;
-
-    countryInput.title =
-        "Change your country using the flag next to your phone number";
-
-    phoneInput.addEventListener(
-        "countrychange",
-        syncCountry
-    );
+    });
 
     phoneInput.addEventListener("input", () => {
         phoneInput.setCustomValidity("");
     });
 
-    syncCountry();
+    // Create preferred contact method field.
 
     const methodContainer = document.createElement("div");
 
     methodContainer.className =
-        prefix === "mr-lp" ? "mr-lp-field" : "c-field";
+        prefix === "mr-lp"
+            ? "mr-lp-field"
+            : "c-field";
+
+    methodContainer.classList.add(
+        "enquiry-preferred-contact"
+    );
 
     methodContainer.innerHTML = `
         <label for="${prefix}-preferred-contact">
@@ -69,31 +59,63 @@ export function setupEnquiryContact(form, prefix) {
 
         <select
             id="${prefix}-preferred-contact"
+            name="preferredContact"
+            class="enquiry-contact-select"
             required
-            style="
-                width:100%;
-                padding:12px;
-                margin-top:8px;
-                background:#030b19;
-                color:#ffffff;
-                border:1px solid rgba(255,255,255,.2);
-                border-radius:4px;
-                font-family:inherit;
-            "
         >
-            <option value="">Select contact method</option>
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="Phone Call">Phone Call</option>
-            <option value="Email">Email</option>
-            <option value="Any Method">Any of the above</option>
+            <option value="">
+                Select contact method
+            </option>
+
+            <option value="WhatsApp">
+                WhatsApp
+            </option>
+
+            <option value="Phone Call">
+                Phone Call
+            </option>
+
+            <option value="Email">
+                Email
+            </option>
+
+            <option value="Any Method">
+                Any of the above
+            </option>
         </select>
     `;
 
-    const countryContainer = countryInput.closest(
-        ".c-field, .mr-lp-field"
-    ) || countryInput;
+    // Remove the separate country field.
 
-    countryContainer.after(methodContainer);
+    if (countryInput) {
+
+        const countryContainer =
+            countryInput.closest(
+                ".c-field, .mr-lp-field"
+            ) || countryInput;
+
+        countryContainer.replaceWith(
+            methodContainer
+        );
+
+    } else {
+
+        const emailInput = form.querySelector(
+            "#" + prefix + "-email"
+        );
+
+        const emailContainer =
+            emailInput?.closest(
+                ".c-field, .mr-lp-field"
+            ) || emailInput;
+
+        if (emailContainer) {
+            emailContainer.after(methodContainer);
+        } else {
+            phoneInput.closest(".iti")
+                .after(methodContainer);
+        }
+    }
 
     const methodInput = form.querySelector(
         "#" + prefix + "-preferred-contact"
@@ -104,48 +126,69 @@ export function setupEnquiryContact(form, prefix) {
         setTimeout(() => {
             iti.setCountry("in");
             phoneInput.value = "";
-            syncCountry();
+            phoneInput.setCustomValidity("");
+            methodInput.value = "";
         }, 0);
 
     });
 
     async function read() {
 
-        await iti.promise;
+        try {
 
-        const selected = iti.getSelectedCountryData();
+            await iti.promise;
 
-        const phoneValid =
-            phoneInput.value.trim() !== "" &&
-            iti.isValidNumber();
+            const selected =
+                iti.getSelectedCountryData();
 
-        if (!phoneValid) {
+            if (
+                !phoneInput.value.trim() ||
+                !iti.isValidNumber()
+            ) {
 
-            phoneInput.setCustomValidity(
-                "Please enter a valid phone number."
+                phoneInput.setCustomValidity(
+                    "Please enter a valid phone number."
+                );
+
+                phoneInput.reportValidity();
+
+                return null;
+            }
+
+            phoneInput.setCustomValidity("");
+
+            if (!methodInput.value) {
+
+                methodInput.reportValidity();
+
+                return null;
+            }
+
+            // Save country automatically without
+            // displaying a separate country field.
+
+            return {
+                contact: iti.getNumber(),
+                country: selected.name,
+                countryCode: "+" + selected.dialCode,
+                countryISO: selected.iso2,
+                preferredContact: methodInput.value
+            };
+
+        } catch (error) {
+
+            console.error(
+                "Phone validation failed:",
+                error
             );
 
-            phoneInput.reportValidity();
+            alert(
+                "Phone validation could not load. " +
+                "Please refresh the page and try again."
+            );
 
             return null;
         }
-
-        phoneInput.setCustomValidity("");
-
-        if (!methodInput.value) {
-
-            methodInput.reportValidity();
-
-            return null;
-        }
-
-        return {
-            contact: iti.getNumber(),
-            country: selected.name,
-            countryCode: "+" + selected.dialCode,
-            countryISO: selected.iso2,
-            preferredContact: methodInput.value
-        };
     }
 
     return { read };
