@@ -1429,6 +1429,19 @@ body{
   .c-map-bar{flex-direction:column;align-items:flex-start;}
   .c-faq summary{font-size:12px;padding:16px;}
 }
+
+/* Centered responsive layout update */
+#enquiry .c-split{grid-template-columns:minmax(0,1fr);max-width:1000px;gap:28px;justify-items:center;}
+#enquiry .c-form-box{width:100%;max-width:700px;text-align:center;box-sizing:border-box;}
+#enquiry .c-form-box .mr-enquiry-trigger{margin:0 auto;}
+#enquiry .c-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;align-items:stretch;}
+#enquiry .c-panel{text-align:center;min-width:0;}
+#enquiry .c-step{max-width:340px;margin-left:auto;margin-right:auto;text-align:left;}
+#enquiry .c-trust{align-items:center;text-align:center;}
+#enquiry .c-trust li{justify-content:center;}
+#enquiry .c-side>.btn-primary{grid-column:1/-1;justify-self:center;max-width:100%;text-align:center;}
+@media(max-width:700px){#enquiry .c-side{grid-template-columns:minmax(0,1fr);}#enquiry .c-panel{width:100%;box-sizing:border-box;}}
+
 </style>
 <link rel="stylesheet" href="./enquiry-contact.css">
 </head>

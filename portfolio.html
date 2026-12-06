@@ -47,7 +47,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 
   
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 /* ── CSS RESET & VARIABLES ── */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -825,6 +824,35 @@ html{scroll-padding-top:var(--nav-h);}
     padding-top: 10px !important;
   }
 }
+
+/* Centered responsive layout update */
+footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+footer .footer-brand p{margin-left:auto;margin-right:auto;}
+footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
+footer .footer-box ul{padding-left:0;}
+footer .footer-locations summary{justify-content:center;}
+footer .footer-bottom{text-align:center;}
+@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
+
+
+/* Centered responsive layout update */
+#portfolio{text-align:center;}
+#portfolio .sec-tag{justify-content:center;}
+#portfolio .sec-desc{margin:0 auto;max-width:750px;}
+#portfolio .port-insights-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:1250px;margin:28px auto 0;}
+#portfolio .port-insight-card{flex:1 1 240px;max-width:400px;text-align:center;box-sizing:border-box;}
+#portfolio .portfolio-project-heading{margin-top:64px;}
+#portfolio .portfolio-status{color:var(--muted);margin:20px auto;line-height:1.6;}
+#portfolio .portfolio-status[hidden]{display:none;}
+#portfolio .port-clients-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1250px;margin:28px auto 0;}
+#portfolio .port-client-card{flex:1 1 250px;max-width:380px;min-width:0;box-sizing:border-box;text-align:center;overflow-wrap:anywhere;}
+#portfolio .port-card-icon{margin:0 auto 12px;}
+#portfolio .port-card-name{font-size:15px;}
+#portfolio .port-metric-row{gap:12px;text-align:left;}
+#portfolio .port-metric-value{text-align:right;}
+@media(max-width:600px){#portfolio .port-client-card,#portfolio .port-insight-card{flex-basis:100%;max-width:420px;}#portfolio .portfolio-project-heading{margin-top:40px;}}
+
 </style>
 </head>
 <body>
@@ -886,14 +914,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="port-hero-tag"><div class="tag-blink"></div> Marketing &amp; Development · Work Overview</div>
   <h1 class="port-h1">Our <span class="c">Marketing</span><br>and <span class="p">Development Work.</span></h1>
   <p class="port-hero-sub">Learn about our services and approach. Project examples can be discussed subject to client permission and verification.</p>
-  <div class="hero-rate-badge">
-    <span class="hero-rate-num">60.85%</span>
-    <span class="hero-rate-label">Average Conversion Rate Across Cohort</span>
-  </div>
 </section>
 
 <!-- ── PORTFOLIO ── -->
-<section id="portfolio"><div class="port-section-header"><div class="sec-tag">Project Approach</div><h2>Marketing <span class="g">and Development Services</span></h2><p class="sec-desc">We plan, implement and review services according to agreed project scope. Historical campaign results are not guarantees. Client-specific examples are shared only when verified and authorized.</p></div><div class="port-insights-grid reveal"><div class="port-insight-card"><div class="port-insight-title">SEO</div><div class="port-insight-desc">Search visibility and website optimization.</div></div><div class="port-insight-card"><div class="port-insight-title">Advertising</div><div class="port-insight-desc">Campaign planning and performance measurement.</div></div><div class="port-insight-card"><div class="port-insight-title">Development</div><div class="port-insight-desc">Responsive business websites and applications.</div></div></div></section>
+<section id="portfolio"><div class="port-section-header"><div class="sec-tag">Project Approach</div><h2>Marketing <span class="g">and Development Services</span></h2><p class="sec-desc">We plan, implement and review services according to agreed project scope. Historical campaign results are not guarantees. Client-specific examples are shared only when verified and authorized.</p></div><div class="port-insights-grid reveal"><div class="port-insight-card"><div class="port-insight-title">SEO</div><div class="port-insight-desc">Search visibility and website optimization.</div></div><div class="port-insight-card"><div class="port-insight-title">Advertising</div><div class="port-insight-desc">Campaign planning and performance measurement.</div></div><div class="port-insight-card"><div class="port-insight-title">Development</div><div class="port-insight-desc">Responsive business websites and applications.</div></div></div>
+  <div class="port-section-header portfolio-project-heading">
+    <div class="sec-tag">Portfolio</div>
+    <h2>Client <span class="c">Projects</span></h2>
+    <p class="sec-desc">Project information is provided by Marketer Raja. Historical results vary and do not guarantee future performance.</p>
+  </div>
+  <p id="portfolio-status" class="portfolio-status" role="status" aria-live="polite">Loading portfolio projects…</p>
+  <div id="dynamic-portfolio-grid" class="port-clients-grid" aria-label="Client projects"></div>
+</section>
 
 <!-- ── CTA ── -->
 <section id="port-cta">
@@ -1142,6 +1174,80 @@ document.addEventListener('click', e => {
 
 
   
+<script type="module">
+  // Display only the fields used by the existing portfolio admin form.
+  const grid = document.getElementById('dynamic-portfolio-grid');
+  const status = document.getElementById('portfolio-status');
+
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (value != null) node.textContent = String(value);
+    return node;
+  }
+
+  function projectCard(data) {
+    const card = element('article', 'port-client-card');
+    const header = element('div', 'port-card-header');
+    header.append(
+      element('div', 'port-card-icon', data.icon || '🚀'),
+      element('h3', 'port-card-name', data.name || 'Project'),
+      element('div', 'port-card-industry', data.industry || '')
+    );
+    const body = element('div', 'port-card-body');
+    if (Array.isArray(data.metrics)) {
+      for (const metric of data.metrics) {
+        if (!metric || typeof metric.label !== 'string' || metric.value == null) continue;
+        const row = element('div', 'port-metric-row');
+        row.append(element('span', 'port-metric-label', metric.label),
+          element('span', 'port-metric-value cyan', metric.value));
+        body.append(row);
+      }
+    }
+    if (typeof data.status === 'string' && data.status.trim()) {
+      const row = element('div', 'port-metric-row');
+      const state = data.status.trim().toUpperCase();
+      const classes = {ACTIVE:'port-badge-active', SCALING:'port-badge-scaling', STABLE:'port-badge-stable', RETIRED:'port-badge-retired'};
+      const badgeClass = Object.hasOwn(classes,state) ? classes[state] : 'port-badge-scale';
+      row.append(element('span','port-metric-label','STATUS'), element('span','port-badge '+badgeClass,state));
+      body.append(row);
+    }
+    card.append(header, body);
+    return card;
+  }
+
+  function renderPortfolio(snapshot) {
+    const fragment = document.createDocumentFragment();
+    let count = 0;
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      if (data.published === false) return;
+      fragment.append(projectCard(data));
+      count++;
+    });
+    grid.replaceChildren(fragment);
+    status.hidden = count > 0;
+    status.textContent = count ? '' : 'No portfolio projects are available at the moment.';
+  }
+
+  function showPortfolioError(error) {
+    console.error('Unable to load portfolio:', error);
+    status.hidden = false;
+    status.textContent = 'Portfolio projects are temporarily unavailable. Please try again later.';
+  }
+
+  async function connectPortfolio() {
+    try {
+      const { db } = await import('/firebase-config.js');
+      const { collection, query, orderBy, onSnapshot } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js');
+      const projects = query(collection(db, 'portfolio'), orderBy('timestamp', 'desc'));
+      onSnapshot(projects, renderPortfolio, showPortfolioError);
+    } catch (error) {
+      showPortfolioError(error);
+    }
+  }
+  connectPortfolio();
+</script>
 <script type="module" src="/lead-popup.js"></script>
 </body>  
 </html>
