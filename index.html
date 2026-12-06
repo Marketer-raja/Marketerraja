@@ -962,6 +962,22 @@ footer::before{
 .reveal-left.visible{opacity:1;transform:translateX(0);}
 .d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}.d4{transition-delay:.2s}
 
+/* ── FAQ TRANSITIONS ── */
+.faq-list .faq-item{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .45s ease, transform .45s ease, box-shadow .35s ease, border-color .35s ease, background-color .35s ease;
+}
+.faq-list.visible .faq-item{opacity:1;transform:translateY(0);}
+.faq-list.visible .faq-item:nth-child(1){transition-delay:.05s;}
+.faq-list.visible .faq-item:nth-child(2){transition-delay:.12s;}
+.faq-list.visible .faq-item:nth-child(3){transition-delay:.19s;}
+.faq-list.visible .faq-item:nth-child(4){transition-delay:.26s;}
+.faq-list .faq-item:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 24px rgba(0,245,255,.12);
+}
+
 /* ═══════════════════════════════════════
    RESPONSIVE BREAKPOINTS
 ═══════════════════════════════════════ */
@@ -1426,7 +1442,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="hero-inner">
 <div class="hero-tag"><div class="tag-blink"></div> Digital Marketing Company in Salem · SEO · Ads · Leads</div>
 <h1>Turn Your Business Into a <span class="c">Consistent</span><br/><span class="p">Lead Machine</span></h1>
-<center><p class="hero-sub">Marketer Raja is a digital marketing company in Salem. We serve businesses in Salem, Sankagiri, Elampillai, across India &amp; globally — we build and manage performance-driven systems that bring real enquiries and help you support sales opportunities, every month.</p></center><div style="text-align:center;margin:18px auto"><button type="button" class="mr-enquiry-trigger" data-mr-enquiry="default" style="display:inline-block;background:#25D366;color:#07132e;border:0;border-radius:4px;padding:15px 22px;font-family:Orbitron,monospace;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;text-align:center">REQUEST A CONSULTATION →</button><p style="font-size:13px;margin-top:12px;color:rgba(232,244,255,.7)">Optional. <a href="/privacy.html" style="color:#00f5ff">Privacy notice</a>.</p></div>
+<center><p class="hero-sub">Marketer Raja is a digital marketing company in Salem. We serve businesses in Salem, Sankagiri, Elampillai, across India &amp; globally — we build and manage performance-driven systems that bring real enquiries and help you support sales opportunities, every month.</p></center><div style="text-align:center;margin:18px auto"><button type="button" class="mr-enquiry-trigger" data-mr-enquiry="default" style="display:inline-block;background:#25D366;color:#07132e;border:0;border-radius:4px;padding:15px 22px;font-family:Orbitron,monospace;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;text-align:center">REQUEST A CONSULTATION →</button></div>
 <div class="hero-btns">
 <a class="btn-primary" href="https://wa.me/918489486025?text=Hi%2C+I+want+a+free+strategy+call" target="_blank" rel="noopener">
 <svg fill="currentColor" height="18" viewbox="0 0 24 24" width="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
@@ -1673,10 +1689,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </a>
 <span class="cta-note reveal d3">Free strategy call — tailored to your business, zero obligation</span>
 
-<div id="enquiry-container" class="reveal d4" style="background: rgba(2,18,51,0.8); padding: 30px; border: 1px solid #00f5ff; border-radius: 8px; max-width: 500px; margin: 40px auto; text-align: left; box-shadow: 0 0 20px rgba(0,245,255,0.15);">
+<div id="enquiry-container" class="reveal d4" style="background: rgba(2,18,51,0.8); padding: 30px; border: 1px solid #00f5ff; border-radius: 8px; max-width: 500px; margin: 40px auto; text-align: center; box-shadow: 0 0 20px rgba(0,245,255,0.15);">
   <h3 style="color: #00f5ff; margin-bottom: 20px; font-family: 'Orbitron', monospace; font-size: 20px; text-align: center;">REQUEST A CUSTOM STRATEGY</h3>
-  
-  <button type="button" class="mr-enquiry-trigger" data-mr-enquiry="default" style="display:inline-block;background:#25D366;color:#07132e;border:0;border-radius:4px;padding:15px 22px;font-family:Orbitron,monospace;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;text-align:center">OPEN ENQUIRY FORM →</button><p style="font-size:13px;margin-top:12px;color:rgba(232,244,255,.7)">Optional. <a href="/privacy.html" style="color:#00f5ff">Privacy notice</a>.</p>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+    <button type="button" class="mr-enquiry-trigger" data-mr-enquiry="default" style="display:inline-block;background:#25D366;color:#07132e;border:0;border-radius:4px;padding:15px 22px;font-family:Orbitron,monospace;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;text-align:center">OPEN ENQUIRY FORM →</button>
+    
+  </div>
 </div>
 <div class="cta-trust reveal d4">
 <div class="trust-item"><span class="trust-icon">🛡️</span> Project terms agreed in advance</div>
@@ -1769,11 +1787,6 @@ As a <strong style="color:#00f5ff;">result-driven digital marketing agency in Sa
 </div>
 </div>
 </section>
-<!-- ══════════════════════════════════════
-     SECTION — TESTIMONIALS
-══════════════════════════════════════ -->
-<section class="sec sec-alt" id="testimonials"><div class="sec-tag">Our Approach</div><h2>How We <span class="p">Work With You</span></h2><p class="sec-desc">We discuss your business goals, agree on project scope and review measurable performance. Results vary by project.</p><div style="text-align:center;margin-top:24px"><button type="button" class="mr-enquiry-trigger" data-mr-enquiry="default" style="display:inline-block;background:#25D366;color:#07132e;border:0;border-radius:4px;padding:15px 22px;font-family:Orbitron,monospace;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;text-align:center">DISCUSS YOUR PROJECT →</button><p style="font-size:13px;margin-top:12px;color:rgba(232,244,255,.7)">Optional. <a href="/privacy.html" style="color:#00f5ff">Privacy notice</a>.</p></div></section>
-
 
 <!-- ══════════════════════════════════════
      SECTION — CONTACT US
