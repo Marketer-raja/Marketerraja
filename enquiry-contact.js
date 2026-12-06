@@ -191,5 +191,5 @@ export function setupEnquiryContact(form, prefix) {
         }
     }
 
-    return { read };
+    return { read, destroy: () => iti.destroy() };
 }

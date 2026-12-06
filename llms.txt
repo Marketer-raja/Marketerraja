@@ -1,6 +1,6 @@
 # Marketer Raja
 
-> Marketer Raja is a performance-driven digital marketing and lead generation agency based in Sankari, Salem, Tamil Nadu, India. It helps local and global businesses grow through SEO, Google & Meta performance ads, landing page design, and WhatsApp lead automation — serving Salem, Sankagiri, Elampillai, Sankari, Tiruchengode, Namakkal, and clients across India and worldwide.
+> Marketer Raja is a performance-driven digital marketing and lead generation agency based in Sankari, Salem, Tamil Nadu, India. It helps local and global businesses grow through SEO, Google & Meta performance ads, landing page design, and customer-initiated WhatsApp enquiry options — serving Salem, Sankagiri, Elampillai, Sankari, Tiruchengode, Namakkal, and clients across India and worldwide.
 
 ## Services
 
@@ -17,7 +17,7 @@
 
 ## Company
 
-- [Portfolio](https://www.marketerraja.com/portfolio): Client results and case studies.
+- [Portfolio](https://www.marketerraja.com/portfolio): Marketing and development work overview.
 - [Blog](https://www.marketerraja.com/blog): Articles on digital marketing and lead generation.
 - [Internship](https://www.marketerraja.com/internship): Internship opportunities at Marketer Raja.
 

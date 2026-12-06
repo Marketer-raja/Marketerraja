@@ -33,18 +33,23 @@ with tempfile.TemporaryDirectory() as d:
             count+=1
     portfolio=Page((ROOT/'portfolio.html').read_text())
     assert portfolio.titles==1 and portfolio.h1==1
-    chart_code=next(code for _,code in portfolio.scripts if '// Chart 2: Doughnut Volume' in code)
-    chart_code=chart_code[chart_code.index('/* ── CHARTS ── */'):]
-    # Execute the actual fallback chart code with only the canvas present in HTML.
-    for available in (True,False):
-        harness='''const calls=[];
-const document={getElementById:id=>id==='compareChart'?{id}:null};
-class Chart {constructor(canvas,config){if(!canvas)throw Error('Missing canvas');calls.push(canvas.id);}}
-const window={Chart:AVAILABLE?Chart:undefined};
-CODE
-if(calls.length!==COUNT)throw Error('Unexpected chart initialization count');
-'''.replace('AVAILABLE',str(available).lower()).replace('CODE',chart_code).replace('COUNT','1' if available else '0')
-        script.write_text(harness);subprocess.run(['node',str(script)],check=True)
+    assert 'compareChart' not in portfolio.ids, 'Unverified chart must not be displayed'
+    assert not any('Doughnut Volume' in code for _,code in portfolio.scripts)
+    # Public enquiries must use the same shared popup, not inline lead forms.
+    public = [file for file in ROOT.glob('*.html') if file.name not in {
+        'admin.html','internship_verification.html','googlef7681694e8fb6d87.html','privacy.html'}]
+    for file in public:
+        content = file.read_text()
+        assert 'data-mr-enquiry=' in content, file.name
+        assert content.count('src="/lead-popup.js"') == 1, file.name
+        assert not any('id="'+form+'"' in content for form in ('enquiry-form','contact-form','course-form')), file.name
+    for file in ('lead-popup.js','enquiry-contact.js'):
+        script.write_text((ROOT/file).read_text())
+        subprocess.run(['node','--check',str(script)],check=True,capture_output=True)
+    popup=(ROOT/'lead-popup.js').read_text()
+    assert 'mr-lp-consent' in popup and 'privacyVersion' in popup
+    assert 'subscribers' in popup and 'enquiries' in popup
+    assert (ROOT/'privacy.html').exists()
     # Run the real homepage module with Firestore stubs; no writes or network calls.
     homepage=Page((ROOT/'index.html').read_text())
     module=next(code for attrs,code in homepage.scripts if 'async function loadPortfolioAndCharts()' in code)
@@ -58,4 +63,4 @@ const getDocs=async()=>{reads++;return {empty:true}};
 const addDoc=()=>{throw Error('Unexpected write')}; const serverTimestamp=()=>0;
 '''+module+"\nawait Promise.resolve();if(reads!==0)throw Error('Unused homepage portfolio request');")
     subprocess.run(['node',str(script)],check=True)
-print(f'PASS: {count} inline scripts parse; one portfolio H1/title; chart handles missing canvases/library; homepage avoids unused reads.')
+print(f'PASS: {count} inline scripts parse; one portfolio H1/title; public pages use a shared popup; privacy notice present; homepage avoids unused reads.')
