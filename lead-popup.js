@@ -180,8 +180,9 @@ function showPopup(mode='default', trigger=document.activeElement) {
         await addDoc(collection(db,'enquiries'),{...data,timestamp:serverTimestamp()});
         // Microsoft Ads: classify successful enquiries once, with advertising consent.
         try {
-          if (submittedService !== 'Internship' && localStorage.getItem('mr_uet_consent_v1') === 'granted') {
-            const action = submittedService === 'Digital Marketing Course' ? 'course_enquiry' : 'form_submit';
+          if (localStorage.getItem('mr_uet_consent_v1') === 'granted') {
+            const action = submittedService === 'Internship' ? 'internship_submit' :
+              submittedService === 'Digital Marketing Course' ? 'course_enquiry' : 'form_submit';
             window.uetq = window.uetq || [];
             window.uetq.push('event', action, {});
           }
