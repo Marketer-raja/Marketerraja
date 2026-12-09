@@ -177,6 +177,14 @@ function showPopup(mode='default', trigger=document.activeElement) {
       if(newsletter){await addDoc(collection(db,'subscribers'),{email,consent:true,privacyVersion:'2026-12-06',subscribedAt:serverTimestamp()});}
       else{
         await addDoc(collection(db,'enquiries'),{...data,timestamp:serverTimestamp()});
+        // Microsoft Ads: count successful business enquiries only, with advertising consent.
+        try {
+          if ($('service').value !== 'Digital Marketing Course' && $('service').value !== 'Internship' &&
+              localStorage.getItem('mr_uet_consent_v1') === 'granted') {
+            window.uetq = window.uetq || [];
+            window.uetq.push('event', 'form_submit', {});
+          }
+        } catch (err) { console.warn('Microsoft UET event unavailable', err); }
         const phone=details.contact.replace(/[^\d]/g,'');
         const whatsappAllowed=['WhatsApp','Any Method'].includes(details.preferredContact);
         fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,whatsapp:whatsappAllowed?phone:'',whatsapp_link:whatsappAllowed?'https://wa.me/'+phone:''})}).catch(err=>console.error('Notification routing failed:',err));
