@@ -38,6 +38,27 @@
         panel.append(title, message, link, controls);
         document.body.appendChild(panel);
     }
+    // Track actual WhatsApp link activations, never page loads or form selections.
+    function trackWhatsAppClick(event) {
+        if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+        var target = event.target;
+        if (target && target.nodeType !== 1) target = target.parentElement;
+        var link = target && target.closest ? target.closest('a[href]') : null;
+        if (!link || readChoice() !== 'granted') return;
+        var url;
+        try { url = new URL(link.href, document.baseURI); } catch (e) { return; }
+        var host = url.hostname.toLowerCase();
+        if (url.protocol !== 'whatsapp:' &&
+            !((url.protocol === 'https:' || url.protocol === 'http:') &&
+              (host === 'wa.me' || host === 'api.whatsapp.com' ||
+               host === 'web.whatsapp.com' || host === 'www.whatsapp.com' || host === 'whatsapp.com'))) return;
+        // Use the existing UET instance or queue. Never send the link or customer data.
+        window.uetq = window.uetq || [];
+        window.uetq.push('event', 'whatsapp_click', {});
+    }
+    document.addEventListener('click', trackWhatsAppClick);
+    document.addEventListener('auxclick', trackWhatsAppClick);
+
     function init() {
         var preferenceButton = document.getElementById('mr-uet-preferences');
         if (preferenceButton) preferenceButton.addEventListener('click', showConsent);
