@@ -68,3 +68,20 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href^="tel:"]');
+
+    if (!link) return;
+
+    try {
+        if (localStorage.getItem('mr_uet_consent_v1') !== 'granted') {
+            return;
+        }
+
+        window.uetq = window.uetq || [];
+        window.uetq.push('event', 'phone_click', {});
+    } catch (error) {
+        console.warn('UET phone tracking failed', error);
+    }
+});
