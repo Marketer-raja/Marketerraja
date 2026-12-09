@@ -85,3 +85,21 @@ document.addEventListener('click', function (event) {
         console.warn('UET phone tracking failed', error);
     }
 });
+
+// Microsoft UET Email Click Tracking
+document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href^="mailto:"]');
+
+    if (!link) return;
+
+    try {
+        if (localStorage.getItem('mr_uet_consent_v1') !== 'granted') {
+            return;
+        }
+
+        window.uetq = window.uetq || [];
+        window.uetq.push('event', 'email_click', {});
+    } catch (error) {
+        console.warn('UET email tracking failed', error);
+    }
+});
