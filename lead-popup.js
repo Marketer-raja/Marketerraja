@@ -160,11 +160,12 @@ function showPopup(mode='default', trigger=document.activeElement) {
     sending=true;btn.disabled=true;btn.textContent='SENDING…';status.style.display='none';
     try{
       const email=$('email').value.trim();
-      let details=null, data=null, source='Popup', formName='popup';
+      let details=null, data=null, source='Popup', formName='popup', submittedService='';
       if(!newsletter){
         details=await contactFields.read();if(!details)return;
         const name=$('name').value.trim();if(!name){say('Enter your name.');return;}
         const service=$('service').value, course=service==='Digital Marketing Course', intern=service==='Internship';
+        submittedService=service;
         const page=location.pathname;
         source=/\/contact(?:[/.]|$)/.test(page)?'Contact Page':/digital-marketing-course/.test(page)?'Course Page':/internship/.test(page)?'Internship Page':'Popup';
         formName=source==='Contact Page'?'contact':source==='Course Page'?'course':source==='Internship Page'?'internship':'popup';
@@ -177,12 +178,12 @@ function showPopup(mode='default', trigger=document.activeElement) {
       if(newsletter){await addDoc(collection(db,'subscribers'),{email,consent:true,privacyVersion:'2026-12-06',subscribedAt:serverTimestamp()});}
       else{
         await addDoc(collection(db,'enquiries'),{...data,timestamp:serverTimestamp()});
-        // Microsoft Ads: count successful business enquiries only, with advertising consent.
+        // Microsoft Ads: classify successful enquiries once, with advertising consent.
         try {
-          if ($('service').value !== 'Digital Marketing Course' && $('service').value !== 'Internship' &&
-              localStorage.getItem('mr_uet_consent_v1') === 'granted') {
+          if (submittedService !== 'Internship' && localStorage.getItem('mr_uet_consent_v1') === 'granted') {
+            const action = submittedService === 'Digital Marketing Course' ? 'course_enquiry' : 'form_submit';
             window.uetq = window.uetq || [];
-            window.uetq.push('event', 'form_submit', {});
+            window.uetq.push('event', action, {});
           }
         } catch (err) { console.warn('Microsoft UET event unavailable', err); }
         const phone=details.contact.replace(/[^\d]/g,'');
