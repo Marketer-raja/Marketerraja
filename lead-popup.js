@@ -2,10 +2,6 @@ import { setupEnquiryContact } from "./enquiry-contact.js";
 /* Shared, visitor-initiated enquiry and newsletter popup. */
 const WEBHOOK_URL     = 'https://hook.eu1.make.com/2r0f6hgm3eoywvzxzgaf2dgb2oq6uwbx';
 const FIRESTORE_SDK   = 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
-
-<script>window.uetq = window.uetq || [];window.uetq.push('event', 'form_submit', {});</script>
-
-
 function injectStyles() {
   if (document.getElementById('mr-lp-style')) return;
   const css = `
