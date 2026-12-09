@@ -820,6 +820,37 @@ footer .footer-bottom{text-align:center;}
 @media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
 
 </style>
+
+<!-- Microsoft Advertising UET - consent defaults before loader -->
+<script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { 'ad_storage': 'denied' });
+    try {
+        if (localStorage.getItem('mr_uet_consent_v1') === 'granted') {
+            window.uetq.push('consent', 'update', { 'ad_storage': 'granted' });
+        }
+    } catch (e) { /* Keep denied if storage is unavailable. */ }
+</script>
+<script>
+    (function(w, d, t, u, o) {
+        w[u] = w[u] || [], o.ts = (new Date).getTime();
+        var n = d.createElement(t);
+        n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+        n.async = 1, n.onload = n.onreadystatechange = function() {
+            var s = this.readyState;
+            s && "loaded" !== s && "complete" !== s ||
+            (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+            n.onload = n.onreadystatechange = null)
+    };
+        var i = d.getElementsByTagName(t)[0];
+        i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+        ti: "97298955",
+        enableAutoSpaTracking: true
+    });
+</script>
+<script defer src="/microsoft-uet-consent.js"></script>
+<!-- End Microsoft Advertising UET -->
 </head>
 <body>
 
