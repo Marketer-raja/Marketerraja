@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 8 — Final CTA + Footer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --pink: #ff0080;
+  --green: #00ff88;
+  --wa: #25D366;
+  --bg: #02040e;
+  --bg2: #050a18;
+  --border: rgba(0,245,255,0.15);
+  --border2: rgba(0,245,255,0.07);
+  --white: #e8f4ff;
+  --muted: rgba(232,244,255,0.45);
+  --glow-c: 0 0 20px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15);
+  --glow-p: 0 0 20px rgba(255,0,128,0.5), 0 0 60px rgba(255,0,128,0.15);
+  --font-d: 'Orbitron', monospace;
+  --font-m: 'Share Tech Mono', monospace;
+  --font-u: 'Rajdhani', sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-u);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+section,footer{position:relative;z-index:1;}
+
+/* ── FINAL CTA ── */
+#finalcta{
+  padding:120px 5vw;
+  background:var(--bg);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+#finalcta::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent);
+}
+
+.sec-tag{
+  font-family:var(--font-m);font-size:10px;letter-spacing:4px;
+  color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-tag::before{content:'';width:36px;height:1px;background:var(--cyan);box-shadow:var(--glow-c);}
+
+.cta-title{
+  font-family:var(--font-d);
+  font-size:clamp(32px,5vw,64px);
+  font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;line-height:1.05;
+  margin-bottom:16px;
+}
+.cta-sub{font-size:16px;color:var(--muted);margin-bottom:50px;line-height:1.7;}
+
+.cta-wa{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--wa);color:#fff;
+  font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:2px;
+  padding:22px 56px;
+  clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);
+  text-decoration:none;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(37,211,102,0.35);
+  transition:all .3s;
+}
+.cta-wa::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left .5s;}
+.cta-wa:hover{transform:translateY(-3px);box-shadow:0 16px 60px rgba(37,211,102,0.5);}
+.cta-wa:hover::before{left:100%;}
+
+.cta-note{
+  display:block;margin-top:18px;
+  font-family:var(--font-m);font-size:10px;letter-spacing:2px;
+  color:var(--muted);
+}
+
+.cta-trust{
+  display:flex;justify-content:center;gap:36px;
+  margin-top:56px;padding-top:40px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-m);font-size:10px;letter-spacing:1px;
+  color:var(--muted);
+}
+.trust-icon{color:var(--green);font-size:14px;}
+
+/* ── FOOTER ── */
+footer{
+  background:#010306;
+  border-top:1px solid var(--border);
+  padding:48px 5vw 28px;
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:32px;flex-wrap:wrap;
+  padding-bottom:32px;
+  border-bottom:1px solid var(--border2);
+  margin-bottom:24px;
+}
+.footer-logo{
+  font-family:var(--font-d);font-size:20px;font-weight:900;
+  letter-spacing:4px;color:var(--cyan);text-shadow:var(--glow-c);
+}
+.footer-logo span{color:var(--pink);}
+.footer-tagline{font-family:var(--font-m);font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:6px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-family:var(--font-m);font-size:10px;letter-spacing:1px;color:var(--muted);text-decoration:none;transition:color .2s;text-transform:uppercase;}
+.footer-links a:hover{color:var(--cyan);}
+.footer-wa-link{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(37,211,102,0.3);
+  background:rgba(37,211,102,0.06);
+  color:var(--wa);
+  font-family:var(--font-d);font-size:10px;letter-spacing:2px;
+  padding:14px 24px;text-decoration:none;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:all .2s;
+}
+.footer-wa-link:hover{background:rgba(37,211,102,0.15);box-shadow:0 0 20px rgba(37,211,102,0.25);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--font-m);font-size:9px;letter-spacing:1px;color:var(--muted);
+  flex-wrap:wrap;gap:8px;
+}
+.footer-bottom span{color:var(--cyan);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+@media(max-width:768px){
+  .cta-trust{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SECTION 8 — FINAL CTA
+══════════════════════════════════════ -->
+<section id="finalcta">
+  <div class="sec-tag" style="justify-content:center">Take Action Now</div>
+  <div class="cta-title reveal">Serious About<br><span style="color:var(--cyan);text-shadow:var(--glow-c)">Growing Your</span><br><span style="color:var(--pink);text-shadow:var(--glow-p)">Business?</span></div>
+  <p class="cta-sub reveal d1">One conversation. Zero obligation. Let's build your lead system.</p>
+  <a href="https://wa.me/+919999999999?text=Hi%2C+I+want+a+free+strategy+session+for+my+business" class="cta-wa reveal d2" target="_blank">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    CHAT ON WHATSAPP NOW
+  </a>
+  <span class="cta-note reveal d3">Free strategy call — tailored to your business, zero obligation</span>
+  <div class="cta-trust reveal d4">
+    <div class="trust-item"><span class="trust-icon">⚡</span> No long-term contracts</div>
+    <div class="trust-item"><span class="trust-icon">🎯</span> Results-guaranteed approach</div>
+    <div class="trust-item"><span class="trust-icon">💬</span> Reply within 24 hours</div>
+    <div class="trust-item"><span class="trust-icon">📈</span> 100% performance focused</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">MARKETER <span>RAJA</span></div>
+      <div class="footer-tagline">// Lead Generation Systems</div>
+    </div>
+    <div class="footer-links">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Our Solution</a>
+      <a href="#system">Full System</a>
+      <a href="#guarantee">Guarantee</a>
+    </div>
+    <a href="https://wa.me/+919999999999" class="footer-wa-link" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WHATSAPP US
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 <span>Marketer Raja</span>. All rights reserved.</div>
+    <div>Built to <span>generate leads</span>, not just look good.</div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 6 — Positioning</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --pink: #ff0080;
+  --bg: #02040e;
+  --bg2: #050a18;
+  --border: rgba(0,245,255,0.15);
+  --white: #e8f4ff;
+  --muted: rgba(232,244,255,0.45);
+  --glow-c: 0 0 20px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15);
+  --font-d: 'Orbitron', monospace;
+  --font-m: 'Share Tech Mono', monospace;
+  --font-u: 'Rajdhani', sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-u);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+section{position:relative;z-index:1;}
+
+.sec-tag{
+  font-family:var(--font-m);font-size:10px;letter-spacing:4px;
+  color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-tag::before{content:'';width:36px;height:1px;background:var(--cyan);box-shadow:var(--glow-c);}
+
+/* ── POSITIONING ── */
+#positioning{
+  text-align:center;
+  padding:120px 5vw;
+  background:var(--bg);
+}
+.pos-line{
+  font-family:var(--font-d);
+  font-size:clamp(32px,5vw,68px);
+  font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;line-height:1.05;
+  max-width:860px;margin:0 auto 24px;
+}
+.pos-sub{font-size:16px;color:var(--muted);max-width:480px;margin:0 auto 56px;line-height:1.75;}
+
+.pos-badges{
+  display:flex;justify-content:center;gap:18px;
+  flex-wrap:wrap;
+  max-width:860px;margin:0 auto;
+}
+.pos-badge{
+  width:130px;height:130px;
+  clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);
+  background:var(--bg2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:all .3s;
+  outline:2px solid rgba(0,245,255,0.12);
+  outline-offset:3px;
+  cursor:default;
+}
+.pos-badge:hover{
+  background:rgba(0,245,255,0.07);
+  outline-color:var(--cyan);
+  filter:drop-shadow(0 0 14px rgba(0,245,255,0.3));
+  transform:translateY(-6px);
+}
+.pos-badge-icon{font-size:26px;margin-top:8px;}
+.pos-badge-text{font-family:var(--font-m);font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media(max-width:768px){
+  .pos-badges{gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 — POSITIONING
+══════════════════════════════════════ -->
+<section id="positioning">
+  <div class="sec-tag" style="justify-content:center">Our Promise</div>
+  <div class="pos-line reveal">No Guesswork.<br>No Complexity.<br><span style="color:var(--cyan);text-shadow:var(--glow-c)">Only Results.</span></div>
+  <p class="pos-sub reveal d1">Performance-focused. Precise. Built to grow your business — nothing more, nothing less.</p>
+  <div class="pos-badges reveal d2">
+    <div class="pos-badge">
+      <div class="pos-badge-icon">✨</div>
+      <div class="pos-badge-text">Clarity</div>
+    </div>
+    <div class="pos-badge">
+      <div class="pos-badge-icon">📈</div>
+      <div class="pos-badge-text">Performance</div>
+    </div>
+    <div class="pos-badge">
+      <div class="pos-badge-icon">🎯</div>
+      <div class="pos-badge-text">Focus</div>
+    </div>
+    <div class="pos-badge">
+      <div class="pos-badge-icon">🚀</div>
+      <div class="pos-badge-text">Growth</div>
+    </div>
+    <div class="pos-badge">
+      <div class="pos-badge-icon">🤝</div>
+      <div class="pos-badge-text">Accountability</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

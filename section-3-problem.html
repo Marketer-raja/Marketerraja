@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 3 — Problem</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --pink: #ff0080;
+  --green: #00ff88;
+  --bg: #02040e;
+  --bg2: #050a18;
+  --bg3: #080f20;
+  --panel: rgba(0,245,255,0.03);
+  --border: rgba(0,245,255,0.15);
+  --border2: rgba(0,245,255,0.07);
+  --white: #e8f4ff;
+  --muted: rgba(232,244,255,0.45);
+  --glow-c: 0 0 20px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15);
+  --glow-p: 0 0 20px rgba(255,0,128,0.5), 0 0 60px rgba(255,0,128,0.15);
+  --font-d: 'Orbitron', monospace;
+  --font-m: 'Share Tech Mono', monospace;
+  --font-u: 'Rajdhani', sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg2);
+  color:var(--white);
+  font-family:var(--font-u);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── SECTION COMMON ── */
+section{position:relative;z-index:1;}
+.sec{padding:100px 5vw;}
+.sec-alt{background:var(--bg2);}
+
+.sec-tag{
+  font-family:var(--font-m);font-size:10px;letter-spacing:4px;
+  color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-tag::before{content:'';width:36px;height:1px;background:var(--cyan);box-shadow:var(--glow-c);}
+
+h2{
+  font-family:var(--font-d);
+  font-size:clamp(28px,4vw,52px);
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;line-height:1.05;
+  margin-bottom:16px;
+}
+h2 .p{color:var(--pink);text-shadow:var(--glow-p);}
+
+.sec-desc{font-size:16px;color:var(--muted);line-height:1.75;max-width:540px;}
+
+/* ── PROBLEM ── */
+.prob-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;
+  margin-top:60px;align-items:start;
+}
+.prob-cards{display:flex;flex-direction:column;gap:20px;}
+
+.prob-card{
+  display:flex;gap:18px;align-items:center;
+  padding:18px 24px 18px 18px;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-left:3px solid rgba(255,0,128,0.6);
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition:all .25s;
+}
+.prob-card:hover{
+  border-left-color:var(--pink);
+  background:rgba(255,0,128,0.05);
+  transform:translateX(6px);
+}
+.prob-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--pink),transparent);opacity:0;transition:opacity .3s;}
+.prob-card:hover::before{opacity:1;}
+
+.pcard-icon{
+  font-size:22px;
+  width:50px;height:56px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:rgba(255,0,128,0.12);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .3s;
+}
+.prob-card:hover .pcard-icon{background:rgba(255,0,128,0.22);}
+.pcard-title{font-size:13px;font-weight:700;margin-bottom:2px;letter-spacing:.5px;color:var(--white);}
+.pcard-desc{font-size:11px;color:var(--muted);line-height:1.45;}
+
+.prob-statement{
+  border:1px solid var(--border);
+  background:var(--bg3);
+  padding:36px;
+  position:relative;
+  overflow:hidden;
+  clip-path:polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.prob-statement::before{content:'[SYSTEM ALERT]';position:absolute;top:14px;right:20px;font-family:var(--font-m);font-size:8px;letter-spacing:2px;color:rgba(255,0,128,0.4);}
+.prob-statement::after{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(180deg,var(--pink),transparent);}
+.ps-label{font-family:var(--font-m);font-size:9px;letter-spacing:3px;color:var(--pink);margin-bottom:18px;}
+.ps-text{font-family:var(--font-d);font-size:20px;font-weight:700;line-height:1.3;letter-spacing:1px;margin-bottom:14px;}
+.ps-sub{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:24px;}
+.ps-divider{height:1px;background:linear-gradient(90deg,var(--cyan),transparent);margin-bottom:18px;}
+.ps-solution{font-family:var(--font-m);font-size:10px;letter-spacing:2px;color:var(--cyan);}
+.ps-solution-text{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--white);margin-top:6px;letter-spacing:1px;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:768px){
+  .prob-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — PROBLEM
+══════════════════════════════════════ -->
+<section id="problem" class="sec sec-alt">
+  <div class="sec-tag">The Problem</div>
+  <h2>Why Most Businesses<br><span class="p">Struggle to Grow</span></h2>
+  <p class="sec-desc">You're spending money — but results stay unpredictable. Here's why.</p>
+  <div class="prob-grid">
+    <div class="prob-cards">
+      <div class="prob-card reveal">
+        <div class="pcard-icon">💀</div>
+        <div>
+          <div class="pcard-title">Wrong Traffic</div>
+          <div class="pcard-desc">Clicks, zero buyers.</div>
+        </div>
+      </div>
+      <div class="prob-card reveal d1">
+        <div class="pcard-icon">🕳️</div>
+        <div>
+          <div class="pcard-title">No Conversion System</div>
+          <div class="pcard-desc">Interest fades. No follow-up.</div>
+        </div>
+      </div>
+      <div class="prob-card reveal d2">
+        <div class="pcard-icon">🔥</div>
+        <div>
+          <div class="pcard-title">Budget Burn</div>
+          <div class="pcard-desc">Spend up. Revenue flat.</div>
+        </div>
+      </div>
+      <div class="prob-card reveal d3">
+        <div class="pcard-icon">⌛</div>
+        <div>
+          <div class="pcard-title">Missed Opportunities</div>
+          <div class="pcard-desc">Your rivals win daily.</div>
+        </div>
+      </div>
+    </div>
+    <div class="prob-statement reveal d1">
+      <div class="ps-label">// ROOT CAUSE IDENTIFIED</div>
+      <div class="ps-text">It's not your business. It's the missing system.</div>
+      <p class="ps-sub">Random tactics instead of a structured lead generation engine — that's the gap we close.</p>
+      <div class="ps-divider"></div>
+      <div class="ps-solution">// THE FIX</div>
+      <div class="ps-solution-text">A COMPLETE LEAD<br>GENERATION SYSTEM</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

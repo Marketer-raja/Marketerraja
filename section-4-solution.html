@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 4 — Solution</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --pink: #ff0080;
+  --bg: #02040e;
+  --bg2: #050a18;
+  --bg3: #080f20;
+  --border: rgba(0,245,255,0.15);
+  --white: #e8f4ff;
+  --muted: rgba(232,244,255,0.45);
+  --glow-c: 0 0 20px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15);
+  --glow-p: 0 0 20px rgba(255,0,128,0.5), 0 0 60px rgba(255,0,128,0.15);
+  --font-d: 'Orbitron', monospace;
+  --font-m: 'Share Tech Mono', monospace;
+  --font-u: 'Rajdhani', sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-u);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+section{position:relative;z-index:1;}
+.sec{padding:100px 5vw;}
+
+.sec-tag{
+  font-family:var(--font-m);font-size:10px;letter-spacing:4px;
+  color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-tag::before{content:'';width:36px;height:1px;background:var(--cyan);box-shadow:var(--glow-c);}
+
+h2{
+  font-family:var(--font-d);
+  font-size:clamp(28px,4vw,52px);
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;line-height:1.05;
+  margin-bottom:16px;
+}
+h2 .c{color:var(--cyan);text-shadow:var(--glow-c);}
+.sec-desc{font-size:16px;color:var(--muted);line-height:1.75;max-width:540px;}
+
+/* ── SOLUTION — HEX CARDS ── */
+.sol-hex-grid{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  flex-wrap:wrap;
+  margin-top:70px;
+}
+
+.sol-hex-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+
+.sol-hex{
+  width:220px;height:254px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:40px 30px;
+  cursor:default;
+  transition:all .35s;
+  position:relative;
+}
+
+.sol-hex::before{
+  content:'';position:absolute;inset:0;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:linear-gradient(135deg,rgba(0,245,255,0.08),transparent 60%);
+  opacity:0;transition:opacity .35s;
+}
+
+.sol-hex-wrap:hover .sol-hex{
+  transform:translateY(-10px) scale(1.04);
+  filter:drop-shadow(0 0 24px rgba(0,245,255,0.35));
+}
+.sol-hex-wrap:hover .sol-hex::before{opacity:1;}
+
+.sol-hex-outer{
+  width:230px;height:265px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(255,0,128,0.08),transparent);
+  position:absolute;top:-5px;left:-5px;
+  transition:all .35s;
+}
+.sol-hex-wrap:hover .sol-hex-outer{
+  background:linear-gradient(135deg,rgba(0,245,255,0.35),rgba(255,0,128,0.15),transparent);
+}
+
+.sol-hex-container{
+  position:relative;width:220px;height:254px;
+}
+
+.sol-num{font-family:var(--font-m);font-size:8px;color:var(--cyan);letter-spacing:3px;margin-bottom:8px;opacity:.7;}
+.sol-icon{font-size:34px;margin-bottom:10px;display:block;line-height:1;}
+.sol-hex h3{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px;color:var(--cyan);}
+.sol-hex p{font-size:11px;color:var(--muted);line-height:1.45;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .sol-hex-grid{gap:16px;}
+  .sol-hex{width:180px;height:207px;}
+  .sol-hex-outer{width:190px;height:218px;}
+  .sol-hex-container{width:180px;height:207px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — SOLUTION
+══════════════════════════════════════ -->
+<section id="solution" class="sec">
+  <div class="sec-tag">The Solution</div>
+  <h2>One Focus.<br><span class="c">Consistent Quality Leads.</span></h2>
+  <p class="sec-desc">Every effort targets one outcome — real enquiries from real buyers.</p>
+
+  <div class="sol-hex-grid reveal">
+    <!-- Hex 1 -->
+    <div class="sol-hex-wrap">
+      <div class="sol-hex-container">
+        <div class="sol-hex-outer"></div>
+        <div class="sol-hex">
+          <div class="sol-num">// 01</div>
+          <span class="sol-icon">🎯</span>
+          <h3>Precision Ads</h3>
+          <p>Right audience.<br>Real buyers.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Hex 2 -->
+    <div class="sol-hex-wrap">
+      <div class="sol-hex-container">
+        <div class="sol-hex-outer"></div>
+        <div class="sol-hex">
+          <div class="sol-num">// 02</div>
+          <span class="sol-icon">⚡</span>
+          <h3>Killer Pages</h3>
+          <p>Engineered<br>to convert.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Hex 3 -->
+    <div class="sol-hex-wrap">
+      <div class="sol-hex-container">
+        <div class="sol-hex-outer"></div>
+        <div class="sol-hex">
+          <div class="sol-num">// 03</div>
+          <span class="sol-icon">💬</span>
+          <h3>Instant Leads</h3>
+          <p>Straight to<br>your WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

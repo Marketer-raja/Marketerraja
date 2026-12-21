@@ -1483,15 +1483,23 @@ img, video, iframe {
   .footer-bottom { font-size: 10px; letter-spacing: 1px; }
 }
 
-/* Centered responsive layout update */
-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
-footer .footer-brand p{margin-left:auto;margin-right:auto;}
-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
+/* Footer: single-row layout */
+footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
+footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
+footer .footer-brand p{margin:0;max-width:280px;}
+footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
+footer .footer-box{flex:0 1 auto;min-width:0;}
 footer .footer-box ul{padding-left:0;}
-footer .footer-locations summary{justify-content:center;}
-footer .footer-bottom{text-align:center;}
-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
+footer .footer-locations summary{justify-content:flex-start;}
+footer .footer-bottom{text-align:center;margin-top:32px;}
+@media(max-width:900px){
+  footer .footer-container{flex-direction:column;gap:28px;}
+  footer .footer-brand{flex:none;width:100%;}
+  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
+}
+@media(max-width:600px){
+  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+}
 
 </style>
 <style>
@@ -2073,8 +2081,7 @@ document.querySelectorAll('.faq-trigger').forEach(trigger => {
     <li><a href="/portfolio">Portfolio</a></li>
     <li><a href="/blog">Blog</a></li>
   </ul>
-
-  
+</div>
 <div class="footer-box">
 <h4>Contact Location</h4>
 <p>1.17.12E3, Kannapaly kadu, Thiruchengode Road<br/>Sankari, Salem<br/>Tamil Nadu, 637301</p>

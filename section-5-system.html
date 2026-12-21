@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 5 — System</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --pink: #ff0080;
+  --green: #00ff88;
+  --bg: #02040e;
+  --bg2: #050a18;
+  --bg3: #080f20;
+  --border: rgba(0,245,255,0.15);
+  --white: #e8f4ff;
+  --muted: rgba(232,244,255,0.45);
+  --glow-c: 0 0 20px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15);
+  --glow-g: 0 0 20px rgba(0,255,136,0.5), 0 0 60px rgba(0,255,136,0.15);
+  --font-d: 'Orbitron', monospace;
+  --font-m: 'Share Tech Mono', monospace;
+  --font-u: 'Rajdhani', sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg2);
+  color:var(--white);
+  font-family:var(--font-u);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+section{position:relative;z-index:1;}
+.sec{padding:100px 5vw;}
+.sec-alt{background:var(--bg2);}
+
+.sec-tag{
+  font-family:var(--font-m);font-size:10px;letter-spacing:4px;
+  color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-tag::before{content:'';width:36px;height:1px;background:var(--cyan);box-shadow:var(--glow-c);}
+
+h2{
+  font-family:var(--font-d);
+  font-size:clamp(28px,4vw,52px);
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;line-height:1.05;
+  margin-bottom:16px;
+}
+h2 .g{color:var(--green);text-shadow:var(--glow-g);}
+.sec-desc{font-size:16px;color:var(--muted);line-height:1.75;max-width:540px;}
+
+/* ── SYSTEM ── */
+.sys-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;margin-top:60px;
+  position:relative;
+}
+.sys-steps::before{
+  content:'';
+  position:absolute;top:34px;left:10%;right:10%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan) 20%,var(--cyan) 80%,transparent);
+  opacity:.2;
+}
+.sys-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 10px 32px;
+  position:relative;
+}
+
+.sys-icon{
+  width:68px;height:78px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  margin-bottom:18px;
+  position:relative;z-index:2;
+  transition:all .3s;
+  outline: 2px solid rgba(0,245,255,0.15);
+  outline-offset:2px;
+}
+.sys-step:hover .sys-icon{
+  background:rgba(0,245,255,0.08);
+  outline-color:var(--cyan);
+  filter:drop-shadow(0 0 12px rgba(0,245,255,0.4));
+  transform:translateY(-8px);
+}
+.sys-step h4{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:5px;color:var(--white);}
+.sys-step p{font-size:10px;color:var(--muted);line-height:1.45;}
+.sys-arrow{position:absolute;top:30px;right:-12px;color:var(--cyan);font-family:var(--font-m);font-size:14px;opacity:.35;z-index:3;}
+
+.sys-banner{
+  margin-top:48px;
+  border:1px solid var(--border);
+  background:rgba(0,245,255,0.03);
+  padding:22px 30px;
+  display:flex;align-items:center;gap:20px;
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+.sys-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,245,255,0.04),transparent);}
+.sys-banner-icon{font-size:32px;flex-shrink:0;}
+.sys-banner p{font-size:14px;font-weight:600;line-height:1.5;}
+.sys-banner span{color:var(--cyan);}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d2{transition-delay:.2s}
+
+@media(max-width:768px){
+  .sys-steps{grid-template-columns:repeat(2,1fr);}
+  .sys-steps::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — SYSTEM
+══════════════════════════════════════ -->
+<section id="system" class="sec sec-alt">
+  <div class="sec-tag">The Complete System</div>
+  <h2>Not Random Services.<br><span class="g">A Structured Growth System.</span></h2>
+  <p class="sec-desc">End-to-end. Connected. Built for your business.</p>
+  <div class="sys-steps reveal">
+    <div class="sys-step">
+      <div class="sys-icon">🚀</div>
+      <h4>Ad Campaigns</h4>
+      <p>Meta & Google. Right traffic.</p>
+      <span class="sys-arrow">→</span>
+    </div>
+    <div class="sys-step">
+      <div class="sys-icon">💻</div>
+      <h4>Landing Pages</h4>
+      <p>Visitors become leads.</p>
+      <span class="sys-arrow">→</span>
+    </div>
+    <div class="sys-step">
+      <div class="sys-icon">🔄</div>
+      <h4>Funnels & Data</h4>
+      <p>Automate. Optimise.</p>
+      <span class="sys-arrow">→</span>
+    </div>
+    <div class="sys-step">
+      <div class="sys-icon">🔎</div>
+      <h4>SEO</h4>
+      <p>Organic growth. Compounds.</p>
+      <span class="sys-arrow">→</span>
+    </div>
+    <div class="sys-step">
+      <div class="sys-icon">⚙️</div>
+      <h4>Custom Builds</h4>
+      <p>Tailored to your goals.</p>
+    </div>
+  </div>
+  <div class="sys-banner reveal d2">
+    <div class="sys-banner-icon">🌐</div>
+    <p>Everything works as <span>one connected system</span> — not random services. Built for your business. Scaled as you grow.</p>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
