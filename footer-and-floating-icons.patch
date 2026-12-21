@@ -1,0 +1,412 @@
+diff --git a/blog.html b/blog.html
+index fd77a02..7c7fdab 100644
+--- a/blog.html
++++ b/blog.html
+@@ -674,20 +674,23 @@ footer {
+   .privacy-popup::after { display:none !important; }
+ }
+ 
+-/* Centered responsive layout update */
+-.newsletter-input-row{justify-content:center;align-items:center;}
+-.newsletter-input-row .mr-enquiry-trigger{margin:0 auto;}
+-
+-
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ </style>
+ 
+@@ -1003,11 +1006,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+   </div>
+ </footer>
+ 
+-<div class="fab-container">
+-  <a href="tel:+918489486025" class="fab-btn fab-call" aria-label="Call us"><i class="fas fa-phone"></i></a>
+-  <a href="https://wa.me/918489486025" class="fab-btn fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp us"><i class="fab fa-whatsapp"></i></a>
+-</div>
+-
+ <script>
+ /* Custom Cursor */
+ const curEl = document.querySelector('.cur');
+diff --git a/contact.html b/contact.html
+index f89421d..3559ee3 100644
+--- a/contact.html
++++ b/contact.html
+@@ -1820,13 +1820,6 @@ if(toggleBtn && navLinks){
+ }
+ </script>
+ 
+-<a aria-label="Call Us" class="call-float" href="tel:+918489486025">
+-<i class="fas fa-phone"></i>
+-</a>
+-<a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/918489486025" target="_blank" rel="noopener">
+-<i class="fab fa-whatsapp"></i>
+-</a>
+-
+ <!-- ══════════ FORM SUBMISSION (same Firestore + Make webhook as homepage) ══════════ -->
+ 
+ 
+diff --git a/digital-marketing-course.html b/digital-marketing-course.html
+index ad36a6c..991180f 100644
+--- a/digital-marketing-course.html
++++ b/digital-marketing-course.html
+@@ -1898,16 +1898,6 @@ if(toggleBtn && navLinks){
+ </script>
+ 
+ 
+-<a aria-label="Call Us" class="call-float" href="tel:+918489486025">
+-<i class="fas fa-phone"></i>
+-</a>
+-<a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/918489486025" target="_blank" rel="noopener">
+-<i class="fab fa-whatsapp"></i>
+-</a>
+-
+-
+-
+-
+ <script>
+ /* ── POLICY POPUPS (universal) ── */
+ document.querySelectorAll('.policy-link-wrap').forEach(wrap => {
+diff --git a/google_ads.html b/google_ads.html
+index 77aa762..35e5baa 100644
+--- a/google_ads.html
++++ b/google_ads.html
+@@ -982,15 +982,23 @@ footer{
+   .fab-container { bottom: 22px; right: 18px; }
+ }
+ 
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ </style>
+ 
+@@ -1453,14 +1461,6 @@ if(toggleBtn && navLinks){
+ </script>
+ 
+ <!-- Floating Action Buttons -->
+-<div class="fab-container">
+-  <a href="tel:+918489486025" class="fab-btn fab-call" aria-label="Call us">
+-    <i class="fas fa-phone"></i>
+-  </a>
+-  <a href="https://wa.me/918489486025" class="fab-btn fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp us">
+-    <i class="fab fa-whatsapp"></i>
+-  </a>
+-</div>
+ <script>
+ /* ── POLICY POPUPS ── */
+ document.querySelectorAll('.policy-link-wrap').forEach(wrap => {
+diff --git a/index.html b/index.html
+index 5c9220a..ccb75da 100644
+--- a/index.html
++++ b/index.html
+@@ -2022,14 +2022,7 @@ if(toggleBtn && navLinks){
+ }
+ </script>
+ 
+-<a aria-label="Call Us" class="call-float" href="tel:+918489486025">
+-<i class="fas fa-phone"></i>
+-</a>
+-<a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/918489486025" target="_blank" rel="noopener">
+-<i class="fab fa-whatsapp"></i>
+-</a>
+-
+- <script type="module">
++<script type="module">
+ import { db } from "/firebase-config.js";
+ import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+   async function loadPortfolioAndCharts() {
+diff --git a/internship.html b/internship.html
+index 1ed3677..b6b7161 100644
+--- a/internship.html
++++ b/internship.html
+@@ -1874,16 +1874,6 @@ if(toggleBtn && navLinks){
+ </script>
+ 
+ 
+-<a aria-label="Call Us" class="call-float" href="tel:+918489486025">
+-<i class="fas fa-phone"></i>
+-</a>
+-<a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/918489486025" target="_blank" rel="noopener">
+-<i class="fab fa-whatsapp"></i>
+-</a>
+-
+-
+-
+-
+ <script>
+ /* ── POLICY POPUPS (universal) ── */
+ document.querySelectorAll('.policy-link-wrap').forEach(wrap => {
+diff --git a/meta_ads.html b/meta_ads.html
+index 982cdf3..af5d4b6 100644
+--- a/meta_ads.html
++++ b/meta_ads.html
+@@ -886,15 +886,23 @@ footer{
+   .fab-container { bottom: 22px; right: 18px; }
+ }
+ 
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ </style>
+ 
+@@ -1180,6 +1188,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+           <li><a href="/portfolio">Our Portfolio</a></li>
+           <li><a href="/blog">Blog</a></li>
+         </ul>
++      </div>
++
+       <div class="footer-box"><h4>Global Reach</h4><p>Supporting businesses across international markets.</p></div>
+     </div>
+   </div>
+@@ -1312,14 +1322,6 @@ document.querySelectorAll('a, button, .radar-card, .metric-output-card, .lifecyc
+ </script>
+ 
+ <!-- Floating Action Buttons -->
+-<div class="fab-container">
+-  <a href="tel:+918489486025" class="fab-btn fab-call" aria-label="Call us">
+-    <i class="fas fa-phone"></i>
+-  </a>
+-  <a href="https://wa.me/918489486025" class="fab-btn fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp us">
+-    <i class="fab fa-whatsapp"></i>
+-  </a>
+-</div>
+ <script>
+ /* ── POLICY POPUPS ── */
+ document.querySelectorAll('.policy-link-wrap').forEach(wrap => {
+diff --git a/portfolio.html b/portfolio.html
+index 3953f2c..89b6b12 100644
+--- a/portfolio.html
++++ b/portfolio.html
+@@ -825,15 +825,23 @@ html{scroll-padding-top:var(--nav-h);}
+   }
+ }
+ 
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ 
+ /* Centered responsive layout update */
+@@ -1006,6 +1014,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+     <li><a href="/portfolio">Our Portfolio</a></li>
+     <li><a href="/blog">Blog</a></li>
+   </ul>
++</div>
+ <div class="footer-box"><h4>Global Reach</h4><p>Supporting businesses across international markets.</p></div>
+ </div>
+ </div>
+@@ -1092,14 +1101,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+ </div>
+ </footer>
+ 
+-<a href="tel:+918489486025" class="call-float" aria-label="Call Us">
+-  <i class="fas fa-phone"></i>
+-</a>
+-
+-<a href="https://wa.me/918489486025" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+-  <i class="fab fa-whatsapp"></i>
+-</a>
+-
+ <script>
+ /* ── CUSTOM CURSOR (desktop only) ── */
+ (function(){
+diff --git a/seo.html b/seo.html
+index 4709661..88d1f51 100644
+--- a/seo.html
++++ b/seo.html
+@@ -1483,15 +1483,23 @@ img, video, iframe {
+   .footer-bottom { font-size: 10px; letter-spacing: 1px; }
+ }
+ 
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ </style>
+ <style>
+@@ -2073,8 +2081,7 @@ document.querySelectorAll('.faq-trigger').forEach(trigger => {
+     <li><a href="/portfolio">Portfolio</a></li>
+     <li><a href="/blog">Blog</a></li>
+   </ul>
+-
+-  
++</div>
+ <div class="footer-box">
+ <h4>Contact Location</h4>
+ <p>1.17.12E3, Kannapaly kadu, Thiruchengode Road<br/>Sankari, Salem<br/>Tamil Nadu, 637301</p>
+@@ -2163,10 +2170,6 @@ document.querySelectorAll('.faq-trigger').forEach(trigger => {
+   </span>
+ </div>
+ </footer>
+-<!-- WhatsApp Floating Button -->
+-<a aria-label="Call Now" class="call-float" href="tel:+918489486025"><i class="fas fa-phone"></i></a><a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/918489486025" target="_blank" rel="noopener">
+-<i class="fab fa-whatsapp"></i>
+-</a>
+ <script>
+ document.addEventListener('DOMContentLoaded', function(){
+ const toggleBtn = document.getElementById('nav-toggle');
+diff --git a/web.html b/web.html
+index 58de667..c062055 100644
+--- a/web.html
++++ b/web.html
+@@ -809,15 +809,23 @@ footer{
+   .fab-container { bottom: 22px; right: 18px; }
+ }
+ 
+-/* Centered responsive layout update */
+-footer .footer-container{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+-footer .footer-brand{flex:0 1 auto;min-width:0;width:100%;text-align:center;}
+-footer .footer-brand p{margin-left:auto;margin-right:auto;}
+-footer .footer-container>.footer-links{width:100%;justify-content:center;align-items:flex-start;text-align:center;}
++/* Footer: single-row layout */
++footer .footer-container{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;max-width:1200px;}
++footer .footer-brand{flex:0 1 280px;min-width:0;width:auto;text-align:left;}
++footer .footer-brand p{margin:0;max-width:280px;}
++footer .footer-container>.footer-links{flex:1 1 auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);text-align:left;}
++footer .footer-box{flex:0 1 auto;min-width:0;}
+ footer .footer-box ul{padding-left:0;}
+-footer .footer-locations summary{justify-content:center;}
+-footer .footer-bottom{text-align:center;}
+-@media(max-width:600px){footer .footer-container>.footer-links{align-items:center;}}
++footer .footer-locations summary{justify-content:flex-start;}
++footer .footer-bottom{text-align:center;margin-top:32px;}
++@media(max-width:900px){
++  footer .footer-container{flex-direction:column;gap:28px;}
++  footer .footer-brand{flex:none;width:100%;}
++  footer .footer-container>.footer-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:28px 48px;}
++}
++@media(max-width:600px){
++  footer .footer-container>.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
++}
+ 
+ </style>
+ 
+@@ -1536,15 +1544,6 @@ updateEstimate();
+ </script>
+ 
+ <!-- Floating Action Buttons -->
+-<div class="fab-container">
+-  <a href="tel:+918489486025" class="fab-btn fab-call" aria-label="Call us">
+-    <i class="fas fa-phone"></i>
+-  </a>
+-  <a href="https://wa.me/918489486025" class="fab-btn fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp us">
+-    <i class="fab fa-whatsapp"></i>
+-  </a>
+-</div>
+-
+ <script>
+ /* ── POLICY POPUPS ── */
+ (function() {
