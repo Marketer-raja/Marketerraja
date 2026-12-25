@@ -162,6 +162,12 @@ function showPopup(mode='default', trigger=document.activeElement) {
   if(!newsletter){
     try {contactFields=setupEnquiryContact(form,'mr-lp');}
     catch(err){console.error('Phone setup unavailable:',err);say('Phone field could not load. Please reload or contact us directly.');btn.disabled=true;}
+    // Keep typed text clear of the flag and dial code, even if the phone CSS loads late.
+    const phone=$('contact'), flag=phone.closest('.iti')?.querySelector('.iti__country-container');
+    if(flag){
+      const pad=()=>{const w=flag.offsetWidth;if(w&&w<phone.offsetWidth/2)phone.style.setProperty('padding-left',(w+8)+'px','important');};
+      new ResizeObserver(pad).observe(flag);
+    }
   }
   requestAnimationFrame(()=>{fit();overlay.classList.add('mr-show');(newsletter?$('email'):$('name')).focus({preventScroll:true});});
   form.addEventListener('submit',async e=>{
