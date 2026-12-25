@@ -89,6 +89,8 @@ function showPopup(mode='default', trigger=document.activeElement) {
   if(activeOverlay) return;
   injectStyles(); loadContactStyles();
   const newsletter=mode==='newsletter';
+  // The Internship page uses a shorter enquiry popup; other pages keep the shared fields.
+  const internshipPage=/\/internship(?:[/.]|$)/i.test(location.pathname);
   const overlay=document.createElement('div'); overlay.className='mr-lp-overlay'; activeOverlay=overlay;
   const field=(id,label,body)=>'<div class="mr-lp-field"><label for="mr-lp-'+id+'">'+label+'</label>'+body+'</div>';
   const select=(id,values,placeholder,required=false)=>'<select id="mr-lp-'+id+'" '+(required?'required':'')+'>'+options(values,placeholder)+'</select>';
@@ -101,11 +103,11 @@ function showPopup(mode='default', trigger=document.activeElement) {
     field('contact','Phone / WhatsApp <i>*</i>','<input id="mr-lp-contact" type="tel" autocomplete="tel" maxlength="32" required>'))+
     field('email','Email Address <i>*</i>','<input id="mr-lp-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>')+
     (newsletter?'':field('heard','How did you find our website? (optional)',select('heard',HEARD_FROM,'Select an option'))+
-    field('purpose','Purpose of your visit <i>*</i>',select('purpose',PURPOSES,'Select purpose',true))+
+    (internshipPage?'':field('purpose','Purpose of your visit <i>*</i>',select('purpose',PURPOSES,'Select purpose',true))+
     field('service','Service you need <i>*</i>',select('service',SERVICES,'Select a service',true))+
     '<div id="mr-lp-course-extra" hidden>'+field('mode','Class mode <i>*</i>',select('mode',['Online','Physical'],'Select class mode'))+'</div>'+
     '<div id="mr-lp-intern-extra" hidden>'+field('duration','Internship duration <i>*</i>',select('duration',DURATIONS,'Select duration'))+field('course-status','Course status <i>*</i>',select('course-status',COURSE_STATUS,'Select status'))+'</div>'+
-    field('budget','Approximate budget (optional)','<input id="mr-lp-budget" type="text" maxlength="100" placeholder="e.g., ₹15,000/month">')+
+    field('budget','Approximate budget (optional)','<input id="mr-lp-budget" type="text" maxlength="100" placeholder="e.g., ₹15,000/month">'))+
     field('message','Requirements (optional)','<textarea id="mr-lp-message" maxlength="2000" placeholder="Tell us about your requirements. Do not include passwords or sensitive information."></textarea>'))+
     '<label class="mr-lp-consent"><input id="mr-lp-consent" type="checkbox" required><span>'+(newsletter?'I request email article updates and understand I can ask to unsubscribe. Read the':'I request a response to this enquiry using my preferred contact method. My details will be processed as described in the')+' <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>'+
     '<input class="mr-lp-hp" id="mr-lp-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'+
@@ -143,16 +145,18 @@ function showPopup(mode='default', trigger=document.activeElement) {
   if(!newsletter){
     try {contactFields=setupEnquiryContact(form,'mr-lp');}
     catch(err){console.error('Phone setup unavailable:',err);say('Phone field could not load. Please reload or contact us directly.');btn.disabled=true;}
-    const pre=mode==='course'?'Digital Marketing Course':mode==='internship'?'Internship':defaultService();
-    if(pre)$('service').value=pre;
-    function updateFields(){
-      const course=$('service').value==='Digital Marketing Course', intern=$('service').value==='Internship';
-      $('course-extra').hidden=!course; $('intern-extra').hidden=!intern;
-      $('mode').required=course; $('duration').required=intern; $('course-status').required=intern;
-      $('mode').disabled=!course; $('duration').disabled=!intern; $('course-status').disabled=!intern;
+    if(!internshipPage){
+      const pre=mode==='course'?'Digital Marketing Course':mode==='internship'?'Internship':defaultService();
+      if(pre)$('service').value=pre;
+      function updateFields(){
+        const course=$('service').value==='Digital Marketing Course', intern=$('service').value==='Internship';
+        $('course-extra').hidden=!course; $('intern-extra').hidden=!intern;
+        $('mode').required=course; $('duration').required=intern; $('course-status').required=intern;
+        $('mode').disabled=!course; $('duration').disabled=!intern; $('course-status').disabled=!intern;
+      }
+      function setPurpose(){const service=$('service').value;$('purpose').value=service==='Digital Marketing Course'?PURPOSES[1]:service==='Internship'?PURPOSES[2]:service?PURPOSES[0]:'';}
+      setPurpose();updateFields();$('service').addEventListener('change',()=>{setPurpose();updateFields();});
     }
-    function setPurpose(){const service=$('service').value;$('purpose').value=service==='Digital Marketing Course'?PURPOSES[1]:service==='Internship'?PURPOSES[2]:service?PURPOSES[0]:'';}
-    setPurpose();updateFields();$('service').addEventListener('change',()=>{setPurpose();updateFields();});
   }
   requestAnimationFrame(()=>{overlay.classList.add('mr-show');(newsletter?$('email'):$('name')).focus({preventScroll:true});});
   form.addEventListener('submit',async e=>{
@@ -164,14 +168,14 @@ function showPopup(mode='default', trigger=document.activeElement) {
       if(!newsletter){
         details=await contactFields.read();if(!details)return;
         const name=$('name').value.trim();if(!name){say('Enter your name.');return;}
-        const service=$('service').value, course=service==='Digital Marketing Course', intern=service==='Internship';
+        const service=internshipPage?'Internship':$('service').value, course=service==='Digital Marketing Course', intern=service==='Internship';
         submittedService=service;
         const page=location.pathname;
         source=/\/contact(?:[/.]|$)/.test(page)?'Contact Page':/digital-marketing-course/.test(page)?'Course Page':/internship/.test(page)?'Internship Page':'Popup';
         formName=source==='Contact Page'?'contact':source==='Course Page'?'course':source==='Internship Page'?'internship':'popup';
-        data={...details,name,email,service:course?service+' ('+$('mode').value+')':intern?service+' ('+$('duration').value+')':service,budget:$('budget').value.trim()||(intern?'Internship':'-'),message:$('message').value.trim(),heardFrom:$('heard').value,purpose:$('purpose').value,source,page,consent:true,privacyVersion:'2026-12-06'};
+        data={...details,name,email,service:internshipPage?'Internship':course?service+' ('+$('mode').value+')':intern?service+' ('+$('duration').value+')':service,budget:internshipPage?'-':$('budget').value.trim()||(intern?'Internship':'-'),message:$('message').value.trim(),heardFrom:$('heard').value,purpose:internshipPage?'Internship enquiry':$('purpose').value,source,page,consent:true,privacyVersion:'2026-12-06'};
         if(course)data.mode=$('mode').value;
-        if(intern){data.internship=$('duration').value;data.courseStatus=$('course-status').value;data.mode=data.courseStatus;}
+        if(intern&&!internshipPage){data.internship=$('duration').value;data.courseStatus=$('course-status').value;data.mode=data.courseStatus;}
       }
       const {db}=await import('./firebase-config.js');
       const {collection,addDoc,serverTimestamp}=await import(FIRESTORE_SDK);
