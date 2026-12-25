@@ -47,17 +47,6 @@ function injectStyles() {
   .mr-lp-thanks p{font-size:16px;color:rgba(232,244,255,0.7);line-height:1.6;margin:0;}
   .mr-lp-box,.mr-lp-box *{box-sizing:border-box;}
   .mr-lp-box{max-height:92dvh;} .mr-lp-field textarea{min-height:76px;resize:vertical;}
-  /* Internship popup is intentionally compact and fully visible without an inner scrollbar. */
-  .mr-lp-box-internship{overflow:hidden;max-height:92dvh;padding:26px 28px 20px;}
-  .mr-lp-box-internship .mr-lp-sub{margin-bottom:14px;}
-  .mr-lp-box-internship .mr-lp-form{gap:10px;}
-  .mr-lp-box-internship .mr-lp-field{gap:4px;}
-  .mr-lp-box-internship .mr-lp-field input,.mr-lp-box-internship .mr-lp-field select,.mr-lp-box-internship .mr-lp-field textarea{padding:10px 12px;}
-  .mr-lp-box-internship .mr-lp-field textarea{min-height:64px;}
-  .mr-lp-box-internship .mr-lp-submit{padding:12px;margin-top:0;}
-  .mr-lp-box-internship .mr-lp-later{padding:4px;}
-  @media(max-height:760px){.mr-lp-box-internship{padding:18px 22px 14px;}.mr-lp-box-internship .mr-lp-form{gap:7px;}.mr-lp-box-internship .mr-lp-sub{margin-bottom:9px;}.mr-lp-box-internship .mr-lp-field input,.mr-lp-box-internship .mr-lp-field select,.mr-lp-box-internship .mr-lp-field textarea{padding:8px 10px;}.mr-lp-box-internship .mr-lp-field textarea{min-height:52px;}}
-  @media(max-width:480px){.mr-lp-box-internship{padding:22px 16px 16px;}.mr-lp-box-internship .mr-lp-title{font-size:17px;}}
   .mr-lp-form [hidden]{display:none!important;}
   .mr-lp-consent{display:flex;align-items:flex-start;gap:10px;color:#d5e5f5;font-size:14px;line-height:1.5;}
   .mr-lp-consent input{width:auto;flex:none;margin-top:4px;}
@@ -68,6 +57,21 @@ function injectStyles() {
   .mr-lp-status{margin:0;} .mr-lp-box input,.mr-lp-box textarea{cursor:text;}
   .mr-lp-box select,.mr-lp-box button,.mr-lp-box a,.mr-lp-box input[type=checkbox]{cursor:pointer;}
   @media(max-width:480px){.mr-lp-box{padding:28px 18px 22px;}.mr-lp-title{font-size:17px;}}
+  .mr-lp-box{max-width:760px;max-height:none;overflow:visible;padding:22px 26px 14px;}
+  .mr-lp-sub{margin-bottom:14px;}
+  .mr-lp-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:end;}
+  .mr-lp-form>*{min-width:0;margin:0;}
+  .mr-lp-form>:nth-child(n+5):not(.mr-lp-hp){grid-column:1/-1;}
+  .mr-lp-field input,.mr-lp-field select{height:42px;padding-top:0;padding-bottom:0;}
+  .mr-lp-field .enquiry-contact-select{height:42px;}
+  .mr-lp-form .enquiry-preferred-contact label{margin:0;font-size:11px;letter-spacing:1.5px;}
+  .mr-lp-field textarea{min-height:0;height:62px;resize:none;overflow:hidden auto;}
+  .mr-lp-submit{padding:13px;}
+  .mr-lp-later{padding:2px;}
+  @media(max-width:600px){.mr-lp-overlay{padding:8px;}.mr-lp-box{padding:18px 14px 10px;}
+    .mr-lp-form{grid-template-columns:1fr;gap:7px;}.mr-lp-sub{display:none;}.mr-lp-field{gap:3px;}
+    .mr-lp-field input,.mr-lp-field select,.mr-lp-field .enquiry-contact-select{height:38px;}
+    .mr-lp-field textarea{height:50px;}.mr-lp-consent{font-size:12px;line-height:1.4;}}
   `;
   const el = document.createElement('style');
   el.id = 'mr-lp-style';
@@ -77,9 +81,6 @@ function injectStyles() {
 
 const HEARD_FROM = ['Google Search','Instagram','Facebook','YouTube','WhatsApp','Friend / Referral','Other'];
 const PURPOSES = ['I need digital marketing services','I want to join the digital marketing course','I want an internship','Just browsing','Other'];
-const SERVICES = ['Meta Ads','Google Ads','SEO','Web & App Development','Digital Marketing Course','Internship','Other'];
-const DURATIONS = ['Not sure yet','1 Month','2 Months','3 Months','4 Months','5 Months','6 Months'];
-const COURSE_STATUS = ['Completed Marketer Raja course','Want to join the course first','Learned elsewhere / self-taught','Complete beginner'];
 const options = (values, placeholder) => '<option value="">'+placeholder+'</option>'+values.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
 let activeOverlay = null;
 function loadContactStyles() {
@@ -100,12 +101,10 @@ function showPopup(mode='default', trigger=document.activeElement) {
   if(activeOverlay) return;
   injectStyles(); loadContactStyles();
   const newsletter=mode==='newsletter';
-  // The Internship page uses a shorter enquiry popup; other pages keep the shared fields.
-  const internshipPage=/\/internship(?:[/.]|$)/i.test(location.pathname);
   const overlay=document.createElement('div'); overlay.className='mr-lp-overlay'; activeOverlay=overlay;
   const field=(id,label,body)=>'<div class="mr-lp-field"><label for="mr-lp-'+id+'">'+label+'</label>'+body+'</div>';
   const select=(id,values,placeholder,required=false)=>'<select id="mr-lp-'+id+'" '+(required?'required':'')+'>'+options(values,placeholder)+'</select>';
-  overlay.innerHTML='<div class="mr-lp-box'+(internshipPage&&!newsletter?' mr-lp-box-internship':'')+'" role="dialog" aria-modal="true" aria-labelledby="mr-lp-title" tabindex="-1">'+
+  overlay.innerHTML='<div class="mr-lp-box" role="dialog" aria-modal="true" aria-labelledby="mr-lp-title" tabindex="-1">'+
     '<button type="button" class="mr-lp-close" aria-label="Close">✕</button>'+
     '<div id="mr-lp-main"><div class="mr-lp-tag">// Marketer Raja</div><h2 class="mr-lp-title" id="mr-lp-title">'+(newsletter?'Subscribe to <span>Updates</span>':'Tell Us <span>About You</span>')+'</h2>'+
     '<p class="mr-lp-sub">'+(newsletter?'Receive optional article updates by email.':'Share your requirements if you would like our team to contact you.')+'</p>'+
@@ -114,13 +113,8 @@ function showPopup(mode='default', trigger=document.activeElement) {
     field('contact','Phone / WhatsApp <i>*</i>','<input id="mr-lp-contact" type="tel" autocomplete="tel" maxlength="32" required>'))+
     field('email','Email Address <i>*</i>','<input id="mr-lp-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>')+
     (newsletter?'':field('heard','How did you find our website? (optional)',select('heard',HEARD_FROM,'Select an option'))+
-    (internshipPage?'':field('purpose','Purpose of your visit <i>*</i>',select('purpose',PURPOSES,'Select purpose',true))+
-    field('service','Service you need <i>*</i>',select('service',SERVICES,'Select a service',true))+
-    '<div id="mr-lp-course-extra" hidden>'+field('mode','Class mode <i>*</i>',select('mode',['Online','Physical'],'Select class mode'))+'</div>'+
-    '<div id="mr-lp-intern-extra" hidden>'+field('duration','Internship duration <i>*</i>',select('duration',DURATIONS,'Select duration'))+field('course-status','Course status <i>*</i>',select('course-status',COURSE_STATUS,'Select status'))+'</div>'+
-    field('budget','Approximate budget (optional)','<input id="mr-lp-budget" type="text" maxlength="100" placeholder="e.g., ₹15,000/month">'))+
     field('message','Requirements (optional)','<textarea id="mr-lp-message" maxlength="2000" placeholder="Tell us about your requirements. Do not include passwords or sensitive information."></textarea>'))+
-    (internshipPage&&!newsletter?'':'<label class="mr-lp-consent"><input id="mr-lp-consent" type="checkbox" required><span>'+(newsletter?'I request email article updates and understand I can ask to unsubscribe. Read the':'I request a response to this enquiry using my preferred contact method. My details will be processed as described in the')+' <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>')+
+    '<label class="mr-lp-consent"><input id="mr-lp-consent" type="checkbox" required><span>'+(newsletter?'I request email article updates and understand I can ask to unsubscribe. Read the':'I request a response to this enquiry using my preferred contact method. My details will be processed as described in the')+' <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>'+
     '<input class="mr-lp-hp" id="mr-lp-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'+
     '<button type="submit" class="mr-lp-submit">'+(newsletter?'SUBSCRIBE':'SUBMIT ENQUIRY')+' →</button><p class="mr-lp-status" role="status" aria-live="polite"></p><button type="button" class="mr-lp-later">Cancel</button></form></div></div>';
   document.body.appendChild(overlay);
@@ -132,9 +126,21 @@ function showPopup(mode='default', trigger=document.activeElement) {
   // Inert background prevents keyboard and assistive-technology interaction with the page.
   const background=[...document.body.children].filter(el=>el!==overlay&&!el.inert&&el.tagName!=='SCRIPT');
   background.forEach(el=>el.inert=true);
+  // Shrink the popup to fit the screen; scroll only if it would become unreadably small.
+  function fit() {
+    box.style.zoom=1; box.style.maxHeight='none'; box.style.overflow='visible';
+    const room=window.innerHeight-16, scale=Math.min(1,room/box.offsetHeight);
+    box.style.zoom=Math.max(scale,0.65);
+    if(scale<0.65){box.style.maxHeight=(room/0.65)+'px';box.style.overflow='auto';}
+  }
+  let lastWidth=window.innerWidth;
+  // Ignore height-only changes on touch devices (the on-screen keyboard).
+  function onResize(){if(matchMedia('(pointer:coarse)').matches&&window.innerWidth===lastWidth)return;lastWidth=window.innerWidth;fit();}
+  window.addEventListener('resize',onResize);
   function close() {
     if(closed||sending)return; closed=true;
     document.removeEventListener('keydown',onKey);
+    window.removeEventListener('resize',onResize);
     contactFields?.destroy?.();
     overlay.remove(); activeOverlay=null; document.body.style.overflow=prevOverflow;
     background.forEach(el=>el.inert=false);
@@ -156,20 +162,8 @@ function showPopup(mode='default', trigger=document.activeElement) {
   if(!newsletter){
     try {contactFields=setupEnquiryContact(form,'mr-lp');}
     catch(err){console.error('Phone setup unavailable:',err);say('Phone field could not load. Please reload or contact us directly.');btn.disabled=true;}
-    if(!internshipPage){
-      const pre=mode==='course'?'Digital Marketing Course':mode==='internship'?'Internship':defaultService();
-      if(pre)$('service').value=pre;
-      function updateFields(){
-        const course=$('service').value==='Digital Marketing Course', intern=$('service').value==='Internship';
-        $('course-extra').hidden=!course; $('intern-extra').hidden=!intern;
-        $('mode').required=course; $('duration').required=intern; $('course-status').required=intern;
-        $('mode').disabled=!course; $('duration').disabled=!intern; $('course-status').disabled=!intern;
-      }
-      function setPurpose(){const service=$('service').value;$('purpose').value=service==='Digital Marketing Course'?PURPOSES[1]:service==='Internship'?PURPOSES[2]:service?PURPOSES[0]:'';}
-      setPurpose();updateFields();$('service').addEventListener('change',()=>{setPurpose();updateFields();});
-    }
   }
-  requestAnimationFrame(()=>{overlay.classList.add('mr-show');(newsletter?$('email'):$('name')).focus({preventScroll:true});});
+  requestAnimationFrame(()=>{fit();overlay.classList.add('mr-show');(newsletter?$('email'):$('name')).focus({preventScroll:true});});
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(sending||$('website').value||!form.reportValidity())return;
     sending=true;btn.disabled=true;btn.textContent='SENDING…';status.style.display='none';
@@ -179,14 +173,13 @@ function showPopup(mode='default', trigger=document.activeElement) {
       if(!newsletter){
         details=await contactFields.read();if(!details)return;
         const name=$('name').value.trim();if(!name){say('Enter your name.');return;}
-        const service=internshipPage?'Internship':$('service').value, course=service==='Digital Marketing Course', intern=service==='Internship';
+        const service=mode==='course'?'Digital Marketing Course':mode==='internship'?'Internship':defaultService();
+        const course=service==='Digital Marketing Course', intern=service==='Internship';
         submittedService=service;
         const page=location.pathname;
         source=/\/contact(?:[/.]|$)/.test(page)?'Contact Page':/digital-marketing-course/.test(page)?'Course Page':/internship/.test(page)?'Internship Page':'Popup';
         formName=source==='Contact Page'?'contact':source==='Course Page'?'course':source==='Internship Page'?'internship':'popup';
-        data={...details,name,email,service:internshipPage?'Internship':course?service+' ('+$('mode').value+')':intern?service+' ('+$('duration').value+')':service,budget:internshipPage?'-':$('budget').value.trim()||(intern?'Internship':'-'),message:$('message').value.trim(),heardFrom:$('heard').value,purpose:internshipPage?'Internship enquiry':$('purpose').value,source,page,consent:true,privacyVersion:'2026-12-06'};
-        if(course)data.mode=$('mode').value;
-        if(intern&&!internshipPage){data.internship=$('duration').value;data.courseStatus=$('course-status').value;data.mode=data.courseStatus;}
+        data={...details,name,email,service:service||'General Enquiry',budget:intern?'Internship':'-',message:$('message').value.trim(),heardFrom:$('heard').value,purpose:course?PURPOSES[1]:intern?PURPOSES[2]:service?PURPOSES[0]:'Other',source,page,consent:true,privacyVersion:'2026-12-06'};
       }
       const {db}=await import('./firebase-config.js');
       const {collection,addDoc,serverTimestamp}=await import(FIRESTORE_SDK);
