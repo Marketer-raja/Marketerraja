@@ -47,6 +47,17 @@ function injectStyles() {
   .mr-lp-thanks p{font-size:16px;color:rgba(232,244,255,0.7);line-height:1.6;margin:0;}
   .mr-lp-box,.mr-lp-box *{box-sizing:border-box;}
   .mr-lp-box{max-height:92dvh;} .mr-lp-field textarea{min-height:76px;resize:vertical;}
+  /* Internship popup is intentionally compact and fully visible without an inner scrollbar. */
+  .mr-lp-box-internship{overflow:hidden;max-height:92dvh;padding:26px 28px 20px;}
+  .mr-lp-box-internship .mr-lp-sub{margin-bottom:14px;}
+  .mr-lp-box-internship .mr-lp-form{gap:10px;}
+  .mr-lp-box-internship .mr-lp-field{gap:4px;}
+  .mr-lp-box-internship .mr-lp-field input,.mr-lp-box-internship .mr-lp-field select,.mr-lp-box-internship .mr-lp-field textarea{padding:10px 12px;}
+  .mr-lp-box-internship .mr-lp-field textarea{min-height:64px;}
+  .mr-lp-box-internship .mr-lp-submit{padding:12px;margin-top:0;}
+  .mr-lp-box-internship .mr-lp-later{padding:4px;}
+  @media(max-height:760px){.mr-lp-box-internship{padding:18px 22px 14px;}.mr-lp-box-internship .mr-lp-form{gap:7px;}.mr-lp-box-internship .mr-lp-sub{margin-bottom:9px;}.mr-lp-box-internship .mr-lp-field input,.mr-lp-box-internship .mr-lp-field select,.mr-lp-box-internship .mr-lp-field textarea{padding:8px 10px;}.mr-lp-box-internship .mr-lp-field textarea{min-height:52px;}}
+  @media(max-width:480px){.mr-lp-box-internship{padding:22px 16px 16px;}.mr-lp-box-internship .mr-lp-title{font-size:17px;}}
   .mr-lp-form [hidden]{display:none!important;}
   .mr-lp-consent{display:flex;align-items:flex-start;gap:10px;color:#d5e5f5;font-size:14px;line-height:1.5;}
   .mr-lp-consent input{width:auto;flex:none;margin-top:4px;}
@@ -94,7 +105,7 @@ function showPopup(mode='default', trigger=document.activeElement) {
   const overlay=document.createElement('div'); overlay.className='mr-lp-overlay'; activeOverlay=overlay;
   const field=(id,label,body)=>'<div class="mr-lp-field"><label for="mr-lp-'+id+'">'+label+'</label>'+body+'</div>';
   const select=(id,values,placeholder,required=false)=>'<select id="mr-lp-'+id+'" '+(required?'required':'')+'>'+options(values,placeholder)+'</select>';
-  overlay.innerHTML='<div class="mr-lp-box" role="dialog" aria-modal="true" aria-labelledby="mr-lp-title" tabindex="-1">'+
+  overlay.innerHTML='<div class="mr-lp-box'+(internshipPage&&!newsletter?' mr-lp-box-internship':'')+'" role="dialog" aria-modal="true" aria-labelledby="mr-lp-title" tabindex="-1">'+
     '<button type="button" class="mr-lp-close" aria-label="Close">✕</button>'+
     '<div id="mr-lp-main"><div class="mr-lp-tag">// Marketer Raja</div><h2 class="mr-lp-title" id="mr-lp-title">'+(newsletter?'Subscribe to <span>Updates</span>':'Tell Us <span>About You</span>')+'</h2>'+
     '<p class="mr-lp-sub">'+(newsletter?'Receive optional article updates by email.':'Share your requirements if you would like our team to contact you.')+'</p>'+
@@ -109,7 +120,7 @@ function showPopup(mode='default', trigger=document.activeElement) {
     '<div id="mr-lp-intern-extra" hidden>'+field('duration','Internship duration <i>*</i>',select('duration',DURATIONS,'Select duration'))+field('course-status','Course status <i>*</i>',select('course-status',COURSE_STATUS,'Select status'))+'</div>'+
     field('budget','Approximate budget (optional)','<input id="mr-lp-budget" type="text" maxlength="100" placeholder="e.g., ₹15,000/month">'))+
     field('message','Requirements (optional)','<textarea id="mr-lp-message" maxlength="2000" placeholder="Tell us about your requirements. Do not include passwords or sensitive information."></textarea>'))+
-    '<label class="mr-lp-consent"><input id="mr-lp-consent" type="checkbox" required><span>'+(newsletter?'I request email article updates and understand I can ask to unsubscribe. Read the':'I request a response to this enquiry using my preferred contact method. My details will be processed as described in the')+' <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>'+
+    (internshipPage&&!newsletter?'':'<label class="mr-lp-consent"><input id="mr-lp-consent" type="checkbox" required><span>'+(newsletter?'I request email article updates and understand I can ask to unsubscribe. Read the':'I request a response to this enquiry using my preferred contact method. My details will be processed as described in the')+' <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>')+
     '<input class="mr-lp-hp" id="mr-lp-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'+
     '<button type="submit" class="mr-lp-submit">'+(newsletter?'SUBSCRIBE':'SUBMIT ENQUIRY')+' →</button><p class="mr-lp-status" role="status" aria-live="polite"></p><button type="button" class="mr-lp-later">Cancel</button></form></div></div>';
   document.body.appendChild(overlay);
