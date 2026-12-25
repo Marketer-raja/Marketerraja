@@ -1531,6 +1531,41 @@ body{
 </script>
 <script defer src="/microsoft-uet-consent.js"></script>
 <!-- End Microsoft Advertising UET -->
+
+<style id="internship-popup-fit-one-screen">
+/* Internship page only: fit the complete enquiry popup in the viewport without an inner scrollbar. */
+html body .mr-lp-overlay .mr-lp-box {
+  max-height: calc(100vh - 28px) !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow: hidden !important;
+  padding: 22px 26px 18px !important;
+}
+html body .mr-lp-overlay .mr-lp-tag { margin-bottom: 6px !important; font-size: 9px !important; }
+html body .mr-lp-overlay .mr-lp-title { font-size: 18px !important; line-height: 1.2 !important; margin-bottom: 5px !important; }
+html body .mr-lp-overlay .mr-lp-sub { font-size: 13px !important; line-height: 1.35 !important; margin-bottom: 11px !important; }
+html body .mr-lp-overlay .mr-lp-form { gap: 8px !important; }
+html body .mr-lp-overlay .mr-lp-field { gap: 3px !important; }
+html body .mr-lp-overlay .mr-lp-field label { font-size: 9px !important; line-height: 1.15 !important; letter-spacing: 1.5px !important; }
+html body .mr-lp-overlay .mr-lp-field input,
+html body .mr-lp-overlay .mr-lp-field select { padding: 8px 10px !important; min-height: 38px !important; font-size: 13px !important; }
+html body .mr-lp-overlay .mr-lp-field textarea { min-height: 48px !important; height: 48px !important; padding: 7px 10px !important; font-size: 12px !important; }
+html body .mr-lp-overlay .mr-lp-consent { font-size: 11px !important; line-height: 1.3 !important; gap: 7px !important; }
+html body .mr-lp-overlay .mr-lp-consent input { margin-top: 2px !important; }
+html body .mr-lp-overlay .mr-lp-submit { padding: 10px !important; margin-top: 1px !important; font-size: 11px !important; }
+html body .mr-lp-overlay .mr-lp-later { padding: 4px !important; font-size: 10px !important; }
+@media (max-height: 760px) {
+  html body .mr-lp-overlay .mr-lp-box { padding: 14px 22px 12px !important; }
+  html body .mr-lp-overlay .mr-lp-form { gap: 6px !important; }
+  html body .mr-lp-overlay .mr-lp-field input,
+  html body .mr-lp-overlay .mr-lp-field select { min-height: 34px !important; padding: 6px 9px !important; }
+  html body .mr-lp-overlay .mr-lp-field textarea { min-height: 40px !important; height: 40px !important; }
+}
+@media (max-width: 600px) {
+  html body .mr-lp-overlay { padding: 10px !important; }
+  html body .mr-lp-overlay .mr-lp-box { max-height: calc(100vh - 20px) !important; max-height: calc(100dvh - 20px) !important; padding: 18px 15px 14px !important; }
+  html body .mr-lp-overlay .mr-lp-title { font-size: 16px !important; }
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
