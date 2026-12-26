@@ -880,34 +880,41 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 .port-contact{margin-top:32px;line-height:2;color:var(--white);}
 .port-contact a{color:var(--cyan);}
 
-/* ── CAMPAIGN CARD STACK ── */
-.cs-tip{margin:36px 0 26px;font-family:var(--font-m);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);}
-.cstack{--h:390px;--peek:150px;max-width:600px;margin:0 auto 30px;padding:0 4px;}
-.cs-card{position:relative;height:var(--h);margin-top:calc(var(--peek) - var(--h));perspective:1400px;text-align:left;transition:transform .35s,margin .45s;}
-.cs-card:first-child{margin-top:0;}
-.cs-card:not(.open):hover{transform:translateY(-12px);}
-.cs-card.open{z-index:5;}
-.cs-card.open + .cs-card{margin-top:18px;}
+/* ── CAMPAIGN CARDS ON A HALF CIRCLE ── */
+#portfolio [hidden]{display:none !important;}
+.arc-wrap{max-width:1180px;margin:36px auto 20px;}
+.arc-empty{color:var(--muted);font-size:14px;}
+.arc{position:relative;transition:height .5s;}
+.arc-line{position:absolute;left:50%;border:1px dashed rgba(0,245,255,.3);border-bottom:0;pointer-events:none;box-shadow:0 -6px 24px rgba(0,245,255,.08);}
+.cs-card{position:absolute;left:50%;top:0;perspective:1400px;text-align:left;transition:transform .6s,width .6s,height .6s;}
+.cs-card:not(.open):hover{z-index:4;filter:brightness(1.2);}
+.cs-card.open{z-index:8;}
 .cs-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s;}
 .cs-card.open .cs-inner{transform:rotateY(180deg);}
-.cs-face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg3);border:1px solid rgba(0,245,255,.35);border-radius:14px;box-shadow:0 -10px 28px rgba(0,0,0,.55);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
-.cs-card.open .cs-face{border:2px solid var(--cyan);box-shadow:0 0 36px rgba(0,245,255,.55);}
-.cs-front{padding:0;color:var(--white);text-align:left;cursor:pointer;font-family:var(--font-u);}
+.cs-face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg3);border:1px solid rgba(0,245,255,.45);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.55);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.cs-card.open .cs-face{border:2px solid var(--cyan);box-shadow:0 0 40px rgba(0,245,255,.6);}
+.cs-front{padding:0;color:var(--white);text-align:center;cursor:pointer;font-family:var(--font-u);}
 .cs-front:focus-visible{outline:3px solid var(--cyan);}
 .cs-back{transform:rotateY(180deg);}
-.cs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:0 0 70px;padding:10px 18px;border-bottom:1px solid var(--border);}
-.cs-name{display:block;font-family:var(--font-d);font-size:14px;font-weight:700;line-height:1.35;color:var(--white);}
-.cs-dur{display:block;font-family:var(--font-m);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-top:3px;}
-.cs-fig{text-align:right;flex:0 0 auto;max-width:40%;}
-.cs-fig b{display:block;font-family:var(--font-d);font-size:18px;color:var(--green);}
-.cs-fig small{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);}
 .cs-pic{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#06245a,#2a0b4a);}
 .cs-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.cs-pic span{font-family:var(--font-d);font-size:54px;font-weight:900;color:rgba(232,244,255,.3);}
+.cs-pic span{font-family:var(--font-d);font-size:34px;font-weight:900;color:rgba(232,244,255,.3);}
+.cs-cap{display:block;flex:0 0 auto;padding:8px 6px;border-top:1px solid var(--border);}
+.cs-name{display:block;font-size:14px;font-weight:700;line-height:1.15;color:var(--white);overflow-wrap:anywhere;}
+.cs-dur{display:block;font-family:var(--font-m);font-size:9px;line-height:1.35;text-transform:uppercase;color:var(--cyan);margin-top:4px;}
+.cs-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.cs-back .cs-name{font-family:var(--font-d);font-size:13px;line-height:1.35;}
+.cs-back .cs-dur{font-size:11px;}
 .cs-back .cs-pic{border:0;padding:0;width:100%;cursor:zoom-in;}
-.cs-back .cs-pic em{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,12,36,.88);border:1px solid var(--cyan);color:var(--cyan);font:normal 11px var(--font-m);letter-spacing:1px;text-transform:uppercase;padding:8px 14px;}
-.cs-flip{background:none;border:1px solid var(--border);color:var(--cyan);font:11px var(--font-m);padding:8px 10px;cursor:pointer;text-transform:uppercase;flex:0 0 auto;}
-.cs-foot-line{padding:14px 18px;font-size:15px;line-height:1.45;color:rgba(232,244,255,.8);}
+.cs-back .cs-pic em{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,12,36,.88);border:1px solid var(--cyan);color:var(--cyan);font:normal 10px var(--font-m);text-transform:uppercase;padding:7px 10px;}
+.cs-flip{background:none;border:1px solid var(--border);color:var(--cyan);font:12px var(--font-m);padding:7px 10px;cursor:pointer;flex:0 0 auto;}
+.cs-foot-line{padding:10px 14px;font-size:14px;line-height:1.4;color:rgba(232,244,255,.85);}
+.cs-foot-line b{font-family:var(--font-d);color:var(--green);}
+.arc.small .cs-front .cs-name{font-size:9px;}
+.arc.small .cs-front .cs-dur{font-size:7px;}
+.arc.small .cs-cap{padding:5px 3px;}
+.arc.small .cs-pic span{font-size:22px;}
+@media(prefers-reduced-motion:reduce){.cs-inner,.cs-card,.arc{transition:none;}}
 /* ── POPUP: image on the left, details on the right ── */
 .cp{margin:auto;width:min(1040px,calc(100vw - 24px));max-height:90vh;max-height:90dvh;padding:0;overflow:auto;background:var(--bg2);color:var(--white);border:1px solid rgba(0,245,255,.45);border-radius:14px;text-align:left;font-family:var(--font-u);overscroll-behavior:contain;}
 .cp::backdrop{background:rgba(0,6,20,.85);backdrop-filter:blur(4px);}
@@ -937,8 +944,6 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
   .cp-frame{position:static;min-height:180px;}
   .cp-right{padding:20px 16px;}
 }
-@media(max-width:600px){.cstack{--h:330px;--peek:136px;}.cs-bar{padding:10px 12px;}.cs-name{font-size:12px;}.cs-dur{font-size:10px;}.cs-fig b{font-size:15px;}}
-@media(prefers-reduced-motion:reduce){.cs-inner,.cs-card{transition:none;}}
 </style>
 
 <!-- Microsoft Advertising UET - consent defaults before loader -->
@@ -1039,104 +1044,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="port-section-header portfolio-project-heading" id="seo-results">
     <div class="sec-tag">Part 1 · SEO Results</div>
     <h2>Helping Businesses <span class="c">Get Found</span></h2>
-    <p class="sec-desc">Three websites: rajafounder.com and revenueinfotech.com (managed for clients) and marketerraja.com (our own). Search Console, data to 22 December 2026.</p>
+    <p class="sec-desc" data-intro="seo" hidden></p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="seo">
-    <div class="port-stat-item"><span class="port-stat-num">10,957</span><span class="port-stat-label">Google Search appearances, three websites</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">108</span><span class="port-stat-label">Clicks from Google Search, same websites</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">C+ → B</span><span class="port-stat-label">Kalyanam Matrimony overall SEO grade</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">A+</span><span class="port-stat-label">Kalyanam on-page and AI search grades</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">100</span><span class="port-stat-label">V.S Traders PageSpeed SEO score</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">98</span><span class="port-stat-label">Chimney Services search appearances</span></div>
+  <div class="port-stats-strip" hidden><div class="port-stats-grid" data-stats="seo">
   </div></div>
-  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
-  <div class="cstack" data-section="seo" aria-live="polite"></div>
-  <p class="port-note">Kalyanam audit reports were prepared in August 2026 using AI-assisted analysis.</p>
-  <div class="port-insights-grid">
-    <div class="port-insight-card"><h3 class="port-insight-title">On-page and content</h3><p class="port-insight-desc">Titles, descriptions, headings, keywords and the community pages that speak to each audience.</p></div>
-    <div class="port-insight-card"><h3 class="port-insight-title">Technical</h3><p class="port-insight-desc">Page structure, links, web addresses, structured data, speed and mobile experience.</p></div>
-    <div class="port-insight-card"><h3 class="port-insight-title">Off-page and AI search</h3><p class="port-insight-desc">Backlinks, brand mentions, social presence and readiness to be cited by AI search.</p></div>
-  </div>
+  <div class="arc-wrap" data-section="seo" aria-live="polite"><p class="arc-empty">Loading…</p></div>
   <div class="port-section-header portfolio-project-heading" id="meta-results">
     <div class="sec-tag">Part 2 · Meta Ads Achievements</div>
     <h2>Campaigns That Started <span class="p">Conversations</span></h2>
-    <p class="sec-desc">Ten ad accounts, one clear goal: get people to start talking. Facebook and Instagram, all-time Meta Ads data read on 23 December 2026. Chats and leads are enquiries.</p>
+    <p class="sec-desc" data-intro="meta" hidden></p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="meta">
-    <div class="port-stat-item"><span class="port-stat-num">6,336</span><span class="port-stat-label">Chats started from ads</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">596</span><span class="port-stat-label">Leads recorded by Meta</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">72</span><span class="port-stat-label">Phone calls placed from call ads</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">₹1.43 L</span><span class="port-stat-label">Ad spend managed (₹1,42,885)</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">27.5 L</span><span class="port-stat-label">Times our ads were shown</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">4.1 L</span><span class="port-stat-label">Engagements with the ads</span></div>
+  <div class="port-stats-strip" hidden><div class="port-stats-grid" data-stats="meta">
   </div></div>
-  <div class="port-campaign-block" data-table="accounts">
-    <div class="port-camp-header"><h3 class="port-camp-name">The ten accounts at a glance</h3><span class="port-camp-badge">ALL-TIME</span></div>
-    <div class="port-table-wrap"><table class="port-table">
-      <thead><tr><th scope="col">Account</th><th scope="col">Ad spend</th><th scope="col">People reached</th><th scope="col">Chats</th><th scope="col">Leads</th><th scope="col">Spend per chat</th></tr></thead>
-      <tbody>
-      <tr><td>Sri Krishna Academy</td><td>₹57,630</td><td>2,41,569</td><td>3,350</td><td>219</td><td class="td-cost">₹17</td></tr>
-      <tr><td>Covai Air Conditioner</td><td>₹25,297</td><td>2,50,941</td><td>1,454</td><td>17</td><td class="td-cost">₹17</td></tr>
-      <tr><td>Colour Craft (first account)</td><td>₹12,627</td><td>1,47,760</td><td>226</td><td>17</td><td class="td-cost">₹56</td></tr>
-      <tr><td>Colour Craft (second account)</td><td>₹13,814</td><td>55,349</td><td>205</td><td>51</td><td class="td-cost">₹67</td></tr>
-      <tr><td>CR Academy</td><td>₹11,901</td><td>2,49,951</td><td>433</td><td>22</td><td class="td-cost">₹27</td></tr>
-      <tr><td>Marketer Raja (our own)</td><td>₹11,572</td><td>3,11,921</td><td>354</td><td>261</td><td class="td-cost">₹33</td></tr>
-      <tr><td>PureBreeze Nets</td><td>₹7,797</td><td>3,35,096</td><td>287</td><td>6</td><td class="td-cost">₹27</td></tr>
-      <tr><td>Kanmani</td><td>₹1,039</td><td>18,412</td><td>18</td><td>3</td><td class="td-cost">₹58</td></tr>
-      <tr><td>TVS Tours and Travels</td><td>₹847</td><td>8,284</td><td>61 calls</td><td>–</td><td class="td-cost">₹14 per call</td></tr>
-      <tr><td>Deepu Siva</td><td>₹363</td><td>41,030</td><td>9</td><td>–</td><td class="td-cost">₹40</td></tr>
-      </tbody>
-    </table></div>
-    <p class="port-note">“Spend per chat” divides all spend, awareness ads included, by chats. “–” means none recorded.</p>
+  <div class="port-campaign-block" data-table="accounts" hidden>
+    <div class="port-camp-header"><h3 class="port-camp-name"></h3></div>
+    <div class="port-table-wrap"><table class="port-table"><thead></thead><tbody></tbody></table></div>
+    <p class="port-note"></p>
   </div>
-  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
-  <div class="cstack" data-section="meta" aria-live="polite"></div>
+  <div class="arc-wrap" data-section="meta" aria-live="polite"><p class="arc-empty">Loading…</p></div>
   <div class="port-section-header portfolio-project-heading" id="google-results">
     <div class="sec-tag">Part 3 · Google Ads Results</div>
     <h2>People Searched and <span class="g">Reached Out</span></h2>
-    <p class="sec-desc">Chimney Services in Chennai, 25 November to 23 December 2026. Actions are counted by Google Ads and are not unique people.</p>
+    <p class="sec-desc" data-intro="google" hidden></p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="google">
-    <div class="port-stat-item"><span class="port-stat-num">32</span><span class="port-stat-label">Contact actions recorded</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">19</span><span class="port-stat-label">Service enquiry actions on the website</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">7</span><span class="port-stat-label">WhatsApp clicks</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">94</span><span class="port-stat-label">Clicks from search ads</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">≈ ₹5,500</span><span class="port-stat-label">Total ad spend, four campaigns</span></div>
-    <div class="port-stat-item"><span class="port-stat-num">₹19</span><span class="port-stat-label">Best cost per click (30 November campaign)</span></div>
+  <div class="port-stats-strip" hidden><div class="port-stats-grid" data-stats="google">
   </div></div>
-  <div class="port-campaign-block" data-table="contacts">
-    <div class="port-camp-header"><h3 class="port-camp-name">Every way people made contact</h3><span class="port-camp-badge">ALL CONVERSIONS</span></div>
-    <div class="port-table-wrap"><table class="port-table">
-      <thead><tr><th scope="col">Contact action</th><th scope="col">Goal type</th><th scope="col">Recorded</th></tr></thead>
-      <tbody>
-      <tr><td>Call from ads</td><td>Primary</td><td class="td-cost">1</td></tr>
-      <tr><td>WhatsApp click on website</td><td>Primary</td><td class="td-cost">7</td></tr>
-      <tr><td>Phone call click on website</td><td>Primary</td><td class="td-cost">1</td></tr>
-      <tr><td>Primary total</td><td></td><td class="td-cost">9</td></tr>
-      <tr><td>Service enquiry on website</td><td>Secondary</td><td class="td-cost">19</td></tr>
-      <tr><td>Brand enquiry on website</td><td>Secondary</td><td class="td-cost">2</td></tr>
-      <tr><td>Booking form submit</td><td>Secondary</td><td class="td-cost">2</td></tr>
-      <tr><td>Secondary total</td><td></td><td class="td-cost">23</td></tr>
-      <tr><td>All contact actions</td><td></td><td class="td-cost">32</td></tr>
-      </tbody>
-    </table></div>
-    <p class="port-note">Primary actions are the main goals. Secondary actions are also observed. Google Ads, 25 November to 23 December 2026.</p>
+  <div class="port-campaign-block" data-table="contacts" hidden>
+    <div class="port-camp-header"><h3 class="port-camp-name"></h3></div>
+    <div class="port-table-wrap"><table class="port-table"><thead></thead><tbody></tbody></table></div>
+    <p class="port-note"></p>
   </div>
-  <div class="port-campaign-block" data-table="campaigns">
-    <div class="port-camp-header"><h3 class="port-camp-name">Four campaigns, each one a step forward</h3><span class="port-camp-badge">AS OF 23 DEC 2026</span></div>
-    <div class="port-table-wrap"><table class="port-table">
-      <thead><tr><th scope="col">Campaign</th><th scope="col">Daily budget</th><th scope="col">Clicks</th><th scope="col">Spend</th></tr></thead>
-      <tbody>
-      <tr><td>First lead · 28 November</td><td>₹300</td><td>12</td><td class="td-cost">₹530</td></tr>
-      <tr><td>Leads · 30 November</td><td>₹300</td><td>14</td><td class="td-cost">₹263</td></tr>
-      <tr><td>Test · 7 December</td><td>₹300</td><td>10</td><td class="td-cost">₹938</td></tr>
-      <tr><td>Lead campaign · 15 December (latest)</td><td>₹1,000</td><td>58</td><td class="td-cost">₹3.78k</td></tr>
-      </tbody>
-    </table></div>
-    <p class="port-note">As shown in Google Ads on 23 December 2026.</p>
+  <div class="port-campaign-block" data-table="campaigns" hidden>
+    <div class="port-camp-header"><h3 class="port-camp-name"></h3></div>
+    <div class="port-table-wrap"><table class="port-table"><thead></thead><tbody></tbody></table></div>
+    <p class="port-note"></p>
   </div>
-  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
-  <div class="cstack" data-section="google" aria-live="polite"></div>
+  <div class="arc-wrap" data-section="google" aria-live="polite"><p class="arc-empty">Loading…</p></div>
   <div class="port-section-header portfolio-project-heading" id="how-we-work">
     <div class="sec-tag">How We Work</div>
     <h2>Every Campaign Is <span class="c">a Test</span></h2>
