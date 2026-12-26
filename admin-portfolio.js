@@ -2,7 +2,6 @@
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
 import { collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
-import { CASES, PAGE } from './portfolio-data.js';
 
 const ADMIN = 'marketerraja11@gmail.com';
 const MAX_IMAGE_CHARS = 200000; // keeps each card small (Firestore's limit is 1 MB per document)
@@ -96,9 +95,6 @@ $('add-metric-btn').addEventListener('click', () => metricRow());
 $('add-story-btn').addEventListener('click', () => storyRow());
 $('pf-cancel').addEventListener('click', () => fill());
 
-// Once anything is saved here, the website shows only what is in the admin panel.
-const markManaged = () => setDoc(pageRef(), { managed: true }, { merge: true });
-
 $('portfolio-form').addEventListener('submit', async e => {
   e.preventDefault();
   const data = {
@@ -125,7 +121,6 @@ $('portfolio-form').addEventListener('submit', async e => {
   try {
     if (id) await updateDoc(doc(db, 'portfolio', id), data);
     else await addDoc(collection(db, 'portfolio'), { ...data, timestamp: serverTimestamp() });
-    await markManaged();
     fill();
     say(`Saved “${data.name}”.`);
     await list();
@@ -147,7 +142,7 @@ async function list() {
     edit.addEventListener('click', () => { fill(item.id, item); $('form-title').scrollIntoView({ behavior: 'smooth' }); });
     del.addEventListener('click', async () => {
       if (!confirm(`Delete “${item.name}”?`)) return;
-      try { await deleteDoc(doc(db, 'portfolio', item.id)); await markManaged(); await list(); }
+      try { await deleteDoc(doc(db, 'portfolio', item.id)); await list(); }
       catch (err) { say('Could not delete: ' + err.message); }
     });
     actions.append(edit, del);
@@ -158,32 +153,25 @@ async function list() {
   });
   if (!rows.length) {
     const tr = el('tr');
-    tr.append(el('td', { colSpan: 4 }, 'No cards yet. Press Import above.'));
+    tr.append(el('td', { colSpan: 4 }, 'No cards yet. Add one with the form.'));
     rows.push(tr);
   }
   $('portfolio-list').replaceChildren(...rows);
 }
 
-/* ---- import ---- */
-$('pf-import').addEventListener('click', async () => {
-  const button = $('pf-import');
-  button.disabled = true;
-  say('Importing…');
+/* ---- delete everything ---- */
+$('pf-clear').addEventListener('click', async () => {
+  if (prompt('This permanently deletes every campaign card, image, figure and table on the portfolio page. Type DELETE to confirm.') !== 'DELETE') return;
   try {
-    let added = 0;
-    for (const { id, ...item } of CASES) {
-      const ref = doc(db, 'portfolio', id);
-      if ((await getDoc(ref)).exists()) continue;
-      await setDoc(ref, { ...item, type: 'case', published: true, image: '', timestamp: serverTimestamp() });
-      added++;
-    }
-    const page = (await getDoc(pageRef())).data() || {};
-    await setDoc(pageRef(), { managed: true, stats: page.stats || PAGE.stats, tables: page.tables || PAGE.tables }, { merge: true });
-    say(`Imported ${added} cards.`);
+    const snap = await getDocs(collection(db, 'portfolio'));
+    const ids = [];
+    snap.forEach(d => { if (d.data().type === 'case' || d.id === 'page-content') ids.push(d.id); });
+    for (const id of ids) await deleteDoc(doc(db, 'portfolio', id));
+    fill();
     await list();
     await loadPage();
-  } catch (err) { say('Import failed: ' + err.message); }
-  button.disabled = false;
+    say('All portfolio data deleted.');
+  } catch (err) { say('Could not delete: ' + err.message); }
 });
 
 /* ---- page figures and tables ---- */
@@ -197,21 +185,24 @@ for (const [key, label] of Object.entries(TABLES)) {
 }
 async function loadPage() {
   const saved = (await getDoc(pageRef())).data() || {};
-  for (const key of Object.keys(SECTIONS)) $(`st-${key}`).value = saved.stats?.[key] ?? PAGE.stats[key];
+  for (const key of Object.keys(SECTIONS)) {
+    $(`st-${key}`).value = saved.stats?.[key] || '';
+    $(`in-${key}`).value = saved.intros?.[key] || '';
+  }
   for (const key of Object.keys(TABLES)) {
-    const t = saved.tables?.[key] ?? PAGE.tables[key];
+    const t = saved.tables?.[key] || {};
     for (const part of ['title', 'rows', 'note']) $(`tb-${key}-${part}`).value = t[part] || '';
   }
 }
 $('page-form').addEventListener('submit', async e => {
   e.preventDefault();
   const stats = Object.fromEntries(Object.keys(SECTIONS).map(k => [k, $(`st-${k}`).value.trim()]));
+  const intros = Object.fromEntries(Object.keys(SECTIONS).map(k => [k, $(`in-${k}`).value.trim()]));
   const tables = Object.fromEntries(Object.keys(TABLES).map(k => [k,
     Object.fromEntries(['title', 'rows', 'note'].map(p => [p, $(`tb-${k}-${p}`).value.trim()]))]));
   try {
-    // "managed" is left as it is, so saving numbers never hides the starting cards.
-    await setDoc(pageRef(), { stats, tables }, { merge: true });
-    say('Page numbers and tables saved.');
+    await setDoc(pageRef(), { intros, stats, tables }, { merge: true });
+    say('Page content saved.');
   } catch (err) { say('Could not save: ' + err.message); }
 });
 
