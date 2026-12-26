@@ -92,42 +92,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </table>
     </div>
 
-    <h3 style="color: #00ff88; margin-top: 40px; border-top: 1px solid rgba(0,245,255,0.2); padding-top: 20px;">Manage Portfolio Elements</h3>
-    <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 40px;">
-      
+    <h3 style="color: #00ff88; margin-top: 40px; border-top: 1px solid rgba(0,245,255,0.2); padding-top: 20px;">Portfolio Campaign Cards</h3>
+    <p style="color:#ccc;font-size:14px;">First time? Press Import once to load the case studies, then edit each card to add its campaign image. Import never overwrites cards that already exist.</p>
+    <button type="button" id="pf-import" style="width:auto;background:#ffd700;">IMPORT CASE STUDIES FROM PDF</button>
+    <p id="pf-message" role="status" style="color:#00f5ff;min-height:1.4em;"></p>
+    <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 30px;">
       <div style="flex: 1; min-width: 300px; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.3);">
-        <h3 id="form-title" style="color: #00ff88; margin-top: 0;">+ Add New Portfolio Item</h3>
+        <h3 id="form-title" style="color: #00ff88; margin-top: 0;">+ Add New Campaign Card</h3>
         <form id="portfolio-form">
-          <input type="hidden" id="pf-id">
-          <div style="display: flex; gap: 10px;">
-            <input type="text" id="pf-name" placeholder="Client Name" required style="flex: 2;">
-            <input type="text" id="pf-icon" placeholder="Icon (e.g. 🏢)" required style="flex: 1;">
+          <label>Page section
+            <select id="pf-section" style="width:100%;padding:12px;margin:8px 0;background:#000c24;color:#fff;border:1px solid rgba(0,245,255,0.3);">
+              <option value="seo">SEO Results</option><option value="meta">Meta Ads</option><option value="google">Google Ads</option>
+            </select>
+          </label>
+          <input type="text" id="pf-name" placeholder="Company name" required maxlength="80">
+          <input type="text" id="pf-duration" placeholder="Duration (e.g. July – December 2026)" required maxlength="80">
+          <input type="text" id="pf-industry" placeholder="Category (e.g. Meta Ads · Education)" maxlength="80">
+          <div style="display:flex;gap:10px;">
+            <input type="text" id="pf-headline" placeholder="Main number (e.g. 3,350)" maxlength="16">
+            <input type="text" id="pf-headline-label" placeholder="What it means (e.g. chats)" maxlength="30">
           </div>
-          <input type="text" id="pf-industry" placeholder="Industry (e.g. B2B)" required>
-          <input type="number" id="pf-graph" placeholder="Graph Volume (Number for Donut Chart)" required>
-          <input type="text" id="pf-status" placeholder="Status Badge (e.g. ACTIVE)" required>
-          
-          <h4 style="color: #00f5ff; margin-bottom: 5px;">Metrics</h4>
-          <div id="metrics-container">
-            <div class="metric-row">
-              <input type="text" class="m-label" placeholder="Metric Label" required>
-              <input type="text" class="m-value" placeholder="Metric Value" required>
-            </div>
-          </div>
-          <button type="button" id="add-metric-btn" style="background: transparent; border: 1px dashed #00f5ff; color: #00f5ff; padding: 8px;">+ Add Another Metric</button>
-          <button type="submit" id="save-pf-btn" style="background: #00ff88; color: black; margin-top: 20px;">SAVE PORTFOLIO</button>
+          <textarea id="pf-summary" rows="2" placeholder="One-line summary" maxlength="200"></textarea>
+
+          <h4 style="color:#00f5ff;margin-bottom:5px;">Campaign image</h4>
+          <input type="file" id="pf-image" accept="image/png,image/jpeg,image/webp">
+          <img id="pf-preview" alt="Selected campaign image" hidden style="max-width:100%;max-height:200px;border:1px solid #00f5ff;">
+          <button type="button" id="pf-remove-image" class="action-btn del-btn" hidden>Remove image</button>
+
+          <h4 style="color:#00f5ff;margin-bottom:5px;">Key figures (shown in the pop-up)</h4>
+          <div id="metrics-container"></div>
+          <button type="button" id="add-metric-btn" style="background:transparent;border:1px dashed #00f5ff;color:#00f5ff;padding:8px;">+ Add figure</button>
+
+          <h4 style="color:#00f5ff;margin-bottom:5px;">Story paragraphs (shown in the pop-up)</h4>
+          <div id="story-container"></div>
+          <button type="button" id="add-story-btn" style="background:transparent;border:1px dashed #00f5ff;color:#00f5ff;padding:8px;">+ Add paragraph</button>
+
+          <label>Position in its section (1 = first)<input type="number" id="pf-order" min="1" value="1" required></label>
+          <label><input type="checkbox" id="pf-published" checked style="width:auto;"> Show on website</label>
+          <button type="submit" id="save-pf-btn" style="background:#00ff88;color:black;margin-top:20px;">SAVE CARD</button>
+          <button type="button" id="pf-cancel" style="background:transparent;color:#fff;border:1px solid #666;">Clear form</button>
         </form>
       </div>
-
       <div style="flex: 1; min-width: 300px;">
         <div style="overflow-x: auto;">
           <table>
-            <thead><tr><th>Client</th><th>Volume</th><th>Actions</th></tr></thead>
-            <tbody id="portfolio-list"><tr><td colspan="3">Loading...</td></tr></tbody>
+            <thead><tr><th>Section</th><th>Company</th><th>Image</th><th>Actions</th></tr></thead>
+            <tbody id="portfolio-list"><tr><td colspan="4">Loading...</td></tr></tbody>
           </table>
         </div>
       </div>
     </div>
+
+    <details style="margin-bottom:40px;">
+      <summary style="cursor:pointer;color:#00f5ff;font-weight:bold;">Edit portfolio page numbers and tables</summary>
+      <p style="color:#ccc;font-size:14px;">One item per line. Separate the parts with | (for figures: number | label). In tables the first line is the heading row.</p>
+      <form id="page-form">
+        <label>SEO figures<textarea id="st-seo" rows="6"></textarea></label>
+        <label>Meta Ads figures<textarea id="st-meta" rows="6"></textarea></label>
+        <label>Google Ads figures<textarea id="st-google" rows="6"></textarea></label>
+        <div id="table-editors"></div>
+        <button type="submit" id="save-page-btn">SAVE NUMBERS AND TABLES</button>
+      </form>
+    </details>
 
     <h3 style="color: #ff0080; margin-top: 40px; border-top: 1px solid rgba(0,245,255,0.2); padding-top: 20px;">Manage Blog Posts</h3>
     <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 40px;">
@@ -221,15 +247,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
 
     
-
-    // Dynamic Metrics UI (Portfolio)
-    document.getElementById('add-metric-btn').addEventListener('click', () => {
-      const container = document.getElementById('metrics-container');
-      const row = document.createElement('div');
-      row.className = 'metric-row';
-      row.innerHTML = `<input type="text" class="m-label" placeholder="Metric Label" required> <input type="text" class="m-value" placeholder="Metric Value" required> <button type="button" class="action-btn del-btn" onclick="this.parentElement.remove()">X</button>`;
-      container.appendChild(row);
-    });
 
     // Data Fetching Function
    //function fetchData() {
@@ -357,42 +374,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       });
     }
-
-    // Save Portfolio Logic
-    document.getElementById('portfolio-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('save-pf-btn');
-      btn.textContent = "SAVING...";
-      const metrics = [];
-      document.querySelectorAll('.metric-row').forEach(row => {
-        const label = row.querySelector('.m-label').value;
-        const value = row.querySelector('.m-value').value;
-        if (label && value) metrics.push({ label, value });
-      });
-      const portfolioData = {
-        name: document.getElementById('pf-name').value,
-        icon: document.getElementById('pf-icon').value,
-        industry: document.getElementById('pf-industry').value,
-        graphVolume: document.getElementById('pf-graph').value,
-        status: document.getElementById('pf-status').value.toUpperCase(),
-        metrics: metrics
-      };
-      const editId = document.getElementById('pf-id').value;
-      try {
-        if (editId) { 
-          await updateDoc(doc(db, "portfolio", editId), portfolioData); 
-        } else { 
-          portfolioData.timestamp = serverTimestamp(); 
-          await addDoc(collection(db, "portfolio"), portfolioData); 
-        }
-        e.target.reset();
-        document.getElementById('pf-id').value = '';
-        document.getElementById('form-title').textContent = "+ Add New Portfolio Item";
-        btn.textContent = "SAVE PORTFOLIO";
-        document.getElementById('metrics-container').innerHTML = `<div class="metric-row"><input type="text" class="m-label" placeholder="Metric Label" required> <input type="text" class="m-value" placeholder="Metric Value" required></div>`;
-        fetchData(); 
-      } catch (err) { alert("Error: " + err.message); btn.textContent = "SAVE PORTFOLIO"; }
-    });
 
     // Save Blog Logic
     document.getElementById('blog-form').addEventListener('submit', async (e) => {
@@ -633,54 +614,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       });
 
-      // 2. Fetch Portfolio List (Keep your exact portfolio code block here)
-      const qP = query(collection(db, "portfolio"), orderBy("timestamp", "desc"));
-      getDocs(qP).then((snapP) => {
-        const listP = document.getElementById('portfolio-list');
-        if(listP) {
-          listP.innerHTML = '';
-          if (snapP.empty) listP.innerHTML = `<tr><td colspan="3" style="text-align: center;">No portfolio items yet.</td></tr>`;
-          snapP.forEach(d => {
-            const data = d.data();
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td>${data.name}</td><td>${data.graphVolume}</td>
-              <td>
-                <button class="action-btn edit-btn" data-id="${d.id}">Edit</button>
-                <button class="action-btn del-btn" data-id="${d.id}">Del</button>
-              </td>`;
-            listP.appendChild(tr);
-
-            tr.querySelector('.edit-btn').addEventListener('click', () => {
-              document.getElementById('pf-id').value = d.id;
-              document.getElementById('pf-name').value = data.name;
-              document.getElementById('pf-icon').value = data.icon;
-              document.getElementById('pf-industry').value = data.industry;
-              document.getElementById('pf-graph').value = data.graphVolume;
-              document.getElementById('pf-status').value = data.status;
-              document.getElementById('form-title').textContent = "✏️ Edit Portfolio Item";
-              document.getElementById('save-pf-btn').textContent = "UPDATE PORTFOLIO";
-              const container = document.getElementById('metrics-container');
-              container.innerHTML = '';
-              if(data.metrics) {
-                data.metrics.forEach(m => {
-                  const row = document.createElement('div');
-                  row.className = 'metric-row';
-                  row.innerHTML = `<input type="text" class="m-label" value="${m.label}" required> <input type="text" class="m-value" value="${m.value}" required> <button type="button" class="action-btn del-btn" onclick="this.parentElement.remove()">X</button>`;
-                  container.appendChild(row);
-                });
-              }
-            });
-
-            tr.querySelector('.del-btn').addEventListener('click', async () => {
-              if(confirm("Delete this portfolio project?")) {
-                await deleteDoc(doc(db, "portfolio", d.id));
-                fetchData();
-              }
-            });
-          });
-        }
-      });
-
       // 3. Fetch Blog List (Keep your exact blog code block here)
       const qB = query(collection(db, "blog"), orderBy("timestamp", "desc"));
       getDocs(qB).then((snapB) => {
@@ -756,5 +689,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
   </script>
+  <script type="module" src="./admin-portfolio.js"></script>
 </body>
 </html>

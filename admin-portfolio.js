@@ -1,0 +1,222 @@
+// Portfolio manager for admin.html: campaign cards, images, page figures and tables.
+import { auth, db } from './firebase-config.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+import { collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+import { CASES, PAGE } from './portfolio-data.js';
+
+const ADMIN = 'marketerraja11@gmail.com';
+const MAX_IMAGE_CHARS = 200000; // keeps each card small (Firestore's limit is 1 MB per document)
+const SECTIONS = { seo: 'SEO', meta: 'Meta Ads', google: 'Google Ads' };
+const TABLES = { accounts: 'Meta Ads accounts table', contacts: 'Google Ads contact table', campaigns: 'Google Ads campaigns table' };
+
+const $ = id => document.getElementById(id);
+const say = text => { $('pf-message').textContent = text; };
+const pageRef = () => doc(db, 'portfolio', 'page-content');
+let image = '';
+
+function el(tag, attrs = {}, text) {
+  const node = Object.assign(document.createElement(tag), attrs);
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+/* ---- repeating rows ---- */
+function removeButton(row) {
+  const b = el('button', { type: 'button', className: 'action-btn del-btn' }, 'X');
+  b.addEventListener('click', () => row.remove());
+  return b;
+}
+function metricRow(m = {}) {
+  const row = el('div', { className: 'metric-row' });
+  row.append(el('input', { className: 'm-label', placeholder: 'Label', value: m.label || '' }),
+    el('input', { className: 'm-value', placeholder: 'Value', value: m.value || '' }), removeButton(row));
+  $('metrics-container').append(row);
+}
+function storyRow(p = {}) {
+  const row = el('div', { className: 'story-row' });
+  row.append(el('input', { className: 's-title', placeholder: 'Heading', value: p.title || '' }),
+    el('textarea', { className: 's-text', rows: 3, placeholder: 'Text', value: p.text || '' }), removeButton(row));
+  $('story-container').append(row);
+}
+
+/* ---- image ---- */
+function setImage(data) {
+  image = data || '';
+  $('pf-preview').hidden = $('pf-remove-image').hidden = !image;
+  if (image) $('pf-preview').src = image;
+}
+async function shrink(file) {
+  const bitmap = await createImageBitmap(file);
+  let width = Math.min(1200, bitmap.width), quality = 0.85;
+  const canvas = document.createElement('canvas');
+  for (;;) {
+    canvas.width = Math.round(width);
+    canvas.height = Math.round(bitmap.height * width / bitmap.width);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const data = canvas.toDataURL('image/jpeg', quality);
+    if (data.length <= MAX_IMAGE_CHARS) return data;
+    if (quality > 0.6) quality -= 0.1; else width *= 0.85;
+  }
+}
+$('pf-image').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $('save-pf-btn').disabled = true;
+  say('Preparing image…');
+  try { setImage(await shrink(file)); say('Image ready. Press SAVE CARD to publish it.'); }
+  catch { say('That file could not be read as an image. Use a JPG, PNG or WebP.'); }
+  $('save-pf-btn').disabled = false;
+});
+$('pf-remove-image').addEventListener('click', () => { setImage(''); $('pf-image').value = ''; });
+
+/* ---- card form ---- */
+function fill(id, d = {}) {
+  $('portfolio-form').reset();
+  $('portfolio-form').dataset.id = id || '';
+  $('form-title').textContent = id ? '✏️ Edit Campaign Card' : '+ Add New Campaign Card';
+  $('pf-section').value = d.section || 'meta';
+  $('pf-name').value = d.name || '';
+  $('pf-duration').value = d.duration || '';
+  $('pf-industry').value = d.industry || '';
+  $('pf-headline').value = d.headline || '';
+  $('pf-headline-label').value = d.headlineLabel || '';
+  $('pf-summary').value = d.summary || '';
+  $('pf-order').value = d.order || 1;
+  $('pf-published').checked = d.published !== false;
+  setImage(d.image);
+  $('metrics-container').replaceChildren();
+  (d.metrics?.length ? d.metrics : [{}]).forEach(metricRow);
+  $('story-container').replaceChildren();
+  (d.story?.length ? d.story : [{}]).forEach(storyRow);
+}
+$('add-metric-btn').addEventListener('click', () => metricRow());
+$('add-story-btn').addEventListener('click', () => storyRow());
+$('pf-cancel').addEventListener('click', () => fill());
+
+// Once anything is saved here, the website shows only what is in the admin panel.
+const markManaged = () => setDoc(pageRef(), { managed: true }, { merge: true });
+
+$('portfolio-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {
+    type: 'case',
+    section: $('pf-section').value,
+    name: $('pf-name').value.trim(),
+    duration: $('pf-duration').value.trim(),
+    industry: $('pf-industry').value.trim(),
+    headline: $('pf-headline').value.trim(),
+    headlineLabel: $('pf-headline-label').value.trim(),
+    summary: $('pf-summary').value.trim(),
+    order: Number($('pf-order').value) || 1,
+    published: $('pf-published').checked,
+    image,
+    metrics: [...document.querySelectorAll('#metrics-container .metric-row')]
+      .map(r => ({ label: r.querySelector('.m-label').value.trim(), value: r.querySelector('.m-value').value.trim() }))
+      .filter(m => m.label && m.value),
+    story: [...document.querySelectorAll('#story-container .story-row')]
+      .map(r => ({ title: r.querySelector('.s-title').value.trim(), text: r.querySelector('.s-text').value.trim() }))
+      .filter(p => p.text)
+  };
+  const id = e.target.dataset.id;
+  $('save-pf-btn').disabled = true;
+  try {
+    if (id) await updateDoc(doc(db, 'portfolio', id), data);
+    else await addDoc(collection(db, 'portfolio'), { ...data, timestamp: serverTimestamp() });
+    await markManaged();
+    fill();
+    say(`Saved “${data.name}”.`);
+    await list();
+  } catch (err) { say('Could not save: ' + err.message); }
+  $('save-pf-btn').disabled = false;
+});
+
+async function list() {
+  const snap = await getDocs(collection(db, 'portfolio'));
+  const items = [];
+  snap.forEach(d => { if (d.id !== 'page-content') items.push({ id: d.id, ...d.data() }); });
+  items.sort((a, b) => String(a.section).localeCompare(String(b.section)) || (a.order || 0) - (b.order || 0));
+  const rows = items.map(item => {
+    const tr = el('tr');
+    const label = item.type === 'case' ? `${SECTIONS[item.section]} #${item.order}${item.published === false ? ' (hidden)' : ''}` : 'Old item (not shown)';
+    const actions = el('td');
+    const edit = el('button', { type: 'button', className: 'action-btn edit-btn' }, 'Edit');
+    const del = el('button', { type: 'button', className: 'action-btn del-btn' }, 'Del');
+    edit.addEventListener('click', () => { fill(item.id, item); $('form-title').scrollIntoView({ behavior: 'smooth' }); });
+    del.addEventListener('click', async () => {
+      if (!confirm(`Delete “${item.name}”?`)) return;
+      try { await deleteDoc(doc(db, 'portfolio', item.id)); await markManaged(); await list(); }
+      catch (err) { say('Could not delete: ' + err.message); }
+    });
+    actions.append(edit, del);
+    const name = el('td', {}, item.name || '-');
+    name.append(el('br'), el('small', {}, item.industry || ''));
+    tr.append(el('td', {}, label), name, el('td', {}, item.image ? '✅' : '—'), actions);
+    return tr;
+  });
+  if (!rows.length) {
+    const tr = el('tr');
+    tr.append(el('td', { colSpan: 4 }, 'No cards yet. Press Import above.'));
+    rows.push(tr);
+  }
+  $('portfolio-list').replaceChildren(...rows);
+}
+
+/* ---- import ---- */
+$('pf-import').addEventListener('click', async () => {
+  const button = $('pf-import');
+  button.disabled = true;
+  say('Importing…');
+  try {
+    let added = 0;
+    for (const { id, ...item } of CASES) {
+      const ref = doc(db, 'portfolio', id);
+      if ((await getDoc(ref)).exists()) continue;
+      await setDoc(ref, { ...item, type: 'case', published: true, image: '', timestamp: serverTimestamp() });
+      added++;
+    }
+    const page = (await getDoc(pageRef())).data() || {};
+    await setDoc(pageRef(), { managed: true, stats: page.stats || PAGE.stats, tables: page.tables || PAGE.tables }, { merge: true });
+    say(`Imported ${added} cards.`);
+    await list();
+    await loadPage();
+  } catch (err) { say('Import failed: ' + err.message); }
+  button.disabled = false;
+});
+
+/* ---- page figures and tables ---- */
+for (const [key, label] of Object.entries(TABLES)) {
+  const box = el('fieldset', { style: 'border:1px solid #234;margin:12px 0;' });
+  box.append(el('legend', {}, label),
+    el('input', { id: `tb-${key}-title`, placeholder: 'Table title' }),
+    el('textarea', { id: `tb-${key}-rows`, rows: 8, placeholder: 'Heading 1 | Heading 2' }),
+    el('input', { id: `tb-${key}-note`, placeholder: 'Note under the table' }));
+  $('table-editors').append(box);
+}
+async function loadPage() {
+  const saved = (await getDoc(pageRef())).data() || {};
+  for (const key of Object.keys(SECTIONS)) $(`st-${key}`).value = saved.stats?.[key] ?? PAGE.stats[key];
+  for (const key of Object.keys(TABLES)) {
+    const t = saved.tables?.[key] ?? PAGE.tables[key];
+    for (const part of ['title', 'rows', 'note']) $(`tb-${key}-${part}`).value = t[part] || '';
+  }
+}
+$('page-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const stats = Object.fromEntries(Object.keys(SECTIONS).map(k => [k, $(`st-${k}`).value.trim()]));
+  const tables = Object.fromEntries(Object.keys(TABLES).map(k => [k,
+    Object.fromEntries(['title', 'rows', 'note'].map(p => [p, $(`tb-${k}-${p}`).value.trim()]))]));
+  try {
+    // "managed" is left as it is, so saving numbers never hides the starting cards.
+    await setDoc(pageRef(), { stats, tables }, { merge: true });
+    say('Page numbers and tables saved.');
+  } catch (err) { say('Could not save: ' + err.message); }
+});
+
+fill();
+onAuthStateChanged(auth, user => {
+  if (user?.email !== ADMIN) return;
+  Promise.all([list(), loadPage()]).catch(err => say('Could not load portfolio: ' + err.message));
+});

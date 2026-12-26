@@ -870,12 +870,6 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 @media(max-width:520px){#portfolio .port-stats-grid{grid-template-columns:repeat(2,1fr);}}
 #portfolio .port-stat-item:nth-child(6) .port-stat-num{color:var(--pink);text-shadow:var(--glow-p);}
 #portfolio .port-stat-label{display:block;font-size:10px;line-height:1.6;}
-#portfolio .port-client-card{display:flex;flex-direction:column;}
-#portfolio .port-card-body{flex:1;display:flex;flex-direction:column;text-align:left;}
-.port-story-step{margin-bottom:14px;}
-.port-story-step strong{display:block;font-family:var(--font-m);font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:4px;}
-.port-story-step p{font-size:14px;line-height:1.6;color:rgba(232,244,255,0.75);}
-.port-card-metrics{margin-top:auto;border-top:1px solid var(--border);}
 #portfolio .port-campaign-block{max-width:1250px;margin:28px auto 0;text-align:left;}
 .port-note{max-width:1250px;margin:0 auto;padding:14px 24px;font-size:13px;line-height:1.6;color:var(--muted);}
 .port-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
@@ -886,6 +880,65 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 .port-contact{margin-top:32px;line-height:2;color:var(--white);}
 .port-contact a{color:var(--cyan);}
 
+/* ── CAMPAIGN CARD STACK ── */
+.cs-tip{margin:36px 0 26px;font-family:var(--font-m);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);}
+.cstack{--h:390px;--peek:150px;max-width:600px;margin:0 auto 30px;padding:0 4px;}
+.cs-card{position:relative;height:var(--h);margin-top:calc(var(--peek) - var(--h));perspective:1400px;text-align:left;transition:transform .35s,margin .45s;}
+.cs-card:first-child{margin-top:0;}
+.cs-card:not(.open):hover{transform:translateY(-12px);}
+.cs-card.open{z-index:5;}
+.cs-card.open + .cs-card{margin-top:18px;}
+.cs-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s;}
+.cs-card.open .cs-inner{transform:rotateY(180deg);}
+.cs-face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg3);border:1px solid rgba(0,245,255,.35);border-radius:14px;box-shadow:0 -10px 28px rgba(0,0,0,.55);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.cs-card.open .cs-face{border:2px solid var(--cyan);box-shadow:0 0 36px rgba(0,245,255,.55);}
+.cs-front{padding:0;color:var(--white);text-align:left;cursor:pointer;font-family:var(--font-u);}
+.cs-front:focus-visible{outline:3px solid var(--cyan);}
+.cs-back{transform:rotateY(180deg);}
+.cs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:0 0 70px;padding:10px 18px;border-bottom:1px solid var(--border);}
+.cs-name{display:block;font-family:var(--font-d);font-size:14px;font-weight:700;line-height:1.35;color:var(--white);}
+.cs-dur{display:block;font-family:var(--font-m);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-top:3px;}
+.cs-fig{text-align:right;flex:0 0 auto;max-width:40%;}
+.cs-fig b{display:block;font-family:var(--font-d);font-size:18px;color:var(--green);}
+.cs-fig small{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);}
+.cs-pic{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#06245a,#2a0b4a);}
+.cs-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cs-pic span{font-family:var(--font-d);font-size:54px;font-weight:900;color:rgba(232,244,255,.3);}
+.cs-back .cs-pic{border:0;padding:0;width:100%;cursor:zoom-in;}
+.cs-back .cs-pic em{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,12,36,.88);border:1px solid var(--cyan);color:var(--cyan);font:normal 11px var(--font-m);letter-spacing:1px;text-transform:uppercase;padding:8px 14px;}
+.cs-flip{background:none;border:1px solid var(--border);color:var(--cyan);font:11px var(--font-m);padding:8px 10px;cursor:pointer;text-transform:uppercase;flex:0 0 auto;}
+.cs-foot-line{padding:14px 18px;font-size:15px;line-height:1.45;color:rgba(232,244,255,.8);}
+/* ── POPUP: image on the left, details on the right ── */
+.cp{margin:auto;width:min(1040px,calc(100vw - 24px));max-height:90vh;max-height:90dvh;padding:0;overflow:auto;background:var(--bg2);color:var(--white);border:1px solid rgba(0,245,255,.45);border-radius:14px;text-align:left;font-family:var(--font-u);overscroll-behavior:contain;}
+.cp::backdrop{background:rgba(0,6,20,.85);backdrop-filter:blur(4px);}
+.cp,.cp *{cursor:auto;}
+.cp button,.cp a{cursor:pointer;}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;}
+.cp-left{padding:24px;border-right:2px solid var(--cyan);}
+.cp-frame{position:sticky;top:24px;min-height:300px;display:flex;align-items:center;justify-content:center;border:2px solid var(--cyan);border-radius:10px;overflow:hidden;background:var(--bg3);box-shadow:0 0 24px rgba(0,245,255,.25);}
+.cp-frame img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;}
+.cp-frame span{font-family:var(--font-d);font-size:64px;color:rgba(232,244,255,.3);}
+.cp-right{padding:28px;}
+.cp-close{position:sticky;top:10px;float:right;z-index:2;margin:10px 10px -50px 0;width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,245,255,.4);background:var(--bg3);color:var(--white);}
+.cp-kind{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);padding-right:44px;}
+.cp h3{font-family:var(--font-d);font-size:clamp(19px,2.4vw,26px);margin:6px 0;}
+.cp-dur{font-family:var(--font-m);font-size:12px;color:var(--muted);}
+.cp-sum{font-size:17px;margin-top:10px;color:rgba(232,244,255,.75);}
+.cp-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;}
+.cp-facts div{border:1px solid var(--border);background:var(--panel);padding:10px 12px;}
+.cp-facts dt{font-size:12px;text-transform:uppercase;color:rgba(232,244,255,.55);}
+.cp-facts dd{font-size:18px;font-weight:700;color:var(--green);overflow-wrap:anywhere;}
+.cp h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin:18px 0 4px;}
+#cp-story p{line-height:1.7;white-space:pre-line;}
+.cp-wa{display:block;margin-top:24px;padding:14px;text-align:center;background:var(--wa);color:#07132e;font-weight:700;text-decoration:none;border-radius:6px;}
+@media(max-width:760px){
+  .cp-grid{grid-template-columns:1fr;}
+  .cp-left{padding:16px;padding-top:58px;border-right:0;border-bottom:2px solid var(--cyan);}
+  .cp-frame{position:static;min-height:180px;}
+  .cp-right{padding:20px 16px;}
+}
+@media(max-width:600px){.cstack{--h:330px;--peek:136px;}.cs-bar{padding:10px 12px;}.cs-name{font-size:12px;}.cs-dur{font-size:10px;}.cs-fig b{font-size:15px;}}
+@media(prefers-reduced-motion:reduce){.cs-inner,.cs-card{transition:none;}}
 </style>
 
 <!-- Microsoft Advertising UET - consent defaults before loader -->
@@ -988,7 +1041,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Helping Businesses <span class="c">Get Found</span></h2>
     <p class="sec-desc">Three websites: rajafounder.com and revenueinfotech.com (managed for clients) and marketerraja.com (our own). Search Console, data to 22 December 2026.</p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid">
+  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="seo">
     <div class="port-stat-item"><span class="port-stat-num">10,957</span><span class="port-stat-label">Google Search appearances, three websites</span></div>
     <div class="port-stat-item"><span class="port-stat-num">108</span><span class="port-stat-label">Clicks from Google Search, same websites</span></div>
     <div class="port-stat-item"><span class="port-stat-num">C+ → B</span><span class="port-stat-label">Kalyanam Matrimony overall SEO grade</span></div>
@@ -996,33 +1049,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="port-stat-item"><span class="port-stat-num">100</span><span class="port-stat-label">V.S Traders PageSpeed SEO score</span></div>
     <div class="port-stat-item"><span class="port-stat-num">98</span><span class="port-stat-label">Chimney Services search appearances</span></div>
   </div></div>
-  <div class="port-clients-grid">
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">💍</div><h3 class="port-card-name">Kalyanam Matrimony</h3><div class="port-card-industry">SEO · August to October 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>On 10 August the website graded C+ overall, with A- for on-page SEO and C+ for AI search readiness.</p></div><div class="port-story-step"><strong>The work</strong><p>We studied the on-page, technical, content and off-page signals and set priorities.</p></div><div class="port-story-step"><strong>The result</strong><p>On 7 October the SEOptimer grade was B, with A+ for both on-page SEO and AI search. Performance held at B+.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">OVERALL GRADE</span><span class="port-metric-value cyan">C+ → B</span></div><div class="port-metric-row"><span class="port-metric-label">ON-PAGE SEO</span><span class="port-metric-value cyan">A- → A+</span></div><div class="port-metric-row"><span class="port-metric-label">AI SEARCH (GEO)</span><span class="port-metric-value cyan">C+ → A+</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🔥</div><h3 class="port-card-name">Chimney Services in Chennai</h3><div class="port-card-industry">SEO · November to December 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Getting seen</strong><p>The website appeared 98 times in Google Search, with an average position of 12.8.</p></div><div class="port-story-step"><strong>What people search</strong><p>“Chimney service near me” (17), “chimney cleaning” (12) and “chimney installation near me” (5).</p></div><div class="port-story-step"><strong>Early signs</strong><p>Organic visitors engaged 80% of the time, and referral visitors 57%.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">SEARCH APPEARANCES</span><span class="port-metric-value cyan">98</span></div><div class="port-metric-row"><span class="port-metric-label">AVERAGE POSITION</span><span class="port-metric-value cyan">12.8</span></div><div class="port-metric-row"><span class="port-metric-label">VISITS IN 28 DAYS*</span><span class="port-metric-value cyan">326</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🛒</div><h3 class="port-card-name">V.S Traders</h3><div class="port-card-industry">Website health check · July 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Strong base</strong><p>The Google PageSpeed Insights mobile audit (20 July) scored 100 for SEO and 93 for accessibility.</p></div><div class="port-story-step"><strong>Opportunities</strong><p>Lighter images, better caching and fewer render-blocking files can make pages faster.</p></div><div class="port-story-step"><strong>The plan</strong><p>Work on speed first, then recheck the scores.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">SEO SCORE</span><span class="port-metric-value cyan">100</span></div><div class="port-metric-row"><span class="port-metric-label">ACCESSIBILITY</span><span class="port-metric-value cyan">93</span></div><div class="port-metric-row"><span class="port-metric-label">BEST PRACTICES</span><span class="port-metric-value cyan">77</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🚀</div><h3 class="port-card-name">Raja Founder</h3><div class="port-card-industry">Client website we manage</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Visibility</strong><p>9,193 appearances in Google Search, with an average position of 12.48.</p></div><div class="port-story-step"><strong>Visitors</strong><p>Analytics recorded 133 users and 179 visits from October to December 2026.</p></div><div class="port-story-step"><strong>Quality</strong><p>Engaged visits: 74% from referrals, 65% from organic search and 88% from AI assistants.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">SEARCH APPEARANCES</span><span class="port-metric-value cyan">9,193</span></div><div class="port-metric-row"><span class="port-metric-label">SEARCH CLICKS</span><span class="port-metric-value cyan">20</span></div><div class="port-metric-row"><span class="port-metric-label">WEBSITE VISITS</span><span class="port-metric-value cyan">179</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">💻</div><h3 class="port-card-name">Revenueinfotech</h3><div class="port-card-industry">Client website we manage</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Visibility</strong><p>385 appearances in Google Search, with an average position of 13.</p></div><div class="port-story-step"><strong>Visitors</strong><p>Visits grew from 10 in October to 63 in November, and 64 by 22 December.</p></div><div class="port-story-step"><strong>Quality</strong><p>Visitors from AI assistants were 70% engaged.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">SEARCH APPEARANCES</span><span class="port-metric-value cyan">385</span></div><div class="port-metric-row"><span class="port-metric-label">USERS</span><span class="port-metric-value cyan">87</span></div><div class="port-metric-row"><span class="port-metric-label">WEBSITE VISITS</span><span class="port-metric-value cyan">137</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">📈</div><h3 class="port-card-name">Marketer Raja</h3><div class="port-card-industry">Our own website</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Visibility</strong><p>1,379 appearances and 88 clicks on Google Search.</p></div><div class="port-story-step"><strong>Growth</strong><p>November was our best month: 128 users, up from 38 in October.</p></div><div class="port-story-step"><strong>Quality</strong><p>Organic search visits were 67% engaged.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">SEARCH CLICKS</span><span class="port-metric-value cyan">88</span></div><div class="port-metric-row"><span class="port-metric-label">USERS</span><span class="port-metric-value cyan">480</span></div><div class="port-metric-row"><span class="port-metric-label">PAGE VIEWS</span><span class="port-metric-value cyan">3,111</span></div></div></div>
-    </article>
-  </div>
-  <p class="port-note">* Chimney Services visits include paid ads. Search Console 3-month view (data from 26 November); Analytics 25 November to 22 December 2026. Kalyanam audit reports were prepared in August 2026 using AI-assisted analysis.</p>
+  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
+  <div class="cstack" data-section="seo" aria-live="polite"></div>
+  <p class="port-note">Kalyanam audit reports were prepared in August 2026 using AI-assisted analysis.</p>
   <div class="port-insights-grid">
     <div class="port-insight-card"><h3 class="port-insight-title">On-page and content</h3><p class="port-insight-desc">Titles, descriptions, headings, keywords and the community pages that speak to each audience.</p></div>
     <div class="port-insight-card"><h3 class="port-insight-title">Technical</h3><p class="port-insight-desc">Page structure, links, web addresses, structured data, speed and mobile experience.</p></div>
@@ -1033,7 +1062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Campaigns That Started <span class="p">Conversations</span></h2>
     <p class="sec-desc">Ten ad accounts, one clear goal: get people to start talking. Facebook and Instagram, all-time Meta Ads data read on 23 December 2026. Chats and leads are enquiries.</p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid">
+  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="meta">
     <div class="port-stat-item"><span class="port-stat-num">6,336</span><span class="port-stat-label">Chats started from ads</span></div>
     <div class="port-stat-item"><span class="port-stat-num">596</span><span class="port-stat-label">Leads recorded by Meta</span></div>
     <div class="port-stat-item"><span class="port-stat-num">72</span><span class="port-stat-label">Phone calls placed from call ads</span></div>
@@ -1041,7 +1070,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="port-stat-item"><span class="port-stat-num">27.5 L</span><span class="port-stat-label">Times our ads were shown</span></div>
     <div class="port-stat-item"><span class="port-stat-num">4.1 L</span><span class="port-stat-label">Engagements with the ads</span></div>
   </div></div>
-  <div class="port-campaign-block">
+  <div class="port-campaign-block" data-table="accounts">
     <div class="port-camp-header"><h3 class="port-camp-name">The ten accounts at a glance</h3><span class="port-camp-badge">ALL-TIME</span></div>
     <div class="port-table-wrap"><table class="port-table">
       <thead><tr><th scope="col">Account</th><th scope="col">Ad spend</th><th scope="col">People reached</th><th scope="col">Chats</th><th scope="col">Leads</th><th scope="col">Spend per chat</th></tr></thead>
@@ -1060,54 +1089,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </table></div>
     <p class="port-note">“Spend per chat” divides all spend, awareness ads included, by chats. “–” means none recorded.</p>
   </div>
-  <div class="port-clients-grid">
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">❄️</div><h3 class="port-card-name">Covai Air Conditioner</h3><div class="port-card-industry">September 2025 to September 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>The first two campaigns aimed at sales. Each chat cost ₹54 to ₹88.</p></div><div class="port-story-step"><strong>The turn</strong><p>On 26 September we moved to lead campaigns. The first one brought 82 chats at ₹12.65.</p></div><div class="port-story-step"><strong>The run</strong><p>We kept testing for a year. The best stretch, March and April 2026, reached ₹5.35 to ₹10.59 a chat. Newer Virudhunagar campaigns started higher, at ₹38 to ₹64.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">1,454</span></div><div class="port-metric-row"><span class="port-metric-label">BEST COST / CHAT</span><span class="port-metric-value cyan">₹5.35</span></div><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">2.5 L</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🎓</div><h3 class="port-card-name">Sri Krishna Academy</h3><div class="port-card-industry">July to December 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>An awareness campaign reached 89,070 people for ₹195. Admission campaigns followed: LLB brought 126 chats at ₹15, 10th and 12th brought 91 at ₹14.</p></div><div class="port-story-step"><strong>A new market</strong><p>For UAE-targeted campaigns we kept testing new messages.</p></div><div class="port-story-step"><strong>The breakthrough</strong><p>“Looking for a job in Dubai?” One November campaign brought 338 chats at ₹3.37. Two more brought 265 at ₹3.76 and 248 at ₹4.16.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">3,350</span></div><div class="port-metric-row"><span class="port-metric-label">LEADS RECORDED</span><span class="port-metric-value cyan">219</span></div><div class="port-metric-row"><span class="port-metric-label">AVG SPEND / CHAT</span><span class="port-metric-value cyan">₹17</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">📚</div><h3 class="port-card-name">CR Academy</h3><div class="port-card-industry">August to November 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>We first built awareness, reaching 1,88,247 people for ₹437. In early August we tested several approaches.</p></div><div class="port-story-step"><strong>The turn</strong><p>From September we ran one focused lead campaign at a time.</p></div><div class="port-story-step"><strong>The steady run</strong><p>Six campaigns, September to November, brought 385 chats. Each one stayed between ₹19 and ₹23 a chat.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">433</span></div><div class="port-metric-row"><span class="port-metric-label">AVG / CHAT (6 CAMPAIGNS)</span><span class="port-metric-value cyan">₹21</span></div><div class="port-metric-row"><span class="port-metric-label">LEADS + CALLS</span><span class="port-metric-value cyan">22 + 11</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🪟</div><h3 class="port-card-name">PureBreeze Nets</h3><div class="port-card-industry">May to September 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Be seen</strong><p>Two awareness campaigns reached 93,935 and 1,74,627 people, for ₹227 and ₹396.</p></div><div class="port-story-step"><strong>Be messaged</strong><p>Lead campaigns with a simple “Book now” opened WhatsApp chats. The best one, in May, brought 61 chats at ₹14.49.</p></div><div class="port-story-step"><strong>Keep it going</strong><p>September campaigns brought 64 chats at ₹20 and 50 at ₹25.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">287</span></div><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">3.35 L</span></div><div class="port-metric-row"><span class="port-metric-label">BEST COST / CHAT</span><span class="port-metric-value cyan">₹14.49</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">📣</div><h3 class="port-card-name">Marketer Raja</h3><div class="port-card-industry">Our own · March to December 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>Our first March lead campaign brought 23 chats at ₹31.</p></div><div class="port-story-step"><strong>The testing</strong><p>We ran many short SEO and training-class campaigns. An April SEO campaign brought 30 chats at ₹19.71. A July class campaign brought 32 leads at ₹29.</p></div><div class="port-story-step"><strong>Now</strong><p>Recent campaigns brought chats at ₹18.56 (November) and ₹14.27 (December).</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">LEADS RECORDED</span><span class="port-metric-value cyan">261</span></div><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">354</span></div><div class="port-metric-row"><span class="port-metric-label">TOTAL AD SPEND</span><span class="port-metric-value cyan">₹11,572</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🎨</div><h3 class="port-card-name">Colour Craft · First Account</h3><div class="port-card-industry">April to July 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>What worked</strong><p>A May campaign brought 50 chats at ₹3.78. A traffic campaign brought 705 profile visits at ₹0.56.</p></div><div class="port-story-step"><strong>What we refined</strong><p>We compared several lead campaigns to learn which message and audience respond best.</p></div><div class="port-story-step"><strong>Next step</strong><p>Focus on enquiry quality and repeat the winning setup.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">226</span></div><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">1.48 L</span></div><div class="port-metric-row"><span class="port-metric-label">AVG SPEND / CHAT</span><span class="port-metric-value cyan">₹56</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🖌️</div><h3 class="port-card-name">Colour Craft · Second Account</h3><div class="port-card-industry">August to November 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The start</strong><p>We tried traffic, sales and lead campaigns. The first traffic campaign brought 4 chats at ₹54.</p></div><div class="port-story-step"><strong>The best run</strong><p>In September, one campaign brought 43 chats at ₹48 and another 14 at ₹35. The 4 September campaign brought 14 leads, and the 16 November one 10.</p></div><div class="port-story-step"><strong>What we learned</strong><p>The September campaigns gave us a clear benchmark to build on.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CHATS + LEADS</span><span class="port-metric-value cyan">205 + 51</span></div><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">55,349</span></div><div class="port-metric-row"><span class="port-metric-label">BEST COST / CHAT (SEP)</span><span class="port-metric-value cyan">₹35</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🚕</div><h3 class="port-card-name">TVS Tours and Travels</h3><div class="port-card-industry">Call ads · May 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The need</strong><p>Cab bookings often happen on a call, so the ads carried a “Call now” button.</p></div><div class="port-story-step"><strong>The move</strong><p>The creative led with a customer review of the cab service.</p></div><div class="port-story-step"><strong>The result</strong><p>Two campaigns, 61 calls placed. The first brought 20 calls at ₹5.24 each, and the second 41 at ₹18.11.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">PHONE CALLS PLACED</span><span class="port-metric-value cyan">61</span></div><div class="port-metric-row"><span class="port-metric-label">AVG SPEND / CALL</span><span class="port-metric-value cyan">₹13.89</span></div><div class="port-metric-row"><span class="port-metric-label">CLICK RATE</span><span class="port-metric-value cyan">3.38%</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">💄</div><h3 class="port-card-name">Kanmani Beauty Services</h3><div class="port-card-industry">June 2026 onwards</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The offer</strong><p>A women’s beauty combo, promoted as a limited-period deal.</p></div><div class="port-story-step"><strong>The move</strong><p>First a video to get noticed, then a lead campaign that opens WhatsApp.</p></div><div class="port-story-step"><strong>The early result</strong><p>The video was watched through or for 15 seconds 1,803 times, at ₹0.16 each. The lead campaign brought 18 chats and 3 leads.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">18,412</span></div><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">18</span></div><div class="port-metric-row"><span class="port-metric-label">TOTAL AD SPEND</span><span class="port-metric-value cyan">₹1,039</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">⚙️</div><h3 class="port-card-name">Deepu Siva</h3><div class="port-card-industry">Metal fabrication · May 2026</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The business</strong><p>Precision metal fabrication, industrial roofing, solar mounting and structural engineering.</p></div><div class="port-story-step"><strong>The move</strong><p>A short pilot: one awareness campaign and one lead campaign.</p></div><div class="port-story-step"><strong>The early result</strong><p>38,234 people saw the brand for ₹114. The lead campaign opened 9 chats at ₹27.62.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">PEOPLE REACHED</span><span class="port-metric-value cyan">41,030</span></div><div class="port-metric-row"><span class="port-metric-label">CHATS STARTED</span><span class="port-metric-value cyan">9</span></div><div class="port-metric-row"><span class="port-metric-label">TOTAL AD SPEND</span><span class="port-metric-value cyan">₹363</span></div></div></div>
-    </article>
-  </div>
+  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
+  <div class="cstack" data-section="meta" aria-live="polite"></div>
   <div class="port-section-header portfolio-project-heading" id="google-results">
     <div class="sec-tag">Part 3 · Google Ads Results</div>
     <h2>People Searched and <span class="g">Reached Out</span></h2>
     <p class="sec-desc">Chimney Services in Chennai, 25 November to 23 December 2026. Actions are counted by Google Ads and are not unique people.</p>
   </div>
-  <div class="port-stats-strip"><div class="port-stats-grid">
+  <div class="port-stats-strip"><div class="port-stats-grid" data-stats="google">
     <div class="port-stat-item"><span class="port-stat-num">32</span><span class="port-stat-label">Contact actions recorded</span></div>
     <div class="port-stat-item"><span class="port-stat-num">19</span><span class="port-stat-label">Service enquiry actions on the website</span></div>
     <div class="port-stat-item"><span class="port-stat-num">7</span><span class="port-stat-label">WhatsApp clicks</span></div>
@@ -1115,7 +1104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="port-stat-item"><span class="port-stat-num">≈ ₹5,500</span><span class="port-stat-label">Total ad spend, four campaigns</span></div>
     <div class="port-stat-item"><span class="port-stat-num">₹19</span><span class="port-stat-label">Best cost per click (30 November campaign)</span></div>
   </div></div>
-  <div class="port-campaign-block">
+  <div class="port-campaign-block" data-table="contacts">
     <div class="port-camp-header"><h3 class="port-camp-name">Every way people made contact</h3><span class="port-camp-badge">ALL CONVERSIONS</span></div>
     <div class="port-table-wrap"><table class="port-table">
       <thead><tr><th scope="col">Contact action</th><th scope="col">Goal type</th><th scope="col">Recorded</th></tr></thead>
@@ -1133,7 +1122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </table></div>
     <p class="port-note">Primary actions are the main goals. Secondary actions are also observed. Google Ads, 25 November to 23 December 2026.</p>
   </div>
-  <div class="port-campaign-block">
+  <div class="port-campaign-block" data-table="campaigns">
     <div class="port-camp-header"><h3 class="port-camp-name">Four campaigns, each one a step forward</h3><span class="port-camp-badge">AS OF 23 DEC 2026</span></div>
     <div class="port-table-wrap"><table class="port-table">
       <thead><tr><th scope="col">Campaign</th><th scope="col">Daily budget</th><th scope="col">Clicks</th><th scope="col">Spend</th></tr></thead>
@@ -1146,16 +1135,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </table></div>
     <p class="port-note">As shown in Google Ads on 23 December 2026.</p>
   </div>
-  <div class="port-clients-grid">
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🎯</div><h3 class="port-card-name">Matching Ads to Needs</h3><div class="port-card-industry">15 December campaign</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>The need</strong><p>People with a chimney problem search for help nearby, so we used search ads.</p></div><div class="port-story-step"><strong>The focus</strong><p>Keywords such as “chimney service”, “chimney deep cleaning” and brand service searches.</p></div><div class="port-story-step"><strong>The reach</strong><p>The campaign brought 58 clicks, mostly from mobile phones.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">CAMPAIGN CLICKS</span><span class="port-metric-value cyan">58</span></div><div class="port-metric-row"><span class="port-metric-label">FROM “CHIMNEY SERVICE”</span><span class="port-metric-value cyan">14</span></div><div class="port-metric-row"><span class="port-metric-label">DEEP CLEANING CLICK RATE</span><span class="port-metric-value cyan">29.63%</span></div></div></div>
-    </article>
-    <article class="port-client-card">
-      <div class="port-card-header"><div class="port-card-icon" aria-hidden="true">🔎</div><h3 class="port-card-name">What Ad Visitors Did</h3><div class="port-card-industry">Analytics and Search Console</div></div>
-      <div class="port-card-body"><div class="port-story-step"><strong>Visits</strong><p>Paid search brought 144 website visits between 25 November and 22 December.</p></div><div class="port-story-step"><strong>Interest</strong><p>56 of those visits were engaged, a rate of 38.89%.</p></div><div class="port-story-step"><strong>Search Console</strong><p>The website also appeared 98 times in unpaid Google results.</p></div><div class="port-card-metrics"><div class="port-metric-row"><span class="port-metric-label">PAID SEARCH VISITS</span><span class="port-metric-value cyan">144</span></div><div class="port-metric-row"><span class="port-metric-label">ENGAGED VISITS</span><span class="port-metric-value cyan">56</span></div><div class="port-metric-row"><span class="port-metric-label">UNPAID APPEARANCES</span><span class="port-metric-value cyan">98</span></div></div></div>
-    </article>
-  </div>
+  <p class="cs-tip">Tap a card to flip it, then tap the image for the full story</p>
+  <div class="cstack" data-section="google" aria-live="polite"></div>
   <div class="port-section-header portfolio-project-heading" id="how-we-work">
     <div class="sec-tag">How We Work</div>
     <h2>Every Campaign Is <span class="c">a Test</span></h2>
@@ -1178,6 +1159,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <p class="port-contact">WhatsApp / call <a href="tel:+918489486025">8489486025</a> · <a href="mailto:contact@marketerraja.com">contact@marketerraja.com</a> · Instagram <a href="https://www.instagram.com/marketer_raja" target="_blank" rel="noopener">@marketer_raja</a></p>
 </section>
+
+<dialog class="cp" id="case-popup" aria-labelledby="cp-title">
+  <button type="button" class="cp-close" aria-label="Close">✕</button>
+  <div class="cp-grid">
+    <div class="cp-left"><div class="cp-frame" id="cp-image"></div></div>
+    <div class="cp-right">
+      <p class="cp-kind" id="cp-kind"></p><h3 id="cp-title"></h3><p class="cp-dur" id="cp-dur"></p><p class="cp-sum" id="cp-sum"></p>
+      <dl class="cp-facts" id="cp-facts"></dl><div id="cp-story"></div>
+      <a class="cp-wa" href="https://wa.me/918489486025?text=Hi%2C+I+saw+your+portfolio+and+want+similar+results" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="/portfolio-cards.js"></script>
 
 <!-- ── CTA ── -->
 <section id="port-cta">
