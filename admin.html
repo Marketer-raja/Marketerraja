@@ -93,8 +93,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <h3 style="color: #00ff88; margin-top: 40px; border-top: 1px solid rgba(0,245,255,0.2); padding-top: 20px;">Portfolio Campaign Cards</h3>
-    <p style="color:#ccc;font-size:14px;">First time? Press Import once to load the case studies, then edit each card to add its campaign image. Import never overwrites cards that already exist.</p>
-    <button type="button" id="pf-import" style="width:auto;background:#ffd700;">IMPORT CASE STUDIES FROM PDF</button>
+    <p style="color:#ccc;font-size:14px;">Everything on the portfolio page comes from here: campaign cards, figures, tables and section intro lines.</p>
+    <button type="button" id="pf-clear" style="width:auto;background:#ff0080;color:#fff;">DELETE ALL PORTFOLIO DATA</button>
     <p id="pf-message" role="status" style="color:#00f5ff;min-height:1.4em;"></p>
     <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 30px;">
       <div style="flex: 1; min-width: 300px; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.3);">
@@ -144,9 +144,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <details style="margin-bottom:40px;">
-      <summary style="cursor:pointer;color:#00f5ff;font-weight:bold;">Edit portfolio page numbers and tables</summary>
+      <summary style="cursor:pointer;color:#00f5ff;font-weight:bold;">Edit page intro lines, figures and tables</summary>
       <p style="color:#ccc;font-size:14px;">One item per line. Separate the parts with | (for figures: number | label). In tables the first line is the heading row.</p>
       <form id="page-form">
+        <label>SEO intro line<textarea id="in-seo" rows="2"></textarea></label>
+        <label>Meta Ads intro line<textarea id="in-meta" rows="2"></textarea></label>
+        <label>Google Ads intro line<textarea id="in-google" rows="2"></textarea></label>
         <label>SEO figures<textarea id="st-seo" rows="6"></textarea></label>
         <label>Meta Ads figures<textarea id="st-meta" rows="6"></textarea></label>
         <label>Google Ads figures<textarea id="st-google" rows="6"></textarea></label>
