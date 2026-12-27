@@ -67,7 +67,6 @@ function card(item, open, shut) {
 
 const decks = [];
 const closeAll = () => decks.forEach(d => d.shut());
-const SUITS = ['♠', '♥', '♣', '♦'];
 
 // One hand of cards, fanned from the bottom. The chosen card moves to the middle and flips.
 function hand(items, offset) {
@@ -87,10 +86,9 @@ function hand(items, offset) {
   };
   const cards = items.map((item, i) => {
     const box = card(item, b => { closeAll(); current = b; setFace(b, true); place(); }, shut);
-    const suit = (offset + i) % 4;
-    const index = el('span', suit % 2 ? 'cs-index red' : 'cs-index');
+    const index = el('span', 'cs-index', item.name);
     index.setAttribute('aria-hidden', 'true');
-    index.append(el('b', '', initials(item.name).slice(0, 1)), el('i', '', SUITS[suit]));
+    if ((offset + i) % 2) box.classList.add('pink');
     box.querySelector('.cs-front').append(index);
     return box;
   });
