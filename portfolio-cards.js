@@ -67,82 +67,81 @@ function card(item, open, shut) {
 
 const decks = [];
 const closeAll = () => decks.forEach(d => d.shut());
+const SUITS = ['♠', '♥', '♣', '♦'];
 
-// One deck: the front card flips on click, the others wait behind it.
-function deck(items) {
-  const node = el('div', 'deck');
-  const stack = el('div', 'deck-stack');
-  let top = 0, openBox = null, startX = null, swiped = false;
+// One hand of cards, fanned from the bottom. The chosen card moves to the middle and flips.
+function hand(items, offset) {
+  const node = el('div', 'hand');
+  let current = null, width = 0;
 
   function setFace(box, open) {
     box.classList.toggle('open', open);
     box.querySelector('.cs-front').inert = open;
     box.querySelector('.cs-back').inert = !open;
   }
-  const shut = () => { if (openBox) setFace(openBox, false); openBox = null; };
-  const cards = items.map(item => card(item,
-    box => { closeAll(); openBox = box; setFace(box, true); }, shut));
-  const n = cards.length;
-  const count = el('span', 'deck-count');
-  count.setAttribute('aria-live', 'polite');
+  const shut = () => {
+    if (!current) return;
+    setFace(current, false);
+    current = null;
+    place();
+  };
+  const cards = items.map((item, i) => {
+    const box = card(item, b => { closeAll(); current = b; setFace(b, true); place(); }, shut);
+    const suit = (offset + i) % 4;
+    const index = el('span', suit % 2 ? 'cs-index red' : 'cs-index');
+    index.setAttribute('aria-hidden', 'true');
+    index.append(el('b', '', initials(item.name).slice(0, 1)), el('i', '', SUITS[suit]));
+    box.querySelector('.cs-front').append(index);
+    return box;
+  });
+  node.append(...cards);
 
   function place() {
+    const w = Math.min(230, width * 0.5), h = w * 1.45;
+    const n = cards.length, turn = 9 * Math.PI / 180;
+    const side = h * Math.sin(turn * (n - 1) / 2);
+    const step = n < 2 ? 0 : Math.max(30, Math.min(w * 0.42, (width - w - 2 * side) / (n - 1)));
+    const stageW = Math.min(320, width - 8), stageH = 420;
     cards.forEach((box, i) => {
-      const d = (i - top + n) % n;
-      box.style.transform = `translateY(${-22 * Math.min(d, 3)}px) scale(${1 - 0.06 * Math.min(d, 3)})`;
-      box.style.zIndex = n - d;
-      box.style.opacity = d > 3 ? 0 : 1;
-      box.style.visibility = d > 3 ? 'hidden' : 'visible';
-      box.classList.toggle('behind', d > 0);
-      box.querySelector('.cs-front').tabIndex = d ? -1 : 0;
+      const t = i - (n - 1) / 2, open = box === current;
+      box.style.width = `${open ? stageW : w}px`;
+      box.style.height = `${open ? stageH : h}px`;
+      box.style.zIndex = open ? 20 : i + 1;
+      box.style.transform = open
+        ? `translate(${-stageW / 2}px, 8px)`
+        : `translate(${t * step - w / 2}px, ${40 + t * t * 7}px) rotate(${t * turn}rad)`;
     });
-    count.textContent = `${top + 1} / ${n}`;
+    node.style.height = `${current ? stageH + 24 : h + 100}px`;
   }
-  const go = i => { shut(); top = (i + n) % n; place(); };
 
-  // A click on a card at the back brings it forward; a swipe changes card.
-  stack.addEventListener('click', e => {
-    const i = cards.indexOf(e.target.closest('.cs-card'));
-    if (!swiped && (i < 0 || i === top)) return;
-    e.stopPropagation();
-    if (!swiped) go(i);
-    swiped = false;
-  }, true);
-  stack.addEventListener('pointerdown', e => { startX = e.clientX; swiped = false; });
-  stack.addEventListener('pointerup', e => {
-    const dx = e.clientX - startX;
-    if (startX !== null && n > 1 && Math.abs(dx) > 40) { swiped = true; go(top + (dx < 0 ? 1 : -1)); }
-    startX = null;
-  });
-
-  stack.append(...cards);
-  node.append(stack);
-  if (n > 1) {
-    const nav = el('div', 'deck-nav');
-    const button = (text, label, move) => {
-      const b = el('button', '', text);
-      b.type = 'button';
-      b.setAttribute('aria-label', label);
-      b.addEventListener('click', e => { e.stopPropagation(); go(top + move); });
-      return b;
-    };
-    nav.append(button('‹', 'Previous campaign', -1), count, button('›', 'Next campaign', 1));
-    node.append(nav);
-  }
-  place();
-  return { node, shut };
+  return { node, shut, layout(value) { width = value; place(); } };
 }
 
 function build(wrap) {
   const items = wrap.items || [];
+  const width = wrap.clientWidth;
+  if (!width) return;
+  wrap.drawnWidth = width;
   for (let i = decks.length - 1; i >= 0; i--) if (decks[i].wrap === wrap) decks.splice(i, 1);
   wrap.replaceChildren();
   if (!items.length) { wrap.append(el('p', 'arc-empty', 'No campaigns added yet.')); return; }
-  const one = deck(items);
-  one.wrap = wrap;
-  decks.push(one);
-  wrap.append(one.node);
+  const perHand = width < 700 ? 4 : 5;
+  for (let i = 0; i < items.length; i += perHand) {
+    const one = hand(items.slice(i, i + perHand), i);
+    one.wrap = wrap;
+    decks.push(one);
+    wrap.append(one.node);
+    one.layout(width);
+  }
 }
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => document.querySelectorAll('.arc-wrap').forEach(w => {
+    if (w.items && w.clientWidth !== w.drawnWidth) build(w);
+  }), 150);
+});
 
 function show(item) {
   $('cp-kind').textContent = item.industry || '';
