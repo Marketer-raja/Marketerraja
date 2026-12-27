@@ -919,16 +919,17 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 .cs-card.open .cs-face{border-width:5px;}
 .cs-card.right .cs-front{padding:0 38px 0 0;}
 .cs-card.right .cs-index{left:auto;right:0;border-right:0;border-left:1px solid var(--border);}
+.cs-face .cs-pic img{width:100%;height:100%;object-fit:contain;}
 @media(prefers-reduced-motion:reduce){.cs-inner,.cs-card,.hand{transition:none;}}
 /* ── POPUP: image on the left, details on the right ── */
 .cp{margin:auto;width:min(1040px,calc(100vw - 24px));max-height:90vh;max-height:90dvh;padding:0;overflow:auto;background:var(--bg2);color:var(--white);border:1px solid rgba(0,245,255,.45);border-radius:14px;text-align:left;font-family:var(--font-u);overscroll-behavior:contain;}
 .cp::backdrop{background:rgba(0,6,20,.85);backdrop-filter:blur(4px);}
 .cp,.cp *{cursor:auto;}
 .cp button,.cp a{cursor:pointer;}
-.cp-grid{display:grid;grid-template-columns:1fr 1fr;}
+.cp-grid{display:grid;grid-template-columns:1.15fr 1fr;}
 .cp-left{padding:24px;border-right:2px solid var(--cyan);}
-.cp-frame{position:sticky;top:24px;min-height:300px;display:flex;align-items:center;justify-content:center;border:2px solid var(--cyan);border-radius:10px;overflow:hidden;background:var(--bg3);box-shadow:0 0 24px rgba(0,245,255,.25);}
-.cp-frame img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;}
+.cp-frame{position:sticky;top:24px;aspect-ratio:1.65;display:flex;align-items:center;justify-content:center;border:2px solid var(--cyan);border-radius:10px;overflow:hidden;background:var(--bg3);box-shadow:0 0 24px rgba(0,245,255,.25);}
+.cp-frame img{display:block;width:100%;height:100%;object-fit:contain;}
 .cp-frame span{font-family:var(--font-d);font-size:64px;color:rgba(232,244,255,.3);}
 .cp-right{padding:28px;}
 .cp-close{position:sticky;top:10px;float:right;z-index:2;margin:10px 10px -50px 0;width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,245,255,.4);background:var(--bg3);color:var(--white);}
@@ -946,7 +947,7 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 @media(max-width:760px){
   .cp-grid{grid-template-columns:1fr;}
   .cp-left{padding:16px;padding-top:58px;border-right:0;border-bottom:2px solid var(--cyan);}
-  .cp-frame{position:static;min-height:180px;}
+  .cp-frame{position:static;}
   .cp-right{padding:20px 16px;}
 }
 </style>
@@ -1119,7 +1120,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </dialog>
-<script type="module" src="/portfolio-cards.js?v=centre"></script>
+<script type="module" src="/portfolio-cards.js?v=rect"></script>
 
 <!-- ── CTA ── -->
 <section id="port-cta">
