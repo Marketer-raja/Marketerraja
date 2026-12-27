@@ -88,8 +88,6 @@ function hand(items) {
     const box = card(item, b => { closeAll(); current = b; setFace(b, true); place(); }, shut);
     const index = el('span', 'cs-index', item.name);
     index.setAttribute('aria-hidden', 'true');
-    const colour = ['', 'pink', 'green', 'yellow'][i % 4];
-    if (colour) box.classList.add(colour);
     box.querySelector('.cs-front').append(index);
     return box;
   });
@@ -124,6 +122,7 @@ function hand(items) {
       const slot = p <= Math.floor((n - 1) / 2) ? p : p - n;
       const d = Math.abs(slot), side = slot < 0 ? -1 : 1, open = box === current;
       box.classList.toggle('right', slot > 0);
+      box.classList.toggle('pink', current ? open : d === 0);
       box.style.width = `${open ? stageW : w}px`;
       box.style.height = `${open ? stageH : h}px`;
       box.style.zIndex = open ? 2 * n + 1 : 2 * (n - d) - (side > 0 ? 1 : 0);
