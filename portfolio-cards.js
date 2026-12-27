@@ -65,110 +65,84 @@ function card(item, open, shut) {
   return box;
 }
 
-const arcs = [];
-const closeAll = () => arcs.forEach(a => a.shut());
+const decks = [];
+const closeAll = () => decks.forEach(d => d.shut());
 
-// One half circle. Cards point outwards from its centre; the chosen card
-// moves to the middle, turns upright and flips.
-function arc(items) {
-  const node = el('div', 'arc');
-  const line = el('div', 'arc-line');
-  node.append(line);
-  let current = null, geo = null;
-  const cards = items.map(item => card(item,
-    box => { closeAll(); current = box; place(); setFace(box, true);
-      setTimeout(() => box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 650); },
-    () => api.shut()));
-  node.append(...cards);
+// One deck: the front card flips on click, the others wait behind it.
+function deck(items) {
+  const node = el('div', 'deck');
+  const stack = el('div', 'deck-stack');
+  let top = 0, openBox = null, startX = null, swiped = false;
 
   function setFace(box, open) {
     box.classList.toggle('open', open);
     box.querySelector('.cs-front').inert = open;
     box.querySelector('.cs-back').inert = !open;
   }
+  const shut = () => { if (openBox) setFace(openBox, false); openBox = null; };
+  const cards = items.map(item => card(item,
+    box => { closeAll(); openBox = box; setFace(box, true); }, shut));
+  const n = cards.length;
+  const count = el('span', 'deck-count');
+  count.setAttribute('aria-live', 'polite');
 
   function place() {
-    const { w, h, r, step, stageW, stageH } = geo;
-    const pad = 16, maxA = step * (cards.length - 1) / 2;
-    const arcHeight = pad + r * (1 - Math.cos(maxA)) + h + 24;
     cards.forEach((box, i) => {
-      if (box === current) {
-        box.style.width = `${stageW}px`;
-        box.style.height = `${stageH}px`;
-        box.style.transform = `translate(${-stageW / 2}px, ${h / 2}px)`;
-        return;
-      }
-      const a = i * step - maxA;
-      box.style.width = `${w}px`;
-      box.style.height = `${h}px`;
-      box.style.transform = `translate(${r * Math.sin(a) - w / 2}px, ${pad + r * (1 - Math.cos(a))}px) rotate(${a}rad)`;
+      const d = (i - top + n) % n;
+      box.style.transform = `translateY(${-22 * Math.min(d, 3)}px) scale(${1 - 0.06 * Math.min(d, 3)})`;
+      box.style.zIndex = n - d;
+      box.style.opacity = d > 3 ? 0 : 1;
+      box.style.visibility = d > 3 ? 'hidden' : 'visible';
+      box.classList.toggle('behind', d > 0);
+      box.querySelector('.cs-front').tabIndex = d ? -1 : 0;
     });
-    node.style.height = `${current ? Math.max(arcHeight, h / 2 + stageH + 24) : arcHeight}px`;
+    count.textContent = `${top + 1} / ${n}`;
   }
+  const go = i => { shut(); top = (i + n) % n; place(); };
 
-  const api = {
-    node,
-    layout(g) {
-      geo = g;
-      node.classList.toggle('small', g.w < 100);
-      // the dashed guide runs through the middle of every card
-      line.style.cssText = `top:${16 + g.h / 2}px;width:${2 * (g.r - g.h / 2)}px;height:${g.r - g.h / 2}px;`
-        + `margin-left:${-(g.r - g.h / 2)}px;border-radius:${g.r}px ${g.r}px 0 0;`;
-      line.style.top = `${16 + g.h}px`;
-      place();
-    },
-    shut() {
-      if (!current) return;
-      setFace(current, false);
-      current = null;
-      place();
-    }
-  };
-  return api;
-}
+  // A click on a card at the back brings it forward; a swipe changes card.
+  stack.addEventListener('click', e => {
+    const i = cards.indexOf(e.target.closest('.cs-card'));
+    if (!swiped && (i < 0 || i === top)) return;
+    e.stopPropagation();
+    if (!swiped) go(i);
+    swiped = false;
+  }, true);
+  stack.addEventListener('pointerdown', e => { startX = e.clientX; swiped = false; });
+  stack.addEventListener('pointerup', e => {
+    const dx = e.clientX - startX;
+    if (startX !== null && n > 1 && Math.abs(dx) > 40) { swiped = true; go(top + (dx < 0 ? 1 : -1)); }
+    startX = null;
+  });
 
-// Works out the circle for the available width, and how many cards fit on it without covering each other.
-function geometry(width) {
-  const small = width < 700;
-  const w = small ? 60 : 132, h = small ? 96 : 204;
-  // how far round the circle the outermost cards may sit (each side of the top)
-  const maxAngle = (small ? 80 : 72) * Math.PI / 180;
-  const r = Math.max(h * 0.9, Math.min(500, width / 2 - (h * Math.sin(maxAngle) + w * Math.cos(maxAngle)) / 2 - 2));
-  const minStep = (w + (small ? 4 : 8)) / (r - h / 2);
-  const fit = Math.floor(2 * maxAngle / minStep) + 1;
-  const stageW = Math.min(320, width - 8);
-  return { w, h, r, minStep, maxAngle, fit: Math.max(2, fit), stageW, stageH: small ? 380 : 420 };
+  stack.append(...cards);
+  node.append(stack);
+  if (n > 1) {
+    const nav = el('div', 'deck-nav');
+    const button = (text, label, move) => {
+      const b = el('button', '', text);
+      b.type = 'button';
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', e => { e.stopPropagation(); go(top + move); });
+      return b;
+    };
+    nav.append(button('‹', 'Previous campaign', -1), count, button('›', 'Next campaign', 1));
+    node.append(nav);
+  }
+  place();
+  return { node, shut };
 }
 
 function build(wrap) {
   const items = wrap.items || [];
-  const width = wrap.clientWidth;
-  if (!width) return;
-  wrap.drawnWidth = width;
-  for (let i = arcs.length - 1; i >= 0; i--) if (arcs[i].wrap === wrap) arcs.splice(i, 1);
+  for (let i = decks.length - 1; i >= 0; i--) if (decks[i].wrap === wrap) decks.splice(i, 1);
   wrap.replaceChildren();
   if (!items.length) { wrap.append(el('p', 'arc-empty', 'No campaigns added yet.')); return; }
-  const g = geometry(width);
-  const rows = Math.ceil(items.length / g.fit);
-  const perRow = Math.ceil(items.length / rows);
-  for (let i = 0; i < items.length; i += perRow) {
-    const group = items.slice(i, i + perRow);
-    const step = group.length < 2 ? 0 : Math.max(g.minStep, Math.min(36 * Math.PI / 180, 2 * g.maxAngle / (group.length - 1)));
-    const one = arc(group);
-    one.wrap = wrap;
-    arcs.push(one);
-    wrap.append(one.node);
-    one.layout({ ...g, step });
-  }
+  const one = deck(items);
+  one.wrap = wrap;
+  decks.push(one);
+  wrap.append(one.node);
 }
-
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => document.querySelectorAll('.arc-wrap').forEach(w => {
-    if (w.items && w.clientWidth !== w.drawnWidth) build(w);
-  }), 150);
-});
 
 function show(item) {
   $('cp-kind').textContent = item.industry || '';
