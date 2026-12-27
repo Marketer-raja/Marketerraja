@@ -946,6 +946,19 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
   .cp-frame{position:static;}
   .cp-right{padding:20px 16px;}
 }
+/* Compact hero and highlight figures */
+#port-hero{min-height:0!important;padding-bottom:24px!important;}
+#portfolio{padding-top:12px!important;}
+.port-highlights{display:grid;grid-template-columns:repeat(4,1fr);max-width:1140px;margin:32px auto 0;border:1px solid var(--border);}
+.port-highlights a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px;text-align:center;text-decoration:none;background:rgba(0,245,255,.03);border-right:1px solid var(--border);border-bottom:2px solid transparent;transition:background .3s,transform .3s,border-color .3s;}
+.port-highlights a:last-child{border-right:0;}
+.port-highlights a:hover{background:rgba(0,245,255,.1);transform:translateY(-4px);border-bottom-color:var(--cyan);}
+.port-highlights strong{font:900 clamp(22px,2.4vw,32px) var(--font-d);color:var(--cyan);text-shadow:var(--glow-c);}
+.port-highlights a:nth-child(2) strong{color:var(--pink);text-shadow:var(--glow-p);}
+.port-highlights a:nth-child(3) strong{color:var(--green,#00ff88);text-shadow:var(--glow-g);}
+.port-highlights a:nth-child(4) strong{color:var(--yellow,#ffd700);text-shadow:none;}
+.port-highlights span{font:10px/1.6 var(--font-m);letter-spacing:3px;text-transform:uppercase;color:var(--muted,#7d8ca3);}
+@media(max-width:760px){.port-highlights{grid-template-columns:repeat(2,1fr);margin-top:20px;}.port-highlights a{border-bottom:1px solid var(--border);}.port-highlights span{letter-spacing:1px;}}
 </style>
 
 <!-- Microsoft Advertising UET - consent defaults before loader -->
@@ -1043,6 +1056,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ── PORTFOLIO ── -->
 <section id="portfolio">
   <div class="port-jump"><a href="#seo-results">SEO Results</a><a href="#meta-results">Meta Ads</a><a href="#google-results">Google Ads</a><a href="#how-we-work">How We Work</a></div>
+  <div class="port-highlights"><a href="#meta-results"><strong>6,336</strong><span>Chats started from Meta ads</span></a><a href="#meta-results"><strong>596</strong><span>Leads recorded by Meta</span></a><a href="#seo-results"><strong>10,957</strong><span>Google Search appearances across three websites</span></a><a href="#google-results"><strong>32</strong><span>Contact actions from Google Ads</span></a></div>
   <div class="port-section-header portfolio-project-heading" id="seo-results">
     <div class="sec-tag">Part 1 · SEO Results</div>
     <h2>Helping Businesses <span class="c">Get Found</span></h2>
