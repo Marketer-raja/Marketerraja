@@ -88,7 +88,8 @@ function hand(items) {
     const box = card(item, b => { closeAll(); current = b; setFace(b, true); place(); }, shut);
     const index = el('span', 'cs-index', item.name);
     index.setAttribute('aria-hidden', 'true');
-    if (i % 2) box.classList.add('pink');
+    const colour = ['', 'pink', 'green', 'yellow'][i % 4];
+    if (colour) box.classList.add(colour);
     box.querySelector('.cs-front').append(index);
     return box;
   });
@@ -106,6 +107,9 @@ function hand(items) {
     if (n < 2 || current || still.matches || document.hidden || !onScreen || node.matches(':hover, :focus-within')) return;
     turns += 1;
     place();
+    cards.forEach(c => c.querySelector('.cs-inner').animate(
+      [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(360deg)' }],
+      { duration: 900, easing: 'ease-in-out' }));
   }, 2800);
 
   // Card 1 sits in the centre; 2 goes left, 3 right, 4 left, 5 right and so on.
