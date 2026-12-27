@@ -69,7 +69,7 @@ const decks = [];
 const closeAll = () => decks.forEach(d => d.shut());
 
 // One hand of cards, fanned from the bottom. The chosen card moves to the middle and flips.
-function hand(items, offset) {
+function hand(items) {
   const node = el('div', 'hand');
   let current = null, width = 0;
 
@@ -88,28 +88,30 @@ function hand(items, offset) {
     const box = card(item, b => { closeAll(); current = b; setFace(b, true); place(); }, shut);
     const index = el('span', 'cs-index', item.name);
     index.setAttribute('aria-hidden', 'true');
-    if ((offset + i) % 2) box.classList.add('pink');
+    if (i % 2) box.classList.add('pink');
+    if (i && i % 2 === 0) box.classList.add('right');
     box.querySelector('.cs-front').append(index);
     return box;
   });
   node.append(...cards);
 
+  // Card 1 sits in the centre; 2 goes left, 3 right, 4 left, 5 right and so on.
   function place() {
     const w = Math.min(420, width * 0.7), h = w / 1.65;
-    const n = cards.length, turn = 5 * Math.PI / 180;
-    const side = h * Math.sin(turn * (n - 1) / 2);
-    const step = n < 2 ? 0 : Math.max(30, Math.min(w * 0.36, (width - w - 2 * side) / (n - 1)));
+    const depth = Math.max(1, Math.ceil((cards.length - 1) / 2));
+    const step = Math.min(w * 0.42, (width - w - 40) / 2 / depth);
+    const turn = Math.min(5, 14 / depth) * Math.PI / 180;
     const stageW = Math.min(540, width - 8), stageH = 360;
     cards.forEach((box, i) => {
-      const t = i - (n - 1) / 2, open = box === current;
+      const d = Math.ceil(i / 2), side = i % 2 ? -1 : 1, open = box === current;
       box.style.width = `${open ? stageW : w}px`;
       box.style.height = `${open ? stageH : h}px`;
-      box.style.zIndex = open ? 20 : i + 1;
+      box.style.zIndex = open ? cards.length + 1 : cards.length - i;
       box.style.transform = open
         ? `translate(${-stageW / 2}px, 8px)`
-        : `translate(${t * step - w / 2}px, ${40 + t * t * 7}px) rotate(${t * turn}rad)`;
+        : `translate(${side * d * step - w / 2}px, ${30 + Math.min(d, 4) * 9}px) rotate(${side * d * turn}rad) scale(${1 - Math.min(d, 5) * 0.04})`;
     });
-    node.style.height = `${current ? stageH + 24 : h + 100}px`;
+    node.style.height = `${current ? stageH + 24 : h + 110}px`;
   }
 
   return { node, shut, layout(value) { width = value; place(); } };
@@ -123,14 +125,11 @@ function build(wrap) {
   for (let i = decks.length - 1; i >= 0; i--) if (decks[i].wrap === wrap) decks.splice(i, 1);
   wrap.replaceChildren();
   if (!items.length) { wrap.append(el('p', 'arc-empty', 'No campaigns added yet.')); return; }
-  const perHand = width < 700 ? 4 : 5;
-  for (let i = 0; i < items.length; i += perHand) {
-    const one = hand(items.slice(i, i + perHand), i);
-    one.wrap = wrap;
-    decks.push(one);
-    wrap.append(one.node);
-    one.layout(width);
-  }
+  const one = hand(items);
+  one.wrap = wrap;
+  decks.push(one);
+  wrap.append(one.node);
+  one.layout(width);
 }
 
 let resizeTimer;
