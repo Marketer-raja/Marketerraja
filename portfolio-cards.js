@@ -95,11 +95,11 @@ function hand(items, offset) {
   node.append(...cards);
 
   function place() {
-    const w = Math.min(230, width * 0.5), h = w * 1.45;
-    const n = cards.length, turn = 9 * Math.PI / 180;
+    const w = Math.min(420, width * 0.7), h = w / 1.65;
+    const n = cards.length, turn = 5 * Math.PI / 180;
     const side = h * Math.sin(turn * (n - 1) / 2);
-    const step = n < 2 ? 0 : Math.max(30, Math.min(w * 0.42, (width - w - 2 * side) / (n - 1)));
-    const stageW = Math.min(320, width - 8), stageH = 420;
+    const step = n < 2 ? 0 : Math.max(30, Math.min(w * 0.36, (width - w - 2 * side) / (n - 1)));
+    const stageW = Math.min(540, width - 8), stageH = 360;
     cards.forEach((box, i) => {
       const t = i - (n - 1) / 2, open = box === current;
       box.style.width = `${open ? stageW : w}px`;
