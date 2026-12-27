@@ -46,15 +46,19 @@ function setImage(data) {
 }
 async function shrink(file) {
   const bitmap = await createImageBitmap(file);
-  let width = Math.min(1200, bitmap.width), quality = 0.85;
+  // Every campaign image is saved as a 1.65 : 1 rectangle, the same shape as the cards.
+  let width = Math.min(1200, Math.max(bitmap.width, bitmap.height * 1.65)), quality = 0.85;
   const canvas = document.createElement('canvas');
   for (;;) {
     canvas.width = Math.round(width);
-    canvas.height = Math.round(bitmap.height * width / bitmap.width);
+    canvas.height = Math.round(width / 1.65);
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#061640';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const pick = $('pf-fit').value === 'fill' ? Math.max : Math.min;
+    const scale = pick(canvas.width / bitmap.width, canvas.height / bitmap.height);
+    const w = bitmap.width * scale, h = bitmap.height * scale;
+    ctx.drawImage(bitmap, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
     const data = canvas.toDataURL('image/jpeg', quality);
     if (data.length <= MAX_IMAGE_CHARS) return data;
     if (quality > 0.6) quality -= 0.1; else width *= 0.85;
@@ -69,6 +73,8 @@ $('pf-image').addEventListener('change', async e => {
   catch { say('That file could not be read as an image. Use a JPG, PNG or WebP.'); }
   $('save-pf-btn').disabled = false;
 });
+// Changing the fit redraws the file that is currently chosen.
+$('pf-fit').addEventListener('change', () => $('pf-image').dispatchEvent(new Event('change')));
 $('pf-remove-image').addEventListener('click', () => { setImage(''); $('pf-image').value = ''; });
 
 /* ---- card form ---- */
