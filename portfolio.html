@@ -961,6 +961,12 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 .port-highlights a:nth-child(4) strong{color:var(--yellow,#ffd700);text-shadow:none;}
 .port-highlights span{font:10px/1.6 var(--font-m);letter-spacing:3px;text-transform:uppercase;color:var(--muted,#7d8ca3);}
 @media(max-width:760px){.port-highlights{grid-template-columns:repeat(2,1fr);margin-top:20px;}.port-highlights a{border-bottom:1px solid var(--border);}.port-highlights span{letter-spacing:1px;}}
+/* Pop-up: yellow border, image centred in its panel */
+.cp{border:3px solid var(--yellow,#ffd700);box-shadow:0 0 30px rgba(255,215,0,.35);}
+.cp-left{display:flex;flex-direction:column;justify-content:center;align-items:center;border-right-color:var(--yellow,#ffd700);}
+.cp-frame{position:static;width:100%;border-color:var(--yellow,#ffd700);box-shadow:0 0 24px rgba(255,215,0,.25);}
+.cp-frame img{object-position:center;}
+@media(max-width:760px){.cp-left{border-bottom-color:var(--yellow,#ffd700);}}
 </style>
 
 <!-- Microsoft Advertising UET - consent defaults before loader -->
