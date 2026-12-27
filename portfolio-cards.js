@@ -89,11 +89,24 @@ function hand(items) {
     const index = el('span', 'cs-index', item.name);
     index.setAttribute('aria-hidden', 'true');
     if (i % 2) box.classList.add('pink');
-    if (i && i % 2 === 0) box.classList.add('right');
     box.querySelector('.cs-front').append(index);
     return box;
   });
   node.append(...cards);
+
+  // The cards travel in a loop, so each one takes its turn in the centre.
+  const n = cards.length;
+  const start = i => (i % 2 ? n - (i + 1) / 2 : i / 2);
+  let turns = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const timer = setInterval(() => {
+    if (!node.isConnected) return clearInterval(timer);
+    const box = node.getBoundingClientRect();
+    const onScreen = box.bottom > 0 && box.top < innerHeight;
+    if (n < 2 || current || still.matches || document.hidden || !onScreen || node.matches(':hover, :focus-within')) return;
+    turns += 1;
+    place();
+  }, 2800);
 
   // Card 1 sits in the centre; 2 goes left, 3 right, 4 left, 5 right and so on.
   function place() {
@@ -103,10 +116,13 @@ function hand(items) {
     const turn = Math.min(5, 14 / depth) * Math.PI / 180;
     const stageW = Math.min(540, width - 8), stageH = 360;
     cards.forEach((box, i) => {
-      const d = Math.ceil(i / 2), side = i % 2 ? -1 : 1, open = box === current;
+      const p = (start(i) - turns % n + n) % n;
+      const slot = p <= Math.floor((n - 1) / 2) ? p : p - n;
+      const d = Math.abs(slot), side = slot < 0 ? -1 : 1, open = box === current;
+      box.classList.toggle('right', slot > 0);
       box.style.width = `${open ? stageW : w}px`;
       box.style.height = `${open ? stageH : h}px`;
-      box.style.zIndex = open ? cards.length + 1 : cards.length - i;
+      box.style.zIndex = open ? 2 * n + 1 : 2 * (n - d) - (side > 0 ? 1 : 0);
       box.style.transform = open
         ? `translate(${-stageW / 2}px, 8px)`
         : `translate(${side * d * step - w / 2}px, ${30 + Math.min(d, 4) * 9}px) rotate(${side * d * turn}rad) scale(${1 - Math.min(d, 5) * 0.04})`;
