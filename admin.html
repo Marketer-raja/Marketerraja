@@ -115,8 +115,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <textarea id="pf-summary" rows="2" placeholder="One-line summary" maxlength="200"></textarea>
 
           <h4 style="color:#00f5ff;margin-bottom:5px;">Campaign image</h4>
+          <p>Best size: 1200 × 728 px (wide rectangle). Choose how other shapes should fit, then select the file.</p>
+          <select id="pf-fit">
+            <option value="fit">Show the whole image (adds side or top margins)</option>
+            <option value="fill">Fill the rectangle (crops the edges)</option>
+          </select>
           <input type="file" id="pf-image" accept="image/png,image/jpeg,image/webp">
-          <img id="pf-preview" alt="Selected campaign image" hidden style="max-width:100%;max-height:200px;border:1px solid #00f5ff;">
+          <img id="pf-preview" alt="Selected campaign image" hidden style="width:100%;max-width:330px;aspect-ratio:1.65;object-fit:contain;border:1px solid #00f5ff;">
           <button type="button" id="pf-remove-image" class="action-btn del-btn" hidden>Remove image</button>
 
           <h4 style="color:#00f5ff;margin-bottom:5px;">Key figures (shown in the pop-up)</h4>
@@ -692,6 +697,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
   </script>
-  <script type="module" src="./admin-portfolio.js"></script>
+  <script type="module" src="./admin-portfolio.js?v=rect"></script>
 </body>
 </html>
