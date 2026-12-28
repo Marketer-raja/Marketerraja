@@ -204,7 +204,7 @@ function showPopup(mode='default', trigger=document.activeElement) {
         const phone=details.contact.replace(/[^\d]/g,'');
         const whatsappAllowed=['WhatsApp','Any Method'].includes(details.preferredContact);
         fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,whatsapp:whatsappAllowed?phone:'',whatsapp_link:whatsappAllowed?'https://wa.me/'+phone:''})}).catch(err=>console.error('Notification routing failed:',err));
-        try{if(typeof window.fbq==='function')window.fbq('track','Lead');window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',form_name:formName,form_location:location.pathname});}catch(err){console.warn('Analytics event unavailable',err);}
+        try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',form_name:formName,form_location:location.pathname});}catch(err){console.warn('Analytics event unavailable',err);}
       }
       contactFields?.destroy?.();contactFields=null;
       $('main').innerHTML='<div class="mr-lp-thanks"><h3 id="mr-lp-title">Thank you!</h3><p>'+(newsletter?'Your subscription request has been received.':'Your enquiry has been received. Our team will respond as availability permits.')+'</p><button type="button" class="mr-lp-later" id="mr-lp-finish">Close</button></div>';
