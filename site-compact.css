@@ -34,3 +34,7 @@ html body .mr-footer .footer-bottom a{color:#00f5ff;font-size:12px;}
 /* Stop older per-page footer link styles leaking into the shared footer */
 html body .mr-footer .footer-box a:not(.footer-logo),
 html body .mr-footer .footer-bottom a{display:inline;font-family:'Rajdhani',sans-serif;letter-spacing:normal;text-transform:none;}
+
+/* Keep the desktop menu from crowding the logo */
+@media(min-width:1101px){html body nav .nav-logo{margin-right:18px}html body nav .nav-links{gap:14px}html body nav .nav-dropdown summary{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1180px){html body nav .nav-wa{display:none}html body nav .nav-links{gap:10px}html body nav .nav-logo{font-size:18px;letter-spacing:2px;margin-right:10px}html body nav .nav-dropdown summary{white-space:nowrap}}
