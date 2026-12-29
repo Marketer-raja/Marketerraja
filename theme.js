@@ -30,21 +30,29 @@
     if (d) h = 60 * (x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4);
     return [h, Math.min(s, 1), l];
   }
-  function out(h, s, l, a) {
-    return 'hsla(' + Math.round(h) + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + +a.toFixed(3) + ')';
-  }
   function day(token, role) {
     var c = parse(token);
     if (!c || c[3] === 0) return token;
     var v = hsl(c[0], c[1], c[2]), h = v[0], s = v[1], l = v[2], a = c[3];
-    var accent = s > 0.6 && l > 0.3 && l < 0.75;
-    if (role === 'shadow') return out(h, s * 0.6, 0.35, a * 0.18);
-    if (accent) return out(h, s * 0.9, h > 40 && h < 200 ? 0.27 : 0.42, a);
-    if (role === 'bg') return l < 0.35 ? out(h, Math.min(s, 0.45), 0.98 - l * 0.35, a) : token;
-    if (l > 0.6) return out(h, Math.min(s, 0.45), 0.14, role === 'text' && a < 1 ? Math.max(a, 0.78) : a);
-    if (l < 0.3) return out(h, Math.min(s, 0.45), 0.97, a);
+    // day colours come from the logo: navy text, blue and orange accents
+    var wa = c[0] === 37 && c[1] === 211 && c[2] === 102;
+    if (wa) return rgba('21,128,61', a);
+    if (s > 0.55 && l > 0.3 && l < 0.78) {
+      if (h >= 280 && h < 355) return rgba('194,65,12', a);   // pink -> orange
+      if (h >= 40 && h < 65) return rgba('161,98,7', a);      // yellow -> amber
+      if (h >= 135 && h < 240) return rgba('11,87,208', a);   // cyan, neon green -> blue
+      return token;
+    }
+    if (role === 'shadow') return rgba('11,31,77', a * 0.12);
+    if (role === 'bg') {
+      if (l >= 0.35) return token;
+      return rgba(a < 0.5 ? '11,87,208' : l < 0.08 ? '255,255,255' : l < 0.12 ? '243,247,255' : '232,240,255', a);
+    }
+    if (l > 0.6) return a < 1 && role === 'text' && a > 0.3 ? 'rgb(71,85,115)' : rgba('11,31,77', a);
+    if (l < 0.3) return rgba('255,255,255', a);
     return token;
   }
+  function rgba(rgb, a) { return 'rgba(' + rgb + ',' + +a.toFixed(3) + ')'; }
   function roleOf(prop) {
     if (/shadow/.test(prop)) return 'shadow';
     if (/^--(bg|panel|surface|card|dark)/.test(prop) || /^background/.test(prop)) return 'bg';
@@ -81,6 +89,7 @@
   }
   function paintAll() {
     Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+      if (sheet.ownerNode && sheet.ownerNode.id === 'mr-theme-css') return;
       try { walk(sheet.cssRules); } catch (e) { /* outside stylesheets (fonts, icons) are skipped */ }
     });
     document.querySelectorAll('[style]').forEach(function (el) {
@@ -97,6 +106,7 @@
     root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
     if (theme === 'light') paintAll(); else restore();
+    swapLogo(theme);
     if (button) {
       var light = theme === 'light';
       button.textContent = light ? '\u{1F319}' : '\u2600\uFE0F';
@@ -105,9 +115,24 @@
     }
   }
 
+  function swapLogo(theme) {
+    document.querySelectorAll('img[src*="logo.png"],img[src*="logo-night.png"]').forEach(function (img) {
+      var src = theme === 'light' ? '/logo.png' : '/logo-night.png';
+      if (!/g-logo/.test(img.src) && img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+
   function addButton() {
     var css = document.createElement('style');
+    css.id = 'mr-theme-css';
     css.textContent =
+      '@media(min-width:1101px){.nav-logo{margin-right:18px}.nav-links{gap:14px!important}.nav-dropdown summary{white-space:nowrap}}' +
+      // day-only polish: no neon glow or grid, white cards, orange main buttons
+      'html[data-theme=light] *{text-shadow:none!important}' +
+      'html[data-theme=light] body::before{display:none}' +
+      'html[data-theme=light] body{background:linear-gradient(180deg,#eef4ff 0,#fff 700px)!important}' +
+      'html[data-theme=light] nav{box-shadow:0 2px 16px rgba(11,31,77,.08)}' +
+      'html[data-theme=light] .btn-primary,html[data-theme=light] .cta-wa{background:#c2410c!important;color:#fff!important;box-shadow:0 8px 24px rgba(194,65,12,.25)!important}' +
       '.mr-theme-btn{width:44px;height:44px;flex-shrink:0;border-radius:6px;cursor:pointer;font-size:18px;line-height:1;' +
       'background:var(--bg,#000c24);color:var(--white,#fff);border:1px solid var(--border,#0891b2);padding:0;}' +
       '.mr-theme-btn:focus-visible{outline:2px solid var(--cyan,#0891b2);outline-offset:2px;}' +
