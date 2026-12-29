@@ -1,0 +1,36 @@
+/* Site-wide spacing. Change these two values to tune the gap between sections. */
+:root{--section-space:36px;}
+@media(max-width:700px){:root{--section-space:24px;}}
+
+html body section:not([id*="hero"]){
+  padding-top:var(--section-space)!important;
+  padding-bottom:var(--section-space)!important;
+  min-height:0!important;
+}
+html body section[id*="hero"]{padding-bottom:var(--section-space)!important;}
+html body .page-wrap{margin-bottom:var(--section-space)!important;}
+html body #portfolio .portfolio-project-heading{margin-top:var(--section-space)!important;}
+
+/* Shared footer (same as the portfolio page) */
+html body footer.mr-footer{margin:0;padding:28px 5vw 16px;background:#000c24;border-top:1px solid rgba(0,245,255,.12);text-align:left;font-family:'Rajdhani',sans-serif;letter-spacing:normal;position:relative;z-index:1;}
+html body .mr-footer .footer-container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 48px;max-width:1200px;margin:0 auto;padding:0;text-align:left;}
+html body .mr-footer .footer-brand{flex:0 1 280px;text-align:left;}
+html body .mr-footer .footer-logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;letter-spacing:3px;color:#00f5ff;text-decoration:none;}
+html body .mr-footer .footer-logo span{color:#ff0080;}
+html body .mr-footer p{margin:8px 0 0;font-size:14px;line-height:1.5;color:rgba(232,244,255,.55);}
+html body .mr-footer .footer-links{flex:1 1 480px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px;margin:0;}
+html body .mr-footer h4{margin:0 0 10px;font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#e8f4ff;}
+html body .mr-footer ul{list-style:none;margin:0;padding:0;}
+html body .mr-footer li{margin:0 0 6px;}
+html body .mr-footer a:not(.footer-logo){font-size:14px;color:rgba(232,244,255,.55);text-decoration:none;}
+html body .mr-footer a:not(.footer-logo):hover{color:#00f5ff;}
+html body .mr-footer .footer-bottom{display:block;font-family:inherit;letter-spacing:normal;max-width:1200px;margin:20px auto 0;padding:12px 0 0;border-top:1px solid rgba(0,245,255,.12);text-align:center;font-size:12px;color:rgba(232,244,255,.55);}
+html body .mr-footer .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:8px;}
+html body .mr-footer .footer-bottom a{color:#00f5ff;font-size:12px;}
+@media(max-width:600px){
+  html body .mr-footer .footer-brand{flex-basis:100%;}
+  html body .mr-footer .footer-links{display:grid;grid-template-columns:1fr 1fr;flex-basis:100%;}
+}
+/* Stop older per-page footer link styles leaking into the shared footer */
+html body .mr-footer .footer-box a:not(.footer-logo),
+html body .mr-footer .footer-bottom a{display:inline;font-family:'Rajdhani',sans-serif;letter-spacing:normal;text-transform:none;}
