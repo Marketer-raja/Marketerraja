@@ -38,15 +38,18 @@
     var wa = c[0] === 37 && c[1] === 211 && c[2] === 102;
     if (wa) return rgba('21,128,61', a);
     if (s > 0.55 && l > 0.3 && l < 0.78) {
-      if (h >= 280 && h < 355) return rgba('194,65,12', a);   // pink -> orange
-      if (h >= 40 && h < 65) return rgba('161,98,7', a);      // yellow -> amber
-      if (h >= 135 && h < 240) return rgba('11,87,208', a);   // cyan, neon green -> blue
+      var g = role === 'shadow' ? a * 0.4 : a;                  // soft coloured glow
+      if (h >= 300 && h < 355) return rgba('230,0,111', g);    // pink
+      if (h >= 255 && h < 300) return rgba('124,31,224', g);   // purple
+      if (h >= 40 && h < 65) return rgba('201,90,0', g);       // yellow -> orange
+      if (h >= 135 && h < 165) return rgba('0,138,71', g);     // green
+      if (h >= 165 && h < 255) return rgba('0,102,255', g);    // cyan -> bright blue
       return token;
     }
     if (role === 'shadow') return rgba('11,31,77', a * 0.12);
     if (role === 'bg') {
       if (l >= 0.35) return token;
-      return rgba(a < 0.5 ? '11,87,208' : l < 0.08 ? '255,255,255' : l < 0.12 ? '243,247,255' : '232,240,255', a);
+      return rgba(a < 0.5 ? '11,87,208' : l < 0.08 ? '255,255,255' : l < 0.12 ? '245,240,255' : '255,238,247', a);
     }
     if (l > 0.6) return a < 1 && role === 'text' && a > 0.3 ? 'rgb(71,85,115)' : rgba('11,31,77', a);
     if (l < 0.3) return rgba('255,255,255', a);
@@ -63,6 +66,7 @@
   function recolour(css) {
     var onSolid = SOLID.test(css);
     return css.replace(/(^|;)(\s*)([-\w]+)\s*:((?:\([^)]*\)|"[^"]*"|'[^']*'|[^;])*)/g, function (m, sep, sp, prop, val) {
+      if (prop === 'font-weight' && /^\s*([1-5]00|normal|lighter)\b/.test(val)) return sep + sp + prop + ': 700' + (/important/.test(val) ? ' !important' : '');
       if (/^(content|font|src)|mask/.test(prop)) return m;
       if (onSolid && prop === 'color' && /^\s*(#fff(fff)?|white|rgb\(255, 255, 255\))(?![0-9a-f])/i.test(val)) return m;
       var role = roleOf(prop.toLowerCase());
@@ -127,13 +131,14 @@
     css.id = 'mr-theme-css';
     css.textContent =
       '@media(min-width:1101px){.nav-logo{margin-right:18px}.nav-links{gap:14px!important}.nav-dropdown summary{white-space:nowrap}}' +
-      // day-only polish: no neon glow or grid, white cards, orange main buttons
-      'html[data-theme=light] *{text-shadow:none!important}' +
-      'html[data-theme=light] body::before{display:none}' +
-      'html[data-theme=light] body{background:linear-gradient(180deg,#eef4ff 0,#fff 700px)!important}' +
-      'html[data-theme=light] nav{box-shadow:0 2px 16px rgba(11,31,77,.08)}' +
-      'html[data-theme=light] .btn-primary,html[data-theme=light] .cta-wa{background:#c2410c!important;color:#fff!important;box-shadow:0 8px 24px rgba(194,65,12,.25)!important}' +
-      '.mr-theme-btn{width:44px;height:44px;flex-shrink:0;border-radius:6px;cursor:pointer;font-size:18px;line-height:1;' +
+      '@media(min-width:901px) and (max-width:1180px){nav .nav-wa{display:none}nav .nav-links{gap:10px!important}nav .nav-logo{font-size:18px;letter-spacing:2px;margin-right:10px}nav .nav-dropdown summary{white-space:nowrap}}' +
+      // day-only look: bold text, colour washes and grid
+      'html[data-theme=light] body,html[data-theme=light] input,html[data-theme=light] textarea,html[data-theme=light] select,html[data-theme=light] button{font-weight:700}' +
+      'html[data-theme=light] body{background:radial-gradient(circle at 8% 12%,rgba(0,102,255,.16),transparent 38%),radial-gradient(circle at 92% 22%,rgba(230,0,111,.14),transparent 38%),radial-gradient(circle at 15% 85%,rgba(0,190,110,.14),transparent 40%),radial-gradient(circle at 85% 90%,rgba(255,150,0,.16),transparent 40%),#fff!important;background-attachment:fixed!important}' +
+      'html[data-theme=light] body::before{background-image:linear-gradient(rgba(0,102,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(230,0,111,.06) 1px,transparent 1px)!important}' +
+      'html[data-theme=light] nav{box-shadow:0 2px 16px rgba(124,31,224,.12)}' +
+      'html[data-theme=light] .btn-primary,html[data-theme=light] .cta-wa{background:linear-gradient(90deg,#d94800,#e6006f)!important;color:#fff!important;box-shadow:0 8px 24px rgba(230,0,111,.3)!important}' +
+      '.mr-theme-btn{width:40px;height:40px;flex-shrink:0;border-radius:6px;cursor:pointer;font-size:18px;line-height:1;' +
       'background:var(--bg,#000c24);color:var(--white,#fff);border:1px solid var(--border,#0891b2);padding:0;}' +
       '.mr-theme-btn:focus-visible{outline:2px solid var(--cyan,#0891b2);outline-offset:2px;}' +
       '.mr-theme-float{position:fixed;left:16px;bottom:16px;z-index:9000;}';
@@ -141,8 +146,10 @@
     button = document.createElement('button');
     button.type = 'button';
     button.className = 'mr-theme-btn';
-    button.className += ' mr-theme-float';
-    document.body.appendChild(button);
+    var right = document.querySelector('nav .nav-right'), nav = document.querySelector('nav');
+    if (right) right.insertBefore(button, right.querySelector('.nav-toggle'));
+    else if (nav) nav.appendChild(button);
+    else { button.className += ' mr-theme-float'; document.body.appendChild(button); }
     button.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       try { localStorage.setItem(KEY, next); } catch (e) {}
