@@ -728,6 +728,12 @@ footer .footer-bottom{text-align:center;margin-top:32px;}
 <style>
 .newsletter-strip .newsletter-input-row{display:flex;justify-content:center;width:100%;max-width:none;margin-left:auto;margin-right:auto;}
 .newsletter-strip .newsletter-input-row .mr-enquiry-trigger{margin:0 auto;}
+/* Keep the hero label clear of the fixed menu */
+.blog-hero{padding-top:130px;}
+@media(max-width:768px){.blog-hero{padding-top:100px;}}
+/* Tighter gap above the stat boxes */
+.sec .stats-row{margin-top:0;}
+.sec div > p.section-subtext:last-child{margin-bottom:24px;}
 /* Readable topic buttons */
 .topics-ribbon .topic-pill{color:#e8f4ff;border-color:rgba(0,245,255,.45);}
 .topics-ribbon .topic-pill:hover,.topics-ribbon .topic-pill.active{color:#00f5ff;border-color:#00f5ff;}
@@ -789,7 +795,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </nav>
 
 
-<section class="blog-hero">
+<section class="blog-hero" id="blog-hero">
   <div class="hero-tag">
     <div class="tag-blink"></div> SIGNAL FEED ACTIVE • MARKETING INTELLIGENCE DISPATCHES
   </div>
